@@ -1,6 +1,9 @@
 # ZX-6R · Telemetría OBD2
 
-Tablero de telemetría para la Kawasaki ZX-6R 636 (2013+). Lee los sensores de la moto por un adaptador **ELM327 WiFi** y el ángulo del manubrio con un encoder **AS5600**. Lo muestra todo en una pantalla completa que se maneja con dos botones del manubrio, guarda cada lectura en una base de datos local y la sirve a un visor web para verla en el celular, en vivo o después.
+Tablero de telemetría para la Kawasaki ZX-6R 636 (2013+), montado en una Raspberry Pi 5 dentro de una caja IP67 en la moto.
+Lee los sensores de la moto (RPM, acelerador, temperatura, sonda O2, presión de admisión, batería) por un adaptador **ELM327 WiFi** y el ángulo del manubrio con un encoder magnético **AS5600**.
+Lo muestra en una pantalla HDMI de 7″ que se maneja con dos botones en el manubrio, guarda cada lectura en una base SQLite local y la sirve a un visor web para verla en el celular, en vivo o después.
+Este repo tiene el software (dos versiones, Python y C++), la lista de compras con precios y ligas, y las hojas de cableado.
 
 Hay dos versiones con el mismo diseño, la misma base de datos y el mismo visor web:
 
@@ -81,17 +84,33 @@ Para ver cómo se ve cada resultado sin la moto: `python3 tools/pretest.py --dem
 
 ## Qué comprar
 
-La lista completa está en **[`BOM.xlsx`](BOM.xlsx)** (Excel) y en [`BOM.csv`](BOM.csv), con el precio de cada pieza en pesos y su liga. Todo es de Amazon México y MercadoLibre. Los precios se revisaron abriendo cada liga el 2026-10-13 y cambian seguido. El Excel calcula los totales solo y tiene una columna de estado (Pendiente / Pedido / Llegó) para ir marcando lo que compras. Va en fases:
+La lista completa está en **[`BOM.xlsx`](BOM.xlsx)** (Excel) y en [`BOM.csv`](BOM.csv), con el precio de cada pieza en pesos y su liga. Todo es de Amazon México y MercadoLibre. Los precios de MercadoLibre se revisaron el 2026-12-14 y los de Amazon el 2026-10-13 (ese día no se pudo abrir Amazon); cambian seguido. El Excel calcula los totales solo y tiene una columna de estado (Pendiente / Pedido / Llegó) para ir marcando lo que compras. Va en fases:
 
 | Fase | Qué | Aprox. |
 |---|---|---|
 | 1 · Prueba | Solo el cable adaptador KDS → OBD2, para ver si tu Steren habla con la moto | ~$463 |
-| 2 · Montaje | microSD, ventilador y pila del reloj de la Pi 5, energía, cables HDMI y pasamuros, caja, botones, sensor de dirección y cableado | ~$5,451 + envíos |
+| 2 · Montaje | microSD, ventilador y pila del reloj de la Pi 5, energía (convertidor DROK, TVS, toma de fusible, fusibles, cable), cables HDMI y pasamuros, caja y prensaestopas, botones con conector pogo magnético, sensor de dirección y cableado | ~$5,787 + envíos |
 | 3 · Condicional | OBDLink EX (~$1,668), solo si el Steren no pasa la prueba, y cable micro-USB a 2 hilos (~$456), solo si tu pantalla es micro-USB | hasta ~$2,124 |
+
+Fases 1 + 2: **$6,250.05** ($5,235.82 en Amazon y $1,014.23 en MercadoLibre). Con la fase 3 completa: **$8,374.11**.
+
+El conector pogo magnético (2 piezas de $139.44, cada una es un par macho-hembra; una queda de repuesto) va entre los botones y la caja para que el manubrio se quite sin desatornillar cables. Ver [Botones del manubrio](#botones-del-manubrio).
 
 La computadora no se compra: es la Raspberry Pi 5 de 8 GB del proyecto ISIC (ver abajo). La pantalla tampoco: es la tuya, HDMI de 7″ y 1024 × 600 con touch.
 
 Los envíos no están incluidos.
+
+## Documentos
+
+Ábrelos en el navegador desde la carpeta del repo (GitHub no muestra el HTML).
+
+- [`docs/conexion.html`](docs/conexion.html): la hoja principal. Prueba de protocolo, esquemático completo, pin por pin y la lista de compras con marca y modelo.
+- [`docs/cableado/0-sistema.html`](docs/cableado/0-sistema.html): vista general, cómo se conecta todo el sistema en la moto.
+- [`docs/cableado/1-alimentacion.html`](docs/cableado/1-alimentacion.html): energía, de la batería a la toma de fusible, el TVS, el convertidor DROK y los USB-C de la Pi y la pantalla.
+- [`docs/cableado/2-diagnostico.html`](docs/cableado/2-diagnostico.html): el ELM327 (o el OBDLink EX) en el conector KDS de 4 pines con el cable adaptador.
+- [`docs/cableado/3-pantalla.html`](docs/cableado/3-pantalla.html): video de la Pi a la pantalla de 7″ por el pasamuros HDMI de la caja.
+- [`docs/cableado/4-botones.html`](docs/cableado/4-botones.html): los dos botones del manubrio a GPIO17 y GPIO27, pasando por el conector pogo.
+- [`docs/cableado/5-direccion.html`](docs/cableado/5-direccion.html): el sensor AS5600 por I²C y su montaje con el imán en el eje de la dirección.
 
 ## Conexión en la moto
 
@@ -101,7 +120,7 @@ La hoja completa, pin por pin, está en **[`docs/conexion.html`](docs/conexion.h
 - **Ese conector da 12 V solo con la llave puesta.** El cable BR/W sale del relevador principal de la ECU (manual 3-42), así que el ELM327 se apaga con la moto y no descarga la batería. No alimentes la Pi de ahí.
 - **El protocolo probablemente es KDS:** KWP2000 por línea K, con la ECU en la dirección 0x11 y el servicio `21 xx`, no el modo `01` de OBD2. Si la prueba de la hoja confirma que no contesta el modo 01, hay que agregar el modo KDS a la app.
 - **El WiFi del ELM327 acepta una sola app a la vez.** Esa conexión la usa la Pi.
-- **La computadora es la Raspberry Pi 5 del proyecto ISIC**, nunca los dos a la vez. Cada proyecto tiene su microSD y se cambia con la Pi apagada; el cableado se queda en la moto y la Pi entra y sale de su caja. El header de 40 pines es igual al de la Pi 4, así que los pines no cambian. El convertidor no negocia USB-PD: la Pi 5 supone una fuente de 3 A y deja 600 mA para sus USB. Si algo se alimenta de esos USB, el `config.txt` de la microSD de la moto lleva `usb_max_current_enable=1` (sube el límite a 1.6 A). No uses `PSU_MAX_CURRENT` en la EEPROM: esa configuración viaja con la placa cuando regresa al ISIC.
+- **La computadora es la Raspberry Pi 5 del proyecto ISIC**, nunca los dos a la vez. Cada proyecto tiene su microSD y se cambia con la Pi apagada; el cableado se queda en la moto y la Pi entra y sale de su caja. El convertidor no negocia USB-PD: la Pi 5 supone una fuente de 3 A y deja 600 mA para sus USB. Si algo se alimenta de esos USB, el `config.txt` de la microSD de la moto lleva `usb_max_current_enable=1` (sube el límite a 1.6 A). No uses `PSU_MAX_CURRENT` en la EEPROM: esa configuración viaja con la placa cuando regresa al ISIC.
 
 ## Sensores
 
@@ -257,7 +276,9 @@ Las dos versiones escuchan **teclas**, así que sirve cualquier botón que mande
    ```
 3. **Solo Python: `gpiozero`.** `pip install gpiozero` y `BTN_NEXT_GPIO=17 BTN_PREV_GPIO=27 python3 analizador.py`.
 
-Los botones se probaron con teclas y con un `gpiozero` simulado. Falta probarlos en una Pi con botones físicos.
+**Conector pogo para quitar el manubrio.** Entre los botones y la caja va un conector pogo magnético contra agua de 6 pines, usando 2 pines por línea (▶ siguiente, ◀ anterior y GND), para separar el manubrio sin desatornillar nada. El camino completo es: botón Langir (contacto NA, terminales de tornillo) → cable de 3 hilos → pogo junto al manubrio → cable → prensaestopas PG7 → conector Dupont 1×7 en la Pi (pin 9 GND, pin 11 GPIO17 ▶, pin 13 GPIO27 ◀). El AS5600 no pasa por el pogo: va fijo al cuadro. Con la vibración, los contactos pogo pueden rebotar y mandar dos toques; por eso las dos versiones ignoran un segundo cambio de vista que llegue antes de `OBD2_BTN_MS` milisegundos (250 por defecto; `0` lo apaga).
+
+Los botones y el filtro `OBD2_BTN_MS` se probaron con teclas y con un `gpiozero` simulado. Falta probarlos en una Pi con botones físicos y con el pogo real, y nada de esto se ha probado en la moto.
 
 ## Ver los datos después
 
@@ -324,6 +345,7 @@ python/analizador.py   versión Python (un solo archivo)
 cpp/                   versión C++ (CMake)
 web/index.html         visor web; lo sirven las dos versiones
 docs/conexion.html     hoja de conexión
+docs/cableado/         seis hojas de cableado, una por subsistema
 BOM.xlsx, BOM.csv      lista de materiales con precios y ligas
 tools/pretest.py       pretest: ¿OBD2 estándar o KDS? (antes de comprar)
 docs/*.png, *.jpg      capturas para este README
