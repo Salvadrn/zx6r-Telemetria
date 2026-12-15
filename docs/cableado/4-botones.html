@@ -155,29 +155,30 @@ html,body{margin:0}
 </nav>
 
 <h1>¿Cómo se conectan los botones del manubrio a la Pi?</h1>
-<p class="bajada">Dos botones Schurter en el manubrio → un par trenzado por botón → prensaestopas PG7 → conector Dupont 1 × 7 en la Raspberry Pi 5 (pines 9, 11 y 13).
-Resuelve: cuál de las tres lengüetas del botón va a dónde, si los botones llevan resistencia o se alimentan, qué cable usar y cuánto dejarle para el giro,
-si sirven los interruptores originales de la moto, qué pasa si un cable se pela, y cómo probarlos sin abrir la app.</p>
+<p class="bajada">Dos botones Langir IP67 (contacto normalmente abierto, terminales de tornillo) en el manubrio → un par trenzado por botón → <b>conector pogo magnético de 6 pines</b>
+→ los mismos dos pares → prensaestopas PG7 → conector Dupont 1 × 7 en la Raspberry Pi 5 (pines 9, 11 y 13).
+Resuelve: qué tornillo del botón va a dónde, si los botones llevan resistencia o se alimentan, cómo se reparten los 6 pines del pogo para quitar el manubrio sin herramienta,
+por qué un pogo que rebota no puede «apretar» un botón, qué cable usar y cuánto dejarle para el giro, qué pasa si un cable se pela, y cómo probarlo sin abrir la app.</p>
 
 <div class="banda b-ok">
   <h3>Medido contra no medido</h3>
-  <p style="margin:0">Nada de esta hoja se ha medido en la moto ni en la Pi. Los botones solo se probaron con teclas del teclado y con un <code>gpiozero</code> simulado (README).
-  Los datos salen del datasheet de Schurter, de la documentación de Raspberry Pi, de tu manual de servicio (<b>ZX636ED/FD, 2013</b>) y del código del repo.
+  <p style="margin:0">Nada de esta hoja se ha medido en la moto ni en la Pi. Los botones solo se probaron con teclas del teclado y con un <code>gpiozero</code> simulado (README);
+  el filtro de 250 ms del pogo está en el código y nunca ha visto un pogo de verdad. Los botones y el pogo aún no se han recibido.
+  Los datos salen de las fichas de Amazon de las dos piezas (revisadas el 2026-12-14), de la documentación de Raspberry Pi, de tu manual de servicio (<b>ZX636ED/FD, 2013</b>) y del código del repo.
   La computadora es la <b>Raspberry Pi 5 de 8 GB del ISIC</b>: de ella se ha medido corriente y temperatura para ese proyecto, nada de sus GPIO.
   Lo que falta medir dice <span class="pend">por confirmar</span>.</p>
 </div>
 
 <div class="banda b-bad">
-  <h3>Lo que cambia el plan: el 3-145-122 es IP67 solo por el frente</h3>
-  <p style="margin:0 0 6px">Schurter da «IP66 and IP67 Front Side» para toda la serie, pero en su tabla de variantes el <b>3-145-122</b> trae el microinterruptor de atrás en <b>IP40</b>
-  (columna «IP specification backside»). IP40 no protege contra el agua. En el manubrio, la lluvia y el agua del lavado llegan por detrás, justo a las lengüetas,
-  y una película de agua entre el NO y el COM puede leerse como un dedo apretando.</p>
+  <h3>Lo que hay que saber de los Langir antes de imprimir la abrazadera</h3>
   <ul style="margin:0">
-    <li><b>Lo limpio:</b> el <b>3-145-275</b>, la misma medida (16 mm, 100 mA, SPDT, contacto de oro) con el microinterruptor IP67.
-    A carga máxima dura 50 000 operaciones en vez de 200 000. <span class="pend">por confirmar</span> precio y existencia en Mouser.</li>
-    <li><b>Si ya compraste el 122:</b> que la abrazadera impresa cierre por detrás, con termofil en cada lengüeta y el cable saliendo hacia abajo para que el agua escurra.</li>
-    <li><b>En los dos casos</b> conviene el pull-up externo de 4.7 kΩ (duda 4): la línea queda de 7 a 15 veces más difícil de jalar a tierra
-    (si el pull-up interno se parece al de la Pi 4), y el agua o el ruido tienen que empujar mucho más para fingir un toque.</li>
+    <li><b>El agujero es de 16 mm, no de 19.</b> Las viñetas de Amazon dicen «orificio de 19 mm», pero la tabla con cotas de Langir y la foto de esta variante («16 mm / cabeza alta»)
+    dicen <b>16 mm</b>, con rosca <b>M16 × 1</b>. El BOM todavía dice 19 mm. Diseña la abrazadera para 16 mm y mide la rosca con el vernier al recibirlos. <span class="pend">por confirmar</span></li>
+    <li><b>Por detrás, los tornillos van al aire.</b> El sello (O-ring bajo el bisel) es del frente. Atrás hay una base de plástico con dos tornillos descubiertos: el agua que une los dos tornillos
+    se lee como un dedo apretando. La abrazadera tiene que cerrar por detrás, con el cable saliendo hacia abajo. La ficha también se contradice en el grado: IP67/IK09 en las viñetas, IP65/IK08 en la tabla.</li>
+    <li><b>El contacto es de plata, no de oro.</b> La plata forma una película que corrientes de microamperes no siempre rompen. Por eso aquí el <b>pull-up externo de 4.7 kΩ</b>
+    (0.7 mA al apretar) pasa de opcional a recomendado (duda 4). Langir no publica la corriente mínima.</li>
+    <li><b>Aguanta de −20 a +55 °C</b> según la ficha. Es negro y va al sol: <span class="pend">por confirmar</span> que no pase de ahí en verano.</li>
   </ul>
 </div>
 
@@ -187,83 +188,79 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
 <div class="cols">
   <div class="lista">
     <div class="caja">
-      <h3>La pieza como se ve: Schurter MSM II 16 (3-145-122), por detrás</h3>
-      <p class="why" style="margin-bottom:6px">Botón momentáneo de acero inoxidable con un microinterruptor de tres lengüetas que se encaja atrás, a presión. No trae LED, así que no hay terminales de luz.</p>
+      <h3>La pieza como se ve: Langir IP67, 16 mm, cabeza alta, 1NO</h3>
+      <p class="why" style="margin-bottom:6px">Botón momentáneo de acero inoxidable con dos terminales de tornillo atrás. No trae LED. Es el paquete de dos
+      (<a href="https://www.amazon.com.mx/dp/B0FJDGWQZ3">Amazon B0FJDGWQZ3</a>, opción «2, negro, 16 mm», $307.92).</p>
       <div class="esq">
-        <svg viewBox="0 0 400 336" role="img" aria-label="Dibujo del botón Schurter: de lado en corte, actuador, bisel con O-ring, pared de la abrazadera, tuerca de 19 milímetros, microinterruptor y tres lengüetas de 2.8 milímetros; abajo, vista por detrás con las tres lengüetas en fila numeradas 1, 2 y 3">
+        <svg viewBox="0 0 400 312" role="img" aria-label="Dibujo del botón Langir: de lado, actuador de 12 milímetros, bisel de 18 con O-ring, pared de la abrazadera, tuerca hexagonal, cuerpo con rosca M16 por 1, base de plástico y dos tornillos; 19.3 milímetros de la cara del panel a la punta de los tornillos; abajo, vista por detrás con los dos tornillos A y B separados 6.2 milímetros">
           <defs>
             <pattern id="b4-rayas" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <line x1="0" y1="0" x2="0" y2="6" stroke="#9e9e9e" stroke-width="1.2"/>
             </pattern>
           </defs>
-          <text x="10" y="16" font-size="12" font-weight="500">De lado, en corte</text>
+          <text x="10" y="16" font-size="12" font-weight="500">De lado (cotas de Langir)</text>
           <!-- actuador y bisel -->
-          <rect class="box" x="44.4" y="30" width="51.2" height="7" rx="1.5"/>
-          <rect class="box" x="30" y="37" width="80" height="8" rx="2"/>
-          <rect x="36" y="45" width="68" height="2" fill="currentColor"/>
+          <rect class="box" x="43.5" y="26" width="53" height="10" rx="2"/>
+          <rect class="box" x="30" y="36" width="80" height="10" rx="2"/>
+          <rect x="36" y="46" width="68" height="2" fill="currentColor"/>
           <!-- pared de la abrazadera -->
-          <rect x="14" y="47" width="24" height="18" fill="url(#b4-rayas)" stroke="#9e9e9e" stroke-width="1"/>
-          <rect x="102" y="47" width="16" height="18" fill="url(#b4-rayas)" stroke="#9e9e9e" stroke-width="1"/>
-          <!-- cuerpo roscado, tuerca, portador y microinterruptor -->
-          <rect class="box" x="38" y="47" width="64" height="36"/>
-          <rect class="box" x="32" y="65" width="76" height="10" rx="1"/>
-          <rect class="box" x="48" y="83" width="44" height="25"/>
-          <rect class="box" x="30" y="108" width="80" height="39" rx="2" stroke-width="1.6"/>
-          <rect x="36" y="147" width="2.4" height="32" fill="currentColor"/>
-          <rect x="70" y="147" width="2.4" height="32" fill="currentColor"/>
-          <rect x="100" y="147" width="2.4" height="32" fill="currentColor"/>
+          <rect x="10" y="48" width="24" height="18" fill="url(#b4-rayas)" stroke="#9e9e9e" stroke-width="1"/>
+          <rect x="106" y="48" width="24" height="18" fill="url(#b4-rayas)" stroke="#9e9e9e" stroke-width="1"/>
+          <!-- cuerpo, tuerca, base y tornillos -->
+          <rect class="box" x="34.5" y="48" width="71" height="52"/>
+          <rect class="box" x="26" y="66" width="88" height="10" rx="1"/>
+          <rect class="box" x="44" y="100" width="52" height="14" rx="2" stroke-width="1.6"/>
+          <rect x="54" y="114" width="8" height="19" fill="currentColor"/>
+          <rect x="80" y="114" width="8" height="19" fill="currentColor"/>
           <!-- cota -->
-          <line x1="126" y1="45" x2="126" y2="179" stroke="#9e9e9e" stroke-width="1"/>
-          <line x1="121" y1="45" x2="131" y2="45" stroke="#9e9e9e" stroke-width="1"/>
-          <line x1="121" y1="179" x2="131" y2="179" stroke="#9e9e9e" stroke-width="1"/>
-          <text x="126" y="195" text-anchor="middle" font-size="12" class="s">33.5 mm</text>
+          <line x1="140" y1="48" x2="140" y2="133" stroke="#9e9e9e" stroke-width="1"/>
+          <line x1="135" y1="48" x2="145" y2="48" stroke="#9e9e9e" stroke-width="1"/>
+          <line x1="135" y1="133" x2="145" y2="133" stroke="#9e9e9e" stroke-width="1"/>
+          <text x="140" y="150" text-anchor="middle" font-size="12" class="s">19.3 ± 1 mm</text>
           <!-- etiquetas -->
-          <line x1="180" y1="32" x2="96" y2="33" stroke="currentColor" stroke-width="0.8"/>
-          <text x="184" y="36" font-size="12">actuador Ø12.8 · 4.5 N</text>
-          <line x1="180" y1="50" x2="110" y2="42" stroke="currentColor" stroke-width="0.8"/>
-          <text x="184" y="54" font-size="12">bisel Ø20 + O-ring: IP67</text>
-          <line x1="180" y1="68" x2="118" y2="58" stroke="currentColor" stroke-width="0.8"/>
-          <text x="184" y="72" font-size="12" class="s">pared de la abrazadera ≤ 6 mm</text>
-          <line x1="180" y1="86" x2="108" y2="72" stroke="currentColor" stroke-width="0.8"/>
-          <text x="184" y="90" font-size="12">tuerca M16, llave de 19 mm</text>
-          <text x="184" y="106" font-size="12" class="s">máx. 2 N·m: es de plástico</text>
-          <line x1="180" y1="124" x2="110" y2="126" stroke="currentColor" stroke-width="0.8"/>
-          <text x="184" y="128" font-size="12">microinterruptor (viene suelto)</text>
-          <text x="184" y="144" font-size="12" class="tb">IP40 por detrás ✗</text>
-          <line x1="180" y1="164" x2="103" y2="166" stroke="currentColor" stroke-width="0.8"/>
-          <text x="184" y="168" font-size="12">3 lengüetas de 2.8 × 0.5 mm</text>
+          <line x1="180" y1="30" x2="97" y2="31" stroke="currentColor" stroke-width="0.8"/>
+          <text x="184" y="34" font-size="12">actuador Ø12 · 3–5 N</text>
+          <line x1="180" y1="48" x2="111" y2="42" stroke="currentColor" stroke-width="0.8"/>
+          <text x="184" y="52" font-size="12">bisel Ø18 + O-ring: sella el frente</text>
+          <line x1="180" y1="66" x2="131" y2="58" stroke="currentColor" stroke-width="0.8"/>
+          <text x="184" y="70" font-size="12" class="s">pared de la abrazadera</text>
+          <line x1="180" y1="84" x2="115" y2="72" stroke="currentColor" stroke-width="0.8"/>
+          <text x="184" y="88" font-size="12">tuerca hexagonal · rosca M16 × 1</text>
+          <line x1="180" y1="104" x2="97" y2="107" stroke="currentColor" stroke-width="0.8"/>
+          <text x="184" y="108" font-size="12">base de plástico (PC)</text>
+          <line x1="180" y1="124" x2="89" y2="124" stroke="currentColor" stroke-width="0.8"/>
+          <text x="184" y="128" font-size="12">2 tornillos, sin lengüetas</text>
+          <text x="184" y="146" font-size="12" class="tb">atrás: tornillos al aire ✗</text>
           <!-- vista por detrás -->
-          <text x="10" y="216" font-size="12" font-weight="500">Por detrás (aprox.)</text>
-          <circle cx="80" cy="272" r="40" fill="none" stroke="#9e9e9e" stroke-width="1.2" stroke-dasharray="4 3"/>
-          <polygon points="123.9,272 101.9,310 58.1,310 36.1,272 58.1,234 101.9,234" fill="none" stroke="currentColor" stroke-width="1.3"/>
-          <rect class="box" x="40" y="254" width="80" height="36" rx="2" stroke-width="1.6"/>
-          <rect x="45.7" y="266.5" width="3" height="11" fill="currentColor"/>
-          <rect x="79.7" y="266.5" width="3" height="11" fill="currentColor"/>
-          <rect x="109.7" y="266.5" width="3" height="11" fill="currentColor"/>
-          <text x="47.2" y="328" text-anchor="middle" font-size="12">1</text>
-          <text x="81.2" y="328" text-anchor="middle" font-size="12">2</text>
-          <text x="111.2" y="328" text-anchor="middle" font-size="12">3</text>
-          <text x="150" y="242" font-size="12">1 · 2 · 3: lengüetas en fila</text>
-          <text x="150" y="260" font-size="12" class="s">una es COM, otra NO, otra NC</text>
-          <text x="150" y="278" font-size="12" class="s">el datasheet no dice cuál</text>
-          <text x="150" y="296" font-size="12" class="tb">márcalas con el multímetro</text>
-          <text x="150" y="316" font-size="12" class="s">sin LED: no hay más terminales</text>
+          <text x="10" y="186" font-size="12" font-weight="500">Por detrás</text>
+          <polygon points="122,248 101,284.4 59,284.4 38,248 59,211.6 101,211.6" fill="none" stroke="#9e9e9e" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <circle class="box" cx="80" cy="248" r="30" stroke-width="1.6"/>
+          <circle cx="66.5" cy="248" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="61.5" y1="248" x2="71.5" y2="248" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="93.5" cy="248" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="88.5" y1="248" x2="98.5" y2="248" stroke="currentColor" stroke-width="1.4"/>
+          <text x="66.5" y="304" text-anchor="middle" font-size="12">A</text>
+          <text x="93.5" y="304" text-anchor="middle" font-size="12">B</text>
+          <text x="150" y="214" font-size="12">A y B: el contacto normalmente abierto</text>
+          <text x="150" y="232" font-size="12" class="s">da igual cuál va a la señal: sin polaridad</text>
+          <text x="150" y="250" font-size="12" class="s">no hay COM, NO ni NC que confundir</text>
+          <text x="150" y="268" font-size="12" class="s">6.2 mm entre tornillos (cota de Langir)</text>
+          <text x="150" y="286" font-size="12" class="tb">la descripción dice «1NO1NC»: revísalo</text>
         </svg>
       </div>
       <ul class="datos">
-        <li>Contacto <b>SPDT</b> (COM, NO y NC), de <b>oro</b>: máx. 30 V CC y 0.1 A, menos de 50 mΩ cerrado, rebote menor a 5 ms.</li>
-        <li>Agujero de <b>Ø16.1 (+0.1) mm</b> sin muesca antigiro (el modelo sin luz no la trae); rosca M16 × 1. Imprime el agujero un poco más grande y prueba el ajuste.</li>
-        <li>Tuerca de plástico (PA) de 19 mm entre caras, <b>máx. 2 N·m</b>. Schurter vende tuercas metálicas aparte, por si la vibración la afloja:
-        <span class="pend">por confirmar</span> el número de la M16 × 1 (ni la hoja de datos ni la página del 3-145-122 lo traen; RS lista la 0098.9206, M16 × 1 de acero zincado con sello, sin existencia).</li>
-        <li>El microinterruptor (20 mm de ancho) no pasa por el agujero de 16: viene suelto en la caja y se encaja <b>después</b> de apretar la tuerca.</li>
-        <li>Pared de <b>6 mm como máximo</b> (cota «max. 6» del dibujo de Schurter, del bisel a la tuerca). De la cara de afuera de la pared a la punta de las lengüetas son 33.5 mm,
-        más la zapata y la curva del cable. Trabaja de −30 a 85 °C.</li>
+        <li>Contacto <b>1NO (SPST)</b>, momentáneo, de <b>aleación de plata</b>, 50 mΩ cerrado. Nominal: 2 A a 36 V CC (viñetas) o 3 A a 12 V CC (tabla). Aquí pasan 3.3 V y menos de 1 mA.</li>
+        <li><b>Agujero de 16 mm</b>, rosca M16 × 1 (tabla de cotas y foto de la variante; las viñetas dicen 19 mm). Imprime el agujero un poco más grande y prueba el ajuste con el botón en la mano.</li>
+        <li>Del frente de la pared a la punta de los tornillos: <b>19.3 ± 1 mm</b>, más el cable y su curva. Langir no publica el grueso máximo de pared: mídelo con la tuerca. <span class="pend">por confirmar</span></li>
+        <li>Vida: 200 000 operaciones eléctricas, 1 000 000 mecánicas. Fuerza de 3 a 5 N. De −20 a +55 °C.</li>
+        <li>La descripción de Amazon se contradice con el título: dice «1NO1NC» y «lengüeta de soldadura 2.8 × 0.5», y un par de apriete de 5–14 N·m que no cuadra con una tuerca M16.
+        Las fotos y la tabla muestran <b>dos tornillos</b> y 1NO. Si te llega con lengüetas o con tres terminales, avísame antes de cablear.</li>
       </ul>
     </div>
 
     <div class="caja">
       <h3>Del lado de la Pi: pines 1–14 del header</h3>
-      <p class="why" style="margin-bottom:2px">Pi vista desde arriba, con el header en el borde de arriba y el pin 1 a la izquierda. La Pi 5 tiene el mismo header de 40 pines que la Pi 4
+      <p class="why" style="margin-bottom:2px">Pi vista desde arriba, con el header en el borde de arriba y el pin 1 a la izquierda. La Pi 5 tiene el mismo header de 40 pines que las anteriores
       (documentación oficial); el comando <code>pinout</code> lo dibuja en la terminal para que lo compares.</p>
       <div class="hdrlab"><span>fila del borde (pares)</span></div>
       <div class="hdr">
@@ -273,37 +270,34 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
       <div class="hdrlab"><span>fila de adentro (impares)</span></div>
       <p class="tiny sub" style="margin:8px 0 0">Un solo Dupont 1 × 7 cubre la fila de adentro del 1 al 13: 3V3 · SDA · SCL · (vacío) · GND · ▶ · ◀.
       De esta hoja son el <b>9</b>, el <b>11</b> y el <b>13</b>; el 1, el 3 y el 5 son del sensor de dirección. Como la Pi entra y sale de la caja,
-      marca con pintura la posición del pin 1 en la carcasa del Dupont.</p>
-      <p class="tiny" style="margin:6px 0 0"><b class="t-bad">Ojo:</b> metido en la fila del borde y volteado, el ▶ y el ◀ caen en los pines 4 y 2 (5 V) y su común en el 6 (GND):
-      apretar un botón pone el 5 V en corto a través del contacto de 100 mA. Solo va en la fila de adentro, pin 1 sobre pin 1.</p>
+      marca con pintura la posición del pin 1 en la carcasa del Dupont. Los pines no cambian con el pogo: ni GPIO ni <code>config.txt</code>.</p>
+      <p class="tiny" style="margin:6px 0 0"><b class="t-bad">Ojo:</b> metido en la fila del borde y volteado, el ▶ y el ◀ caen en los pines 4 y 2 (5 V) y su tierra en el 6 (GND):
+      apretar un botón pone el 5 V en corto a través del contacto. Solo va en la fila de adentro, pin 1 sobre pin 1.</p>
     </div>
 
-    <h3>A dónde va cada lengüeta del botón ▶</h3>
-    <div class="fila"><div class="chip c-gnd"></div><div class="nom">COM</div>
-      <div><div class="dst">→ hilo blanco/verde → pin 9 · GND</div>
-      <div class="why">El común. Suelto no hace nada; al apretar se une con el NO y lleva el GPIO a tierra.
-      Regresa a la Pi por su propio hilo, trenzado con la señal, no por el manubrio ni por el cuadro.</div></div></div>
-    <div class="fila"><div class="chip c-sig"></div><div class="nom t-sig">NO</div>
-      <div><div class="dst">→ hilo verde → pin 11 · GPIO17 (siguiente)</div>
-      <div class="why">Normalmente abierto. Suelto, el pull-up deja la línea en 3.3 V; apretado, 0 V. Con el NO, un cable que se corta se lee «suelto» y no dispara nada.</div></div></div>
-    <div class="fila"><div class="chip c-off"></div><div class="nom t-off">NC</div>
-      <div><div class="dst t-off">sin conectar</div>
-      <div class="why">Normalmente cerrado: está unido al COM mientras el botón está suelto. Si lo usas por error en vez del NO, la Pi lee al revés: «apretado» mientras está suelto y «suelto» cuando lo aprietas.
-      Cúbrelo con termofil para que no toque la abrazadera ni otra lengüeta.</div></div></div>
+    <h3>A dónde va cada tornillo del botón ▶</h3>
+    <div class="fila"><div class="chip c-sig"></div><div class="nom t-sig">tornillo A</div>
+      <div><div class="dst">→ hilo verde → pogo 1 y 2 → hilo verde → pin 11 · GPIO17 (siguiente)</div>
+      <div class="why">La señal. Suelto, el pull-up deja la línea en 3.3 V; apretado, el botón la une con el tornillo B y queda en 0 V.
+      Un cable cortado o un pogo separado se leen «suelto» y no disparan nada.</div></div></div>
+    <div class="fila"><div class="chip c-gnd"></div><div class="nom">tornillo B</div>
+      <div><div class="dst">→ hilo blanco/verde → pogo 5 y 6 → hilo blanco/verde → pin 9 · GND</div>
+      <div class="why">La tierra. Regresa a la Pi por su propio hilo, trenzado con la señal, no por el manubrio ni por el cuadro.
+      A y B son intercambiables: es un contacto sin polaridad.</div></div></div>
     <div class="fila"><div class="chip c-sig"></div><div class="nom t-sig">botón ◀</div>
-      <div><div class="dst">→ igual, con el par azul: NO → pin 13 · GPIO27</div>
-      <div class="why">COM al blanco/azul (tierra) y NC sin conectar. Cada botón con su par: así no se confunden ni comparten regreso en el manubrio.</div></div></div>
+      <div><div class="dst">→ igual, con el par azul: azul → pogo 3 y 4 → pin 13 · GPIO27</div>
+      <div class="why">Blanco/azul a la tierra: pogo 5 y 6, como el del ▶. Cada botón con su par: así no se confunden ni comparten regreso en el manubrio.</div></div></div>
 
     <h3 style="margin-top:16px">A dónde va cada pin del Dupont 1 × 7</h3>
     <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">pin 1 · 3V3</div>
       <div><div class="dst">→ VCC del AS5600 (hoja Dirección)</div>
-      <div class="why">No es de los botones. Solo si pones los pull-ups externos de 4.7 kΩ (duda 4), salen de aquí, del lado de la Pi.</div></div></div>
+      <div class="why">De aquí salen también los pull-ups externos de 4.7 kΩ de los botones (duda 4), del lado de la Pi, dentro de la caja.</div></div></div>
     <div class="fila"><div class="chip c-dat"></div><div class="nom t-dat">pin 3 · GPIO2</div>
       <div><div class="dst">→ SDA del AS5600</div>
-      <div class="why">Bus I²C 1. Esta hoja no lo toca.</div></div></div>
+      <div class="why">Bus I²C 1. Esta hoja no lo toca, y no pasa por el pogo.</div></div></div>
     <div class="fila"><div class="chip c-dat"></div><div class="nom t-dat">pin 5 · GPIO3</div>
       <div><div class="dst">→ SCL del AS5600</div>
-      <div class="why">Bus I²C 1. Esta hoja no lo toca.</div></div></div>
+      <div class="why">Bus I²C 1. Esta hoja no lo toca, y no pasa por el pogo.</div></div></div>
     <div class="fila"><div class="chip c-off"></div><div class="nom t-off">pin 7 · GPIO4</div>
       <div><div class="dst t-off">hueco vacío del Dupont</div>
       <div class="why">Esa posición del Dupont va sin terminal: el conector es de 7 vías para cubrir del 1 al 13 de una vez, y el GPIO4 no se usa.</div></div></div>
@@ -312,20 +306,19 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
       <div class="why">Es la referencia contra la que la Pi lee el 0 V del botón. Une los dos hilos blancos con soldadura y termofil en un solo hilo corto;
       ese hilo comparte el terminal con el GND del AS5600, como pide la hoja general. Si no caben dos hilos en el terminal, empalma también el del AS5600.</div></div></div>
     <div class="fila"><div class="chip c-sig"></div><div class="nom t-sig">pin 11 · GPIO17</div>
-      <div><div class="dst">→ NO del botón ▶ (hilo verde)</div>
+      <div><div class="dst">→ señal del botón ▶ (hilo verde)</div>
       <div class="why">El overlay lo vuelve la tecla → (keycode 106). Python la recibe como <code>Right</code> y C++ como <code>KEY_RIGHT</code>: siguiente vista.</div></div></div>
     <div class="fila"><div class="chip c-sig"></div><div class="nom t-sig">pin 13 · GPIO27</div>
-      <div><div class="dst">→ NO del botón ◀ (hilo azul)</div>
+      <div><div class="dst">→ señal del botón ◀ (hilo azul)</div>
       <div class="why">La tecla ← (keycode 105): vista anterior. En la otra fila, junto a él, está el pin 14 (GND): el Dupont va solo en la fila de adentro.</div></div></div>
     <div class="fila"><div class="chip c-off"></div><div class="nom t-off">el resto</div>
       <div><div class="dst t-off">sin conectar</div>
-      <div class="why">2 y 4 (5 V): la Pi se alimenta por USB-C, no por aquí. 6 y 14 (GND) quedan libres; el daño que marca la hoja general era de la Pi 4 de membrane-rig,
-      y en la Pi 5 del ISIC no hay daño reportado.</div></div></div>
+      <div class="why">2 y 4 (5 V): la Pi se alimenta por USB-C desde el DROK, no por aquí. 6 y 14 (GND) quedan libres.</div></div></div>
   </div>
 
   <div>
     <div class="esq">
-      <svg viewBox="0 0 400 424" role="img" aria-label="Esquemático de un botón: pull-up interno del RP1 a 3.3 volts, GPIO17 en el pin 11, en punteado 100 nanofaradios a tierra, 1 kiloohm en serie y 4.7 kiloohms a 3.3 volts del pin 1; el par trenzado pasa por el prensaestopas PG7 hasta el botón, NO a la señal, COM a la tierra, NC sin conectar; la tierra regresa al pin 9">
+      <svg viewBox="0 0 400 424" role="img" aria-label="Esquemático de un botón: pull-up interno del RP1 a 3.3 volts, GPIO17 en el pin 11, en punteado 100 nanofaradios a tierra, 1 kiloohm en serie y 4.7 kiloohms a 3.3 volts del pin 1; el par trenzado sale por el prensaestopas PG7 al conector pogo, donde la señal pasa por dos pines en paralelo y la tierra por otros dos; del pogo, otro tramo de par trenzado llega al botón normalmente abierto; la tierra regresa al pin 9">
         <!-- Pi -->
         <rect x="10" y="14" width="118" height="292" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
         <text x="18" y="32" font-size="12" font-weight="500">Raspberry Pi 5</text>
@@ -356,7 +349,7 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
         <text x="182" y="166" font-size="12" class="s">1 kΩ</text>
         <line x1="216" y1="140" x2="244" y2="140" stroke="#8a6d00" stroke-width="2"/>
         <circle cx="244" cy="140" r="3.4" fill="#8a6d00"/>
-        <!-- 4.7 k a 3.3 V opcional -->
+        <!-- 4.7 k a 3.3 V recomendado -->
         <line x1="244" y1="140" x2="244" y2="118" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2"/>
         <polyline points="244,118 251,114 237,108 251,102 237,96 251,90 244,86" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/>
         <line x1="244" y1="86" x2="244" y2="66" stroke="#1f5e8b" stroke-width="1.4" stroke-dasharray="3 2"/>
@@ -364,33 +357,40 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
         <text x="258" y="70" font-size="12" class="tp">3.3 V · pin 1</text>
         <text x="230" y="106" text-anchor="end" font-size="12" class="s">4.7 kΩ</text>
         <!-- pared de la caja y PG7 -->
-        <line x1="266" y1="126" x2="266" y2="236" stroke="#9e9e9e" stroke-width="1.4" stroke-dasharray="6 4"/>
-        <rect x="260" y="128" width="12" height="70" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
-        <text x="278" y="120" font-size="12" class="s">PG7</text>
-        <line x1="244" y1="140" x2="276" y2="140" stroke="#8a6d00" stroke-width="2"/>
-        <!-- par trenzado -->
-        <polyline points="276,140 286,186 296,140 306,186 316,140" fill="none" stroke="#8a6d00" stroke-width="2"/>
-        <polyline points="276,186 286,140 296,186 306,140 316,186" fill="none" stroke="currentColor" stroke-width="2"/>
-        <text x="262" y="252" font-size="12" class="s">par trenzado del UTP</text>
-        <text x="262" y="268" font-size="12" class="tb">largo: por confirmar</text>
-        <!-- botón SPDT -->
-        <text x="316" y="120" font-size="12" font-weight="500">botón ▶</text>
-        <polyline points="316,140 360,140 360,163.4" fill="none" stroke="#8a6d00" stroke-width="2"/>
-        <circle cx="360" cy="166" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <text x="366" y="170" font-size="12">NO</text>
-        <line x1="316" y1="186" x2="319.4" y2="186" stroke="currentColor" stroke-width="2"/>
-        <circle cx="322" cy="186" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <text x="300" y="206" font-size="12">COM</text>
-        <line x1="324.4" y1="187.3" x2="357.6" y2="205" stroke="currentColor" stroke-width="2"/>
-        <circle cx="360" cy="206" r="2.6" fill="none" stroke="#9e9e9e" stroke-width="1.6"/>
-        <line x1="362.6" y1="206" x2="380" y2="206" stroke="#9e9e9e" stroke-width="1.6"/>
-        <line x1="380" y1="201" x2="390" y2="211" stroke="#9e9e9e" stroke-width="1.4"/>
-        <line x1="380" y1="211" x2="390" y2="201" stroke="#9e9e9e" stroke-width="1.4"/>
-        <text x="366" y="198" font-size="12" class="to">NC</text>
-        <line x1="340" y1="196" x2="340" y2="226" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2"/>
-        <line x1="330" y1="226" x2="350" y2="226" stroke="currentColor" stroke-width="2"/>
+        <line x1="264" y1="120" x2="264" y2="214" stroke="#9e9e9e" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <rect x="258" y="128" width="12" height="70" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text x="268" y="118" text-anchor="middle" font-size="12" class="s">PG7</text>
+        <line x1="244" y1="140" x2="270" y2="140" stroke="#8a6d00" stroke-width="2"/>
+        <!-- par trenzado del arnés -->
+        <polyline points="270,140 280,186 290,140" fill="none" stroke="#8a6d00" stroke-width="2"/>
+        <polyline points="270,186 280,140 290,186" fill="none" stroke="currentColor" stroke-width="2"/>
+        <!-- pogo: dos mitades, dos pines por línea -->
+        <rect x="292" y="124" width="12" height="78" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="306" y="124" width="12" height="78" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <polyline points="290,140 292,140 292,134 320,134" fill="none" stroke="#8a6d00" stroke-width="1.6"/>
+        <polyline points="292,140 292,146 320,146" fill="none" stroke="#8a6d00" stroke-width="1.6"/>
+        <line x1="320" y1="134" x2="320" y2="146" stroke="#8a6d00" stroke-width="1.6"/>
+        <polyline points="290,186 292,186 292,180 320,180" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <polyline points="292,186 292,192 320,192" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="320" y1="180" x2="320" y2="192" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="305" cy="134" r="2.4" fill="#8a6d00"/>
+        <circle cx="305" cy="146" r="2.4" fill="#8a6d00"/>
+        <circle cx="305" cy="180" r="2.4" fill="currentColor"/>
+        <circle cx="305" cy="192" r="2.4" fill="currentColor"/>
+        <text x="305" y="118" text-anchor="middle" font-size="12">pogo</text>
+        <!-- par trenzado del manubrio -->
+        <polyline points="320,140 336,140 336,170 341.4,170" fill="none" stroke="#8a6d00" stroke-width="2"/>
+        <polyline points="320,186 384,186 384,170 378.6,170" fill="none" stroke="currentColor" stroke-width="2"/>
+        <!-- botón normalmente abierto -->
+        <text x="360" y="118" text-anchor="middle" font-size="12" font-weight="500">botón ▶</text>
+        <circle cx="344" cy="170" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="376" cy="170" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="340" y1="158" x2="380" y2="158" stroke="currentColor" stroke-width="2"/>
+        <line x1="360" y1="158" x2="360" y2="146" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="353" y1="146" x2="367" y2="146" stroke="currentColor" stroke-width="2"/>
+        <text x="360" y="208" text-anchor="middle" font-size="12">1NO</text>
         <!-- regreso a tierra -->
-        <polyline points="276,186 252,186 252,272 50,272" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polyline points="270,186 252,186 252,272 50,272" fill="none" stroke="currentColor" stroke-width="2"/>
         <circle cx="158" cy="272" r="3.4" fill="currentColor"/>
         <circle cx="50" cy="272" r="4" fill="currentColor"/>
         <text x="18" y="262" font-size="12">pin 9 · GND</text>
@@ -400,12 +400,16 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
         <line x1="44" y1="291" x2="56" y2="291" stroke="currentColor" stroke-width="2"/>
         <line x1="48" y1="296" x2="52" y2="296" stroke="currentColor" stroke-width="2"/>
         <text x="64" y="294" font-size="12" class="s">= chasis</text>
+        <!-- tramos -->
+        <text x="262" y="234" font-size="12" class="tg">aquí se separa</text>
+        <text x="262" y="250" font-size="12" class="s">un par por botón</text>
+        <text x="262" y="266" font-size="12" class="tb">largos: por confirmar</text>
         <!-- notas -->
-        <text x="10" y="330" font-size="12" class="s">Punteado: opcional, no viene en el BOM (duda 4).</text>
-        <text x="10" y="346" font-size="12" class="s">Gris punteado: pared de la caja, con su PG7.</text>
-        <text x="10" y="362" font-size="12" class="s">El ◀ es igual: pin 13 · GPIO27, con su propio par.</text>
-        <text x="10" y="378" font-size="12" class="tk">Al apretar: 3.3 V ÷ pull-up; con 4.7 kΩ, 0.7 mA ✓</text>
-        <text x="10" y="394" font-size="12" class="tk">Contacto de oro: aguanta 30 V CC y 100 mA ✓</text>
+        <text x="10" y="330" font-size="12" class="s">Punteado: no viene en las compras (duda 4).</text>
+        <text x="10" y="346" font-size="12" class="s">El 4.7 kΩ se recomienda: el contacto es de plata.</text>
+        <text x="10" y="362" font-size="12" class="s">El ◀ es igual: pin 13 · GPIO27, pogo 3 y 4.</text>
+        <text x="10" y="378" font-size="12" class="tk">Al apretar: 3.3 V ÷ 4.7 kΩ = 0.7 mA ✓</text>
+        <text x="10" y="394" font-size="12" class="tk">Botón y pogo aguantan 2 A a 36 V ✓</text>
         <text x="10" y="412" font-size="12" class="tb">✗ Ningún hilo de botón va a 5 V ni a 12 V.</text>
       </svg>
     </div>
@@ -413,10 +417,10 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
       <span><i style="border-color:#8a6d00"></i>señal del botón</span>
       <span><i style="border-color:#1f5e8b"></i>3.3 V</span>
       <span><i style="border-color:var(--gnd)"></i>tierra</span>
-      <span><i style="border-color:#9e9e9e; border-top-style:dashed"></i>sin conectar / pared</span>
+      <span><i style="border-color:#9e9e9e; border-top-style:dashed"></i>pared de la caja / opcional</span>
     </div>
-    <p class="tiny sub" style="margin-top:6px">La tierra de la Pi es el chasis: el negativo del convertidor va al negativo de la batería (hoja Alimentación).
-    Por eso un hilo de botón pelado que toca el cuadro se lee «apretado» (duda 3).</p>
+    <p class="tiny sub" style="margin-top:6px">La tierra de la Pi es el chasis: el negativo del DROK va al negativo de la batería (hoja Alimentación).
+    Por eso un hilo de botón pelado que toca el cuadro se lee «apretado» (duda 3). En el pogo, cada línea pasa por <b>dos pines en paralelo</b>: para cortarla tienen que abrirse los dos a la vez.</p>
 
     <div class="caja" style="margin-top:14px">
       <h3>¿Cabe? Los números</h3>
@@ -424,79 +428,223 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
         <table style="min-width:440px">
           <tr><th>Qué</th><th>Valor</th><th>Contra qué</th></tr>
           <tr><td>Suelto</td><td>3.3 V, sin corriente</td><td class="t-ok">entrada de 3.3 V ✓</td></tr>
-          <tr><td>Apretado</td><td>≈ 0 V: contacto &lt; 50 mΩ y ~3 m de ida y vuelta de 24–26 AWG ≈ 0.25–0.4 Ω, por 1 mA o menos: &lt; 1 mV</td><td class="t-ok">muy abajo de cualquier umbral de «bajo» ✓</td></tr>
-          <tr><td>Corriente, solo pull-up interno</td><td>3.3 V ÷ pull-up del RP1 <span class="pend">por confirmar</span> (con los 33–73 kΩ de la Pi 4 serían 45–100 µA)</td><td class="t-ok">máx. del contacto: 100 mA ✓</td></tr>
-          <tr><td>Corriente, con 4.7 kΩ</td><td>3.3 V ÷ 4.7 kΩ = 0.70 mA</td><td class="t-ok">100 mA ✓</td></tr>
-          <tr><td>Voltaje sobre el contacto</td><td>3.3 V</td><td class="t-ok">máx. 30 V CC ✓</td></tr>
-          <tr><td>Rebote</td><td>&lt; 5 ms (Schurter)</td><td class="t-ok">antirrebote del driver: 5 ms ✓, justo</td></tr>
-          <tr><td>Corriente mínima</td><td>Schurter no la publica</td><td>el oro no forma óxido; Schurter lo pone justo en la versión de 100 mA, la de señales</td></tr>
+          <tr><td>Apretado</td><td>≈ 0 V: botón 50 mΩ + pogo 15 mΩ (dos pines de 30 mΩ en paralelo) + ~3 m de 24–26 AWG ≈ 0.3–0.4 Ω, por 1 mA o menos: &lt; 1 mV</td><td class="t-ok">muy abajo de cualquier umbral de «bajo» ✓</td></tr>
+          <tr><td>Corriente, solo pull-up interno</td><td>3.3 V ÷ pull-up del RP1 <span class="pend">por confirmar</span> (con los 33–73 kΩ de la Pi 4 serían 45–100 µA)</td><td>poca para un contacto de plata: de ahí el 4.7 kΩ</td></tr>
+          <tr><td>Corriente, con 4.7 kΩ</td><td>3.3 V ÷ 4.7 kΩ = 0.70 mA</td><td class="t-ok">botón 2 A, pogo 2 A por pin ✓</td></tr>
+          <tr><td>Voltaje sobre el contacto</td><td>3.3 V</td><td class="t-ok">botón y pogo: 36 V CC ✓</td></tr>
+          <tr><td>Rebote del botón</td><td>Langir no lo publica</td><td>driver: 5 ms; app: 250 ms (<code>OBD2_BTN_MS</code>)</td></tr>
+          <tr><td>Rebote del pogo</td><td>resortes de 60 ± 20 g por pin, carrera de 1.5 mm; con baches, <span class="pend">por confirmar</span></td><td>app: 250 ms (<code>OBD2_BTN_MS</code>)</td></tr>
         </table>
       </div>
       <p class="why" style="margin:0">Raspberry Pi no publica ni el valor del pull-up ni el umbral de «bajo» del RP1: su tabla de GPIO llega hasta la Pi 4 y el datasheet del RP1 no los trae.
-      Con el botón apretado la línea está en 0 V, así que el umbral exacto no cambia nada. El pull-up se mide en el paso 7 de «Antes de energizar».</p>
+      Con el botón apretado la línea está en 0 V, así que el umbral exacto no cambia nada. El pull-up se mide en el paso 8 de «Antes de energizar».</p>
     </div>
   </div>
 </div>
 
 <!-- ======================================================= -->
-<h2>2 · El cable: un par trenzado por botón</h2>
+<h2>2 · El conector pogo: el manubrio se quita sin herramienta</h2>
 
 <div class="cols">
   <div>
-    <h3>Por qué un par del UTP por botón y no un cable de 3 hilos</h3>
+    <div class="esq">
+      <svg viewBox="0 0 400 312" role="img" aria-label="Las dos caras del conector pogo magnético de 6 pines, vistas de frente: la mitad del manubrio con pines de resorte y la del arnés con contactos planos, una espejo de la otra. Fila de arriba de 4 pines y fila de abajo de 2, con un imán en cada extremo. Pines 1 y 2 para siguiente, 3 y 4 para anterior, 5 y 6 para tierra. Abajo, de lado: la mitad del arnés en un soporte fijo y la del manubrio sujeta con un tope impreso, con grasa dieléctrica entre las caras">
+        <text x="100" y="16" text-anchor="middle" font-size="12" font-weight="500">Manubrio: pines de resorte</text>
+        <text x="300" y="16" text-anchor="middle" font-size="12" font-weight="500">Arnés: contactos planos</text>
+        <!-- etiquetas de línea, mitad del manubrio -->
+        <text x="67" y="36" text-anchor="middle" font-size="12" class="tg">▶</text>
+        <text x="89" y="36" text-anchor="middle" font-size="12" class="tg">▶</text>
+        <text x="111" y="36" text-anchor="middle" font-size="12" class="tg">◀</text>
+        <text x="133" y="36" text-anchor="middle" font-size="12" class="tg">◀</text>
+        <!-- carcasa manubrio -->
+        <rect class="box" x="14" y="42" width="172" height="82" rx="6"/>
+        <rect x="22" y="67" width="22" height="32" rx="2" fill="#9e9e9e"/>
+        <rect x="156" y="67" width="22" height="32" rx="2" fill="#9e9e9e"/>
+        <rect x="52" y="54" width="96" height="58" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="67" cy="70" r="9" fill="none" stroke="#8a6d00" stroke-width="2"/>
+        <circle cx="89" cy="70" r="9" fill="none" stroke="#8a6d00" stroke-width="2"/>
+        <circle cx="111" cy="70" r="9" fill="none" stroke="#8a6d00" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="133" cy="70" r="9" fill="none" stroke="#8a6d00" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="89" cy="96" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="111" cy="96" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="67" y="74" text-anchor="middle" font-size="12" font-weight="500">1</text>
+        <text x="89" y="74" text-anchor="middle" font-size="12" font-weight="500">2</text>
+        <text x="111" y="74" text-anchor="middle" font-size="12" font-weight="500">3</text>
+        <text x="133" y="74" text-anchor="middle" font-size="12" font-weight="500">4</text>
+        <text x="89" y="100" text-anchor="middle" font-size="12" font-weight="500">5</text>
+        <text x="111" y="100" text-anchor="middle" font-size="12" font-weight="500">6</text>
+        <text x="100" y="140" text-anchor="middle" font-size="12">5 y 6: GND</text>
+        <!-- etiquetas de línea, mitad del arnés (espejo) -->
+        <text x="267" y="36" text-anchor="middle" font-size="12" class="tg">◀</text>
+        <text x="289" y="36" text-anchor="middle" font-size="12" class="tg">◀</text>
+        <text x="311" y="36" text-anchor="middle" font-size="12" class="tg">▶</text>
+        <text x="333" y="36" text-anchor="middle" font-size="12" class="tg">▶</text>
+        <!-- carcasa arnés -->
+        <rect class="box" x="214" y="42" width="172" height="82" rx="6"/>
+        <rect x="222" y="67" width="22" height="32" rx="2" fill="#9e9e9e"/>
+        <rect x="356" y="67" width="22" height="32" rx="2" fill="#9e9e9e"/>
+        <rect x="252" y="54" width="96" height="58" rx="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="267" cy="70" r="9" fill="none" stroke="#8a6d00" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="289" cy="70" r="9" fill="none" stroke="#8a6d00" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="311" cy="70" r="9" fill="none" stroke="#8a6d00" stroke-width="2"/>
+        <circle cx="333" cy="70" r="9" fill="none" stroke="#8a6d00" stroke-width="2"/>
+        <circle cx="289" cy="96" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="311" cy="96" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="267" y="74" text-anchor="middle" font-size="12" font-weight="500">4</text>
+        <text x="289" y="74" text-anchor="middle" font-size="12" font-weight="500">3</text>
+        <text x="311" y="74" text-anchor="middle" font-size="12" font-weight="500">2</text>
+        <text x="333" y="74" text-anchor="middle" font-size="12" font-weight="500">1</text>
+        <text x="289" y="100" text-anchor="middle" font-size="12" font-weight="500">6</text>
+        <text x="311" y="100" text-anchor="middle" font-size="12" font-weight="500">5</text>
+        <text x="300" y="140" text-anchor="middle" font-size="12">5 y 6: GND</text>
+        <!-- notas de la vista de frente -->
+        <text x="200" y="162" text-anchor="middle" font-size="12" class="s">cada cara vista de frente: una es el espejo de la otra</text>
+        <text x="200" y="178" text-anchor="middle" font-size="12" class="tb">pinta el pin 1 en las dos mitades antes de soldar</text>
+        <!-- de lado, montado -->
+        <text x="10" y="204" font-size="12" font-weight="500">De lado, montado</text>
+        <rect x="128" y="214" width="62" height="62" rx="3" fill="none" stroke="#9e9e9e" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <rect class="box" x="146" y="222" width="42" height="46" rx="3"/>
+        <rect class="box" x="192" y="222" width="42" height="46" rx="3"/>
+        <line x1="190" y1="222" x2="190" y2="268" stroke="#1f5e8b" stroke-width="2"/>
+        <path d="M184 214 H246 V232" fill="none" stroke="#9e9e9e" stroke-width="2.4"/>
+        <line x1="146" y1="245" x2="60" y2="245" stroke="#8a6d00" stroke-width="2.4"/>
+        <line x1="234" y1="245" x2="300" y2="245" stroke="#8a6d00" stroke-width="2.4"/>
+        <text x="10" y="236" font-size="12" class="s">a la caja (PG7)</text>
+        <text x="306" y="249" font-size="12" class="s">a los botones</text>
+        <text x="252" y="222" font-size="12" class="s">tope impreso</text>
+        <text x="10" y="270" font-size="12" class="s">soporte fijo</text>
+        <line x1="82" y1="266" x2="128" y2="262" stroke="#9e9e9e" stroke-width="0.8"/>
+        <line x1="190" y1="270" x2="190" y2="286" stroke="currentColor" stroke-width="0.8"/>
+        <text x="190" y="302" text-anchor="middle" font-size="12" class="tp">grasa dieléctrica entre las caras</text>
+      </svg>
+    </div>
+    <p class="tiny sub" style="margin-top:6px">Así se ve el de 6 pines en las fotos de la ficha: 4 pines arriba, 2 abajo y un imán en cada extremo.
+    La numeración es mía, no del fabricante, y la posición exacta de la fila de abajo es aproximada: <span class="pend">por confirmar</span> con la pieza en la mano.
+    Rayado: los pines del ◀.</p>
+
+    <div class="tabla" style="margin-top:10px">
+      <table>
+        <tr><th>Pines del pogo</th><th>Línea</th><th>Lado manubrio</th><th>Lado arnés</th><th>En la Pi</th></tr>
+        <tr><td>1 y 2</td><td class="t-sig">▶ siguiente</td><td>verde, al tornillo A del ▶</td><td>verde</td><td>pin 11 · GPIO17</td></tr>
+        <tr><td>3 y 4</td><td class="t-sig">◀ anterior</td><td>azul, al tornillo A del ◀</td><td>azul</td><td>pin 13 · GPIO27</td></tr>
+        <tr><td>5 y 6</td><td>GND</td><td>blanco/verde al 5, blanco/azul al 6</td><td>igual</td><td>pin 9 · GND (empalme)</td></tr>
+      </table>
+    </div>
+    <p class="why">Cada hilo va soldado a un pin y un puente corto de alambre une ese pin con su pareja (1–2, 3–4, 5–6) por la parte de atrás.
+    Los dos pines de cada línea quedan lado a lado: si el agua o la grasa unen dos pines vecinos de la misma línea, no pasa nada.
+    La tierra va en la fila de abajo, aparte de las dos señales.</p>
+  </div>
+
+  <div>
+    <h3>La pieza</h3>
+    <p class="why" style="margin-bottom:6px"><a href="https://www.amazon.com.mx/dp/B0D73F82YX">Amazon B0D73F82YX</a> (EndyTech, $139.44 por par): un par macho + hembra de 6 pines,
+    sin cable. Compra dos pares: uno de repuesto.</p>
+    <ul class="datos" style="margin-top:0">
+      <li>36 V CC y 2 A por pin; resistencia de contacto de 30 mΩ máx.; 20 000 conexiones como mínimo.</li>
+      <li>Latón chapado en oro sobre níquel, resortes de acero inoxidable de 60 ± 20 g, carrera de 1.5 mm; carcasa de PA46; imanes de neodimio N52.</li>
+      <li>El título dice «impermeable», pero la ficha no da grado IP. Lo que sí puede sellar es cada mitad por detrás; la unión entre las caras queda al aire. <span class="pend">por confirmar</span></li>
+      <li>Paso de 2.2 mm según el título. La ficha no trae dibujo con cotas ni dice si los imanes solo pegan en un sentido. <span class="pend">por confirmar</span></li>
+    </ul>
+
+    <h3>Por qué es seguro con pull-up</h3>
     <ul>
-      <li><b>Ya lo tienes:</b> el UTP Cat5e del inventario. El cable de 3 hilos habría que comprarlo.</li>
+      <li><b>Abierto = suelto.</b> Con el pull-up, la línea solo baja a 0 V si hay un camino de metal a tierra. Un pin que rebota o se separa abre ese camino,
+      y una línea abierta se queda en 3.3 V: se lee «suelto». Ninguna vibración del pogo puede inventar un toque que no diste.</li>
+      <li><b>Lo único que puede hacer un rebote</b> es partir un toque de verdad en dos: apretado → suelto un instante → apretado. Eso sería cambiar de vista dos veces.
+      Para eso está <code>OBD2_BTN_MS</code>: la app, en Python y en C++, ignora un segundo cambio de vista que llegue antes de <b>250 ms</b>. Se ajusta con esa variable; <code>0</code> lo apaga (README).</li>
+      <li><b>Nada se quema.</b> En el conector no hay más de 3.3 V, y por un pull-up: con el de 4.7 kΩ, 0.7 mA como mucho. Un corto entre dos pines, o de un pin al cuadro,
+      no daña nada: el pogo aguanta 2 A por pin. Lo peor es leer «apretado» mientras dure (duda 3).</li>
+      <li><b>Dos pines por línea.</b> Para cortar la línea tienen que abrirse los dos al mismo tiempo, y la resistencia baja a la mitad.</li>
+    </ul>
+
+    <h3>Montaje</h3>
+    <ul>
+      <li><b>Qué mitad va dónde.</b> La de contactos planos (hembra), en el arnés, que se queda en la moto; la de resortes (macho), del lado de los botones.
+      Así, sin el manubrio, lo que queda expuesto son planos hundidos, fáciles de limpiar y de tapar. <span class="pend">por confirmar</span> cuál es cuál al recibirlo.</li>
+      <li><b>Grasa dieléctrica</b> (de silicón) en una capa delgada sobre las dos caras: los resortes la atraviesan y el agua no se queda entre los pines.
+      Es la defensa contra el único caso que sí finge un toque: agua uniendo una señal con la tierra. No viene en las compras.</li>
+      <li><b>El imán no basta contra los baches.</b> Los seis resortes empujan para separar las mitades (unos 3.5 N en total) y Amazon no publica la fuerza de los imanes.
+      La mitad del arnés va fija en un soporte impreso; la del manubrio, sujeta con un tope o una pestaña impresa, o con un cincho. El imán alinea; el tope sostiene.</li>
+      <li><b>Marca la orientación.</b> Cada cara vista de frente es el espejo de la otra, así que es fácil soldar ▶ y ◀ cruzados. Pinta el pin 1 en las dos mitades,
+      suelda una, únelas y prueba continuidad pin por pin (paso 3 de «Antes de energizar») antes de soldar la otra.
+      Si los imanes dejan pegarlo volteado, imprime una pestaña que solo entre de un lado. <span class="pend">por confirmar</span></li>
+      <li><b>Sella la parte de atrás</b> de cada mitad con termofil en cada pin y silicón neutro encima, cuando ya probaste la continuidad.
+      Con el paso de 2.2 mm, la soldadura de un pin queda muy cerca de la del vecino: revisa con lupa que no se toquen.</li>
+      <li><b>Sin manubrio, tapa la mitad del arnés.</b> Sus contactos tienen 3.3 V por el pull-up: si tocan el cuadro, la Pi lee «apretado» todo el tiempo. No se daña nada, pero la vista puede avanzar sola.</li>
+    </ul>
+
+    <div class="caja">
+      <h3>El sensor de dirección no pasa por aquí</h3>
+      <p style="margin:0 0 6px">El AS5600 va fijo al cuadro y su cable va directo a la caja por su propio PG7 (hoja Dirección). Por el pogo solo pasan ▶, ◀ y GND.</p>
+      <p class="why" style="margin:0">Los imanes del pogo son N52: mantén el pogo lejos del AS5600 y de su imán, porque el chip mide campo magnético.
+      Con todo montado, pega y despega el pogo y mira el ángulo crudo del sensor: no debe moverse. <span class="pend">por confirmar</span> la distancia mínima.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2>3 · El cable: un par trenzado por botón, a los dos lados del pogo</h2>
+
+<div class="cols">
+  <div>
+    <h3>Por qué un par del UTP por botón</h3>
+    <ul>
+      <li><b>Ya lo tienes:</b> el UTP Cat5e del inventario; no hay que comprar cable de 3 hilos.</li>
       <li><b>Cada señal viaja trenzada con su propia tierra.</b> El lazo que forman los dos hilos casi no encierra área, así que el campo de las bobinas de encendido
-      y del faro casi no le induce nada. Con 3 hilos, el ▶ y el ◀ compartirían un solo regreso y uno de los dos quedaría sin pareja.</li>
+      y del faro casi no le induce nada.</li>
       <li><b>El forro es una segunda capa de aislamiento</b> contra el roce en los topes del manubrio, que es lo que evita el caso del 12 V (duda 3).</li>
-      <li><b>Ojo con el BOM:</b> dice «uno [par] para los botones». Un par son dos hilos y dos botones necesitan al menos tres. Usa dos pares.</li>
+      <li><b>Dos tramos:</b> del botón al pogo (manubrio, corto) y del pogo a la caja (arnés). Los dos con los mismos colores, para que el pogo sea lo único que cambia.</li>
     </ul>
     <div class="tabla">
       <table style="min-width:440px">
-        <tr><th>Par</th><th>Hilo</th><th>En el botón</th><th>En el Dupont</th></tr>
-        <tr><td>verde</td><td>verde</td><td>NO del ▶</td><td>pin 11 · GPIO17</td></tr>
-        <tr><td>verde</td><td>blanco/verde</td><td>COM del ▶</td><td>pin 9 · GND (empalme)</td></tr>
-        <tr><td>azul</td><td>azul</td><td>NO del ◀</td><td>pin 13 · GPIO27</td></tr>
-        <tr><td>azul</td><td>blanco/azul</td><td>COM del ◀</td><td>pin 9 · GND (empalme)</td></tr>
-        <tr><td class="t-off">naranja y café</td><td class="t-off">los cuatro</td><td class="t-off">sin conectar</td><td class="t-off">sin conectar</td></tr>
+        <tr><th>Par</th><th>Hilo</th><th>En el botón</th><th>En el pogo</th><th>En el Dupont</th></tr>
+        <tr><td>verde</td><td>verde</td><td>tornillo A del ▶</td><td>1 y 2</td><td>pin 11 · GPIO17</td></tr>
+        <tr><td>verde</td><td>blanco/verde</td><td>tornillo B del ▶</td><td>5</td><td>pin 9 · GND (empalme)</td></tr>
+        <tr><td>azul</td><td>azul</td><td>tornillo A del ◀</td><td>3 y 4</td><td>pin 13 · GPIO27</td></tr>
+        <tr><td>azul</td><td>blanco/azul</td><td>tornillo B del ◀</td><td>6</td><td>pin 9 · GND (empalme)</td></tr>
+        <tr><td class="t-off">naranja y café</td><td class="t-off">los cuatro</td><td class="t-off">sin conectar</td><td class="t-off">—</td><td class="t-off">sin conectar</td></tr>
       </table>
     </div>
     <p class="why">Los colores son los de la norma del Cat5e (pares naranja, verde, azul y café). <b>Verde y azul, y no naranja</b>, a propósito: el cable del sensor usa los pares naranja y café
     (hoja Dirección), y su naranja va al pin 1 (3.3 V). Si los dos cables trajeran un naranja, al armar el Dupont podrías cruzarlos, y un botón en el pin 1 pone el 3.3 V en corto cada vez que lo aprietas.
     Así, entre los hilos que llegan al Dupont cada color aparece una sola vez. Los pares naranja y café de este cable no se cortan: dóblalos hacia atrás con termofil en las puntas,
-    lejos del Dupont, y te sirven de repuesto o para un tercer botón.</p>
+    lejos del Dupont.</p>
 
     <h3>Antes de cortar, revisa tres cosas del cable</h3>
     <ul>
       <li><b>Que sea multifilar, no sólido.</b> Pela una punta: si cada hilo es un solo alambre, es cable de instalación y se rompe por fatiga con el giro del manubrio.
       Los cables de parcheo (los que ya traen conector) suelen ser multifilares. <span class="pend">por confirmar</span></li>
-      <li><b>Que entre en el PG7.</b> El prensaestopas sella cables de 3 a 6 mm (BOM) y un Cat5e suele andar por 5–6 mm: mídelo con el vernier. <span class="pend">por confirmar</span></li>
-      <li><b>Que alcance.</b> El BOM dice que tu UTP mide de 1 a 2 m y de él salen dos tramos: este (~1.5 m, sin medir) y el del sensor (&lt; 50 cm).
-      Con 1 m no alcanza. Mide el cable y el cordón antes de cortar. <span class="pend">por confirmar</span></li>
+      <li><b>Que entre en el PG7.</b> El prensaestopas sella cables de 3 a 6 mm y un Cat5e suele andar por 5–6 mm: mídelo con el vernier. <span class="pend">por confirmar</span></li>
+      <li><b>Que alcance.</b> El BOM dice que tu UTP mide de 1 a 2 m y de él salen tres tramos: los dos de los botones (~1.5 m en total, sin medir) y el del sensor (&lt; 50 cm).
+      Mide el cable y el cordón antes de cortar. <span class="pend">por confirmar</span></li>
     </ul>
 
     <h3>Las puntas</h3>
     <ul>
-      <li><b>En el botón:</b> las lengüetas son «quick connect» de 2.8 × 0.5 mm. Llevan zapatas hembra de 2.8 mm aisladas, de las de cable delgado (26–22 AWG).
-      El hilo del UTP es de 24 o 26 AWG: si la zapata no lo muerde bien, dobla la punta pelada para engrosarla, o suelda rápido para no calentar el microinterruptor.</li>
+      <li><b>En el botón:</b> terminales de tornillo. Estaña la punta del hilo o ponle una terminal de horquilla chica del kit de terminales, y aprieta.
+      Un hilo de 24–26 AWG suelto bajo un tornillo se afloja con la vibración: dóblalo en U alrededor del tornillo o usa la horquilla.
+      <span class="pend">por confirmar</span> la medida del tornillo (la tabla marca Ø2.5).</li>
+      <li><b>En el pogo:</b> soldados, con puente por pareja y termofil (sección 2).</li>
       <li><b>En la caja:</b> los dos pares entran juntos, dentro de su forro, por un PG7 propio. Adentro, el verde y el azul van a sus terminales Dupont;
       los dos blancos se empalman en un solo hilo al pin 9.</li>
     </ul>
 
     <div class="caja" style="margin-top:12px">
-      <h3 class="t-bad">Para armarlo falta, y no viene en el BOM</h3>
+      <h3 class="t-bad">Para armarlo falta, y no viene en las compras</h3>
       <ul style="margin:0">
-        <li>4 zapatas hembra aisladas de 2.8 × 0.5 mm, para cable de 26–22 AWG (más repuestos).</li>
-        <li>La carcasa Dupont 1 × 7 y sus terminales hembra (los comparte con el sensor de dirección), o cables Dupont hembra ya armados.</li>
-        <li>Opcional, lo punteado: 2 resistencias de 1 kΩ, 2 de 4.7 kΩ (¼ W) y 2 capacitores cerámicos de 100 nF (X7R, 50 V), más una tirita de placa perforada.</li>
+        <li>Grasa dieléctrica de silicón, para las caras del pogo.</li>
+        <li>2 resistencias de 4.7 kΩ (¼ W), recomendadas. Opcionales: 2 de 1 kΩ y 2 capacitores cerámicos de 100 nF (X7R, 50 V), más una tirita de placa perforada.</li>
+        <li>Silicón neutro para sellar la parte de atrás de cada mitad del pogo.</li>
         <li>Opcional, contra un toque al 12 V: 4 diodos Schottky BAT85, dos por botón (duda 3).</li>
+        <li>Impresos en PETG o ASA: la abrazadera de los botones (agujero de 16 mm, cerrada por detrás), el soporte de la mitad del arnés, el tope de la del manubrio y una tapa para la del arnés.</li>
       </ul>
+      <p class="why" style="margin:8px 0 0">Sí vienen: el kit Dupont con pinzas (carcasa 1 × 7 y terminales hembra), el kit de terminales, el termofil y los PG7.</p>
     </div>
   </div>
 
   <div>
     <div class="esq">
-      <svg viewBox="0 0 400 328" role="img" aria-label="Vista desde arriba del frente de la moto: caja de la Pi fija detrás del tablero, columna de dirección con las tijas y la horquilla, semimanubrios; los botones en el semimanubrio izquierdo, el cable va por dentro de la horquilla izquierda y por arriba de la columna, hace un lazo de holgura y entra a la caja por el PG7">
+      <svg viewBox="0 0 400 328" role="img" aria-label="Vista desde arriba del frente de la moto: caja de la Pi fija detrás del tablero, columna de dirección con las tijas y la horquilla, semimanubrios; los botones en el semimanubrio izquierdo y junto a ellos el conector pogo; el cable va por dentro de la horquilla izquierda y por arriba de la columna, hace un lazo de holgura y entra a la caja por el PG7">
         <text x="10" y="18" font-size="12" font-weight="500">Vista desde arriba</text>
         <text x="390" y="18" text-anchor="end" font-size="12" class="s">↑ frente de la moto</text>
         <!-- caja fija -->
@@ -525,6 +673,10 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
         <text x="300" y="236" font-size="12" class="s">acelerador</text>
         <!-- ruta del cable -->
         <path d="M 90 202 L 140 187 L 152 152 L 160 124 A 9 9 0 1 1 178 124 A 9 9 0 1 1 160 124 L 166 100 L 173 84" fill="none" stroke="#8a6d00" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- pogo -->
+        <rect x="139" y="160" width="14" height="12" rx="2" fill="#1f5e8b" transform="rotate(-72 146 166)"/>
+        <text x="236" y="146" font-size="12" class="tp">pogo: aquí se separa</text>
+        <line x1="232" y1="142" x2="153" y2="164" stroke="currentColor" stroke-width="0.8"/>
         <text x="192" y="128" font-size="12" class="tg">lazo de holgura</text>
         <text x="10" y="92" font-size="12">por dentro de</text>
         <text x="10" y="106" font-size="12">la horquilla y</text>
@@ -534,29 +686,32 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
         <text x="10" y="162" font-size="12" class="s">de los mandos</text>
         <text x="10" y="176" font-size="12" class="s">(p. 683)</text>
         <!-- notas -->
-        <text x="10" y="284" font-size="12" class="s">Línea dorada: el UTP de los botones.</text>
+        <text x="10" y="284" font-size="12" class="s">Línea dorada: el UTP de los botones; azul: el pogo.</text>
         <text x="10" y="300" font-size="12" class="s">Giran: manubrio, horquilla y tijas. Fijos: caja y tablero.</text>
         <text x="10" y="318" font-size="12">De tope a tope, el cable no se estira ni se pellizca.</text>
       </svg>
     </div>
-    <p class="tiny sub" style="margin-top:6px">Esquema, no a escala. La caja va fija al frente, así que el cable cruza el eje del giro: el lazo junto a la columna es lo que absorbe la vuelta.</p>
+    <p class="tiny sub" style="margin-top:6px">Esquema, no a escala. La caja va fija al frente, así que el cable cruza el eje del giro: el lazo junto a la columna es lo que absorbe la vuelta.
+    El pogo va entre los botones y el lazo, en una parte que no estorbe al quitar el semimanubrio; dónde exactamente, <span class="pend">por confirmar</span> en la moto.</p>
 
     <h3 style="margin-top:14px">Largo, ruta y holgura</h3>
     <ol>
       <li>Con la moto en su soporte, lleva un cordón desde el botón hasta la caja por la ruta del cable de los mandos del lado izquierdo:
       por dentro de la horquilla y por arriba de la columna (manual p. 683).</li>
-      <li>Gira el manubrio todo a la izquierda y todo a la derecha. Marca el largo en el tope que más lo estira y agrega el lazo de holgura junto a la columna.</li>
+      <li>Escoge el lugar del pogo: un punto firme donde quepa el soporte impreso y que quede del lado que sale con el manubrio. Marca ahí el corte entre los dos tramos.</li>
+      <li>Gira el manubrio todo a la izquierda y todo a la derecha. Marca el largo en el tope que más lo estira y agrega el lazo de holgura junto a la columna.
+      El pogo no debe recibir el jalón del giro: el lazo va entre el pogo y la caja.</li>
       <li>Amarra el UTP al cable original con cinchos, sin apretarlo contra los mandos ni contra el portaimán del sensor.
       Kawasaki advierte que un cable mal ruteado que no deje llegar la dirección a su tope puede causar un accidente (p. 458).</li>
     </ol>
-    <p class="why">El largo queda <span class="pend">por confirmar</span>: la hoja general dibuja ~1.5 m, pero lo que manda es el cordón.
+    <p class="why">Los largos quedan <span class="pend">por confirmar</span>: la hoja general dibuja ~1.5 m, pero lo que manda es el cordón.
     El lado también: a la izquierda los alcanza el pulgar sin soltar el acelerador. <span class="pend">por confirmar</span> el diámetro del semimanubrio con un vernier
     (22 mm esperado) para diseñar la abrazadera.</p>
   </div>
 </div>
 
 <!-- ======================================================= -->
-<h2>3 · La configuración y cómo probarlo sin la app</h2>
+<h2>4 · La configuración y cómo probarlo sin la app</h2>
 
 <div class="cols">
   <div>
@@ -566,15 +721,16 @@ si sirven los interruptores originales de la moto, qué pasa si un cable se pela
 dtoverlay=gpio-key,gpio=17,active_low=1,gpio_pull=up,keycode=106
 # Boton anterior (flecha izquierda) - pin 13
 dtoverlay=gpio-key,gpio=27,active_low=1,gpio_pull=up,keycode=105</pre>
-      <p class="why" style="margin:0">Con los comentarios en su propia línea, como pide la documentación oficial de <code>config.txt</code>.
+      <p class="why" style="margin:0">Con los comentarios en su propia línea, como pide la documentación oficial de <code>config.txt</code>. No cambia con el pogo.
       La línea <code>dtparam=i2c_arm=on</code> del sensor también va en este archivo (hoja Dirección). Se reinicia para que tome efecto.</p>
     </div>
     <ul>
       <li><b>Funciona igual en la Pi 5.</b> En su device tree, la etiqueta <code>gpio</code> que usa el overlay apunta al RP1 (<code>gpio: &amp;rp1_gpio</code>), y el driver del RP1 acepta
       los mismos <code>brcm,pins</code> y <code>brcm,pull</code> del overlay. Los números de GPIO del header son los mismos que en la Pi 4.</li>
       <li><b>Vive en la microSD de la moto.</b> La del ISIC no lo trae: cuando la Pi regresa al ISIC, el 17 y el 27 quedan como entradas comunes y el arnés se quedó en la caja de la moto.</li>
-      <li><b>No tiene parámetro de antirrebote:</b> usa los 5 ms por defecto del driver <code>gpio-keys</code>. Tampoco le pide al kernel repetir la tecla,
-      pero el entorno gráfico sí puede repetir una tecla que se queda abajo (duda 3).</li>
+      <li><b>Dos filtros contra el rebote.</b> El driver <code>gpio-keys</code> espera 5 ms (el overlay no tiene parámetro para cambiarlo) y la app ignora un segundo cambio de vista antes de
+      <code>OBD2_BTN_MS</code> = 250 ms. El primero se come el rebote fino del contacto; el segundo, el de un pogo que se mueve con un bache.
+      Si un toque rápido doble no te responde, baja el valor (p. ej. <code>OBD2_BTN_MS=150</code>); si con baches cambia de vista solo, súbelo.</li>
       <li><b>Uno u otro, no los dos:</b> con el overlay puesto, no definas <code>BTN_NEXT_GPIO</code> ni <code>BTN_PREV_GPIO</code>. El kernel ya tiene esos pines, y <code>gpiozero</code> los pediría otra vez.
       Si algún día usas la opción de <code>gpiozero</code>, en la Pi 5 dentro de un venv también necesita <code>lgpio</code>.</li>
     </ul>
@@ -600,16 +756,18 @@ sudo evtest
 #  ... type 1 (EV_KEY), code 106 (KEY_RIGHT), value 0
 #  con ◀: code 105 (KEY_LEFT)</pre>
     <p class="why"><code>ip</code> = entrada, <code>pu</code> = pull-up prendido, <code>hi</code>/<code>lo</code> = lo que lee la Pi. Si <code>pinctrl</code> dice que no tiene permiso, ponle <code>sudo</code> adelante.
-    En <code>evtest</code> aparece un dispositivo por botón; <span class="pend">por confirmar</span> el nombre exacto con el que salen en tu Pi.</p>
+    En <code>evtest</code> aparece un dispositivo por botón; <span class="pend">por confirmar</span> el nombre exacto con el que salen en tu Pi.
+    <code>pinctrl poll</code> y <code>evtest</code> ven el rebote del pogo; la app no, porque el filtro de 250 ms está en ella.</p>
     <div class="tabla">
       <table style="min-width:420px">
         <tr><th>Si ves…</th><th>Quiere decir</th></tr>
         <tr><td><code>pu | hi</code> suelto, <code>lo</code> apretado</td><td class="t-ok">Cableado y overlay bien ✓</td></tr>
         <tr><td><code>pd</code> o <code>pn</code> en vez de <code>pu</code></td><td>El overlay no cargó: revisa la línea de <code>config.txt</code> y reinicia.</td></tr>
-        <tr><td><code>lo</code> siempre, aun suelto</td><td class="t-bad">Hilo pelado contra el cuadro, o agua en las lengüetas.</td></tr>
-        <tr><td><code>lo</code> suelto y <code>hi</code> apretado</td><td>Al revés: un hilo está en el NC en vez del NO. Repite el paso 1.</td></tr>
-        <tr><td><code>hi</code> siempre, aun apretado</td><td>Cable cortado, zapata floja, o los hilos en el NO y el NC sin pasar por el COM: repite el paso 1. (Cambiar el NO por el COM no importa: el contacto es el mismo.)</td></tr>
-        <tr><td>en <code>evtest</code>, dos <code>value 1</code> por toque</td><td>Rebote más largo que 5 ms: el filtro de la duda 4 no lo arregla.</td></tr>
+        <tr><td><code>lo</code> siempre, aun suelto</td><td class="t-bad">Hilo pelado contra el cuadro, agua entre los tornillos del botón o entre los pines del pogo, o la mitad del arnés tocando metal.</td></tr>
+        <tr><td><code>lo</code> suelto y <code>hi</code> apretado</td><td>El botón es normalmente cerrado: la ficha también menciona «1NO1NC». Revisa con el multímetro (paso 1).</td></tr>
+        <tr><td><code>hi</code> siempre, aun apretado</td><td>Pogo separado o mal alineado, cable cortado, tornillo flojo, o un pin soldado en el lugar del otro (espejo): paso 3.</td></tr>
+        <tr><td>al apretar ▶ cambia el 27</td><td>▶ y ◀ cruzados en el pogo: una mitad soldada en espejo. Paso 3.</td></tr>
+        <tr><td>en <code>evtest</code>, dos <code>value 1</code> por toque</td><td>Rebote más largo que 5 ms. En la app lo tapa el filtro de 250 ms; si pasa sin baches, revisa el tope del pogo.</td></tr>
       </table>
     </div>
   </div>
@@ -624,7 +782,7 @@ sudo evtest
     <div class="co-t">«¿Los botones llevan resistencia o se alimentan?»</div>
     <div class="co-b">
       <p><b>No se alimentan.</b> Un botón es pasivo: dos piezas de metal que se tocan cuando lo aprietas. No tiene pin de corriente ni polaridad;
-      lo único que hace es unir el GPIO con la tierra.</p>
+      lo único que hace es unir el GPIO con la tierra. El pogo tampoco: son seis contactos de latón, sin electrónica.</p>
       <p><b>Para funcionar, no llevan resistencia.</b> La resistencia ya está dentro de la Pi: el overlay prende el pull-up del RP1 (<code>gpio_pull=up</code>),
       que jala la línea a 3.3 V mientras el botón está suelto. Al apretar, el botón la lleva a 0 V y el kernel manda la tecla.</p>
       <p><b>Nunca a 3.3 V, 5 V ni 12 V.</b> Entre el GPIO y 3.3 V, el botón nunca se leería apretado, porque la línea ya está arriba.
@@ -643,25 +801,26 @@ sudo evtest
         <li>Del lado derecho, el de <b>arranque</b> (R/BK) y el de <b>paro</b> (R) son entradas de la ECU, pines 34 y 56 (p. 105).</li>
       </ul>
       <p style="margin:0">Colgar un GPIO de cualquiera de ellos mete hasta 14.7 V a un pin de 3.3 V, o le cambia la señal a la ECU o al tablero.
-      Leerlos sin quitarles su función pediría un optoacoplador por interruptor, y eso no está en el plan. Los Schurter van aparte y no tocan nada de la moto.</p>
+      Leerlos sin quitarles su función pediría un optoacoplador por interruptor, y eso no está en el plan. Los Langir van aparte y no tocan nada de la moto.</p>
     </div>
   </div>
 
   <div class="co co-bad">
-    <div class="co-t">«¿Qué pasa si un cable se pela y toca el chasis o el 12 V?»</div>
+    <div class="co-t">«¿Qué pasa si un cable se pela, toca el chasis o el 12 V, o quito el manubrio?»</div>
     <div class="co-b">
       <ul>
         <li><b>Toca el chasis:</b> la tierra de la Pi es el chasis, así que la línea se queda en 0 V y se lee «apretado» todo el tiempo. No se daña nada.
-        Lo más probable es que en Python la vista avance sola por la repetición de tecla del entorno gráfico; en C++ no, porque raylib usa <code>IsKeyPressed</code>. Se arregla aislando el hilo.</li>
-        <li><b>Se corta:</b> el pull-up deja la línea en 3.3 V y se lee «suelto». Ese botón deja de servir y nada más. Por eso va al NO y no al NC.</li>
+        En Python la vista puede avanzar sola por la repetición de tecla del entorno gráfico, una vez cada 250 ms como mucho por el filtro; en C++ no, porque raylib usa <code>IsKeyPressed</code>. Se arregla aislando el hilo.</li>
+        <li><b>Se corta o se separa el pogo:</b> el pull-up deja la línea en 3.3 V y se lee «suelto». Ese botón deja de servir y nada más.</li>
+        <li><b>Quitas el manubrio con la Pi prendida:</b> las dos líneas quedan en «suelto». Lo único es que la mitad del arnés queda con 3.3 V en sus contactos: si toca metal, «apretado». Tápala.</li>
         <li><b>Toca el 12 V:</b> entran 12–14.7 V a un pin de 3.3 V. Lo más que dice el datasheet del RP1 es que, con la Pi apagada (IOVDD en 0 V), casi no entra corriente al pin mientras esté abajo de 3.63 V;
         arriba de eso, o con la Pi prendida, no promete nada.
         En la Pi 5, el RP1 también maneja los USB, el Ethernet y las cámaras, así que el daño puede pasar del GPIO, y es la Pi del ISIC.
         El 1 kΩ en serie limita la corriente a unos 10 mA, pero Raspberry Pi no publica cuánto aguanta la entrada: <b>no es garantía</b>.</li>
-        <li><b>Lo que sí evita ese caso:</b> el forro del UTP como segunda capa, termofil en cada lengüeta, el cable lejos de bornes y conectores de 12 V, y que nada roce de tope a tope.
+        <li><b>Lo que sí evita ese caso:</b> el forro del UTP como segunda capa, termofil en cada punta, el cable y el pogo lejos de bornes y conectores de 12 V, y que nada roce de tope a tope.
         Si quieres blindarlo: dos diodos Schottky (BAT85) del lado de la Pi del 1 kΩ, uno con la banda hacia el 3.3 V y otro con la banda hacia la línea y la otra pata a GND.
-        Mandan esa corriente al riel de 3.3 V en vez de al RP1. Van con el pull-up de 4.7 kΩ puesto, para que su fuga no cuente. No vienen en el BOM.</li>
-        <li><b>Le entra agua por detrás:</b> con el 3-145-122 (IP40 atrás), el agua entre lengüetas puede verse como un toque. Ver el recuadro rojo de arriba.</li>
+        Mandan esa corriente al riel de 3.3 V en vez de al RP1. Van con el pull-up de 4.7 kΩ puesto, para que su fuga no cuente. No vienen en las compras.</li>
+        <li><b>Le entra agua:</b> por detrás del botón (tornillos al aire) o entre las caras del pogo, el agua puede unir la señal con la tierra y verse como un toque. Abrazadera cerrada por detrás y grasa dieléctrica.</li>
       </ul>
     </div>
   </div>
@@ -671,14 +830,14 @@ sudo evtest
     <div class="co-b">
       <p><b>En la mesa, nunca:</b> el botón funciona solo con el pull-up interno. <b>En la moto, sí</b>, y en este orden:</p>
       <ul>
-        <li><b>4.7 kΩ a 3.3 V (pin 1), del lado del cable.</b> Es lo que más ayuda: la línea queda de 7 a 15 veces más difícil de jalar a tierra
-        (si el interno se parece a los 33–73 kΩ de la Pi 4), y el ruido o el agua tienen que empujar mucho más para fingir un toque. Pasan 0.7 mA por el contacto al apretar.</li>
+        <li><b>4.7 kΩ a 3.3 V (pin 1), del lado del cable. Recomendado.</b> Con los Langir es lo que más ayuda por dos razones: hace pasar 0.7 mA por el contacto de plata
+        y por el pogo al apretar, en vez de decenas de microamperes, y deja la línea de 7 a 15 veces más difícil de jalar a tierra
+        (si el interno se parece a los 33–73 kΩ de la Pi 4): el ruido o el agua tienen que empujar mucho más para fingir un toque.</li>
         <li><b>100 nF a GND junto a la Pi, con el 1 kΩ en serie.</b> Forman un filtro: 1 kΩ × 100 nF = 0.1 ms al apretar y unos 0.6 ms al soltar (se carga por 4.7 kΩ + 1 kΩ).
         Se come las espigas de microsegundos de las bujías y los inyectores que se cuelan por 1–2 m de cable.</li>
-        <li><b>Lo que el filtro no hace:</b> quitar rebotes. El contacto rebota menos de 5 ms y el driver ya espera 5 ms; 0.1–0.6 ms no cambian eso.
-        Si un toque cuenta doble, habría que subir el antirrebote, y este overlay no tiene ese parámetro.</li>
+        <li><b>Lo que el filtro no hace:</b> quitar rebotes. De eso se encargan el driver (5 ms) y la app (<code>OBD2_BTN_MS</code>, 250 ms).</li>
       </ul>
-      <p style="margin:0"><b>Dónde van:</b> dentro de la caja, junto al Dupont, en una tirita de placa perforada, o en línea, soldadas y con termofil. Ninguna viene en el BOM.</p>
+      <p style="margin:0"><b>Dónde van:</b> dentro de la caja, junto al Dupont, en una tirita de placa perforada, o en línea, soldadas y con termofil. Ninguna viene en las compras.</p>
     </div>
   </div>
 
@@ -691,54 +850,60 @@ sudo evtest
   <div>
     <h3>Sin la Pi, solo con el multímetro</h3>
     <ol>
-      <li><b>Identifica las lengüetas de cada botón</b> en continuidad: el par que se cierra al apretar es COM–NO; el que se abre al apretar es COM–NC.
-      La que aparece en los dos pares es el COM. Márcalas con plumón.</li>
-      <li><b>Arma el cable y mide en el Dupont, sin conectarlo a la Pi:</b> entre las posiciones de los pines 11 y 9, abierto suelto y ~0 Ω con ▶ apretado;
-      entre 13 y 9, lo mismo con ◀. Al apretar ▶, el 13 no cambia: no hay hilos cruzados.</li>
+      <li><b>Cada botón, suelto en la mesa:</b> continuidad entre sus dos tornillos. Suelto, abierto; apretado, ~0 Ω. Si es al revés, es normalmente cerrado: no lo cablees y avísame.</li>
+      <li><b>Cada mitad del pogo, antes de soldar:</b> pinta el pin 1. Une las dos mitades y prueba continuidad del pin 1 de una al pin 1 de la otra, y así los seis.
+      Prueba también si los imanes dejan pegarlo volteado: si pega, imprime la pestaña.</li>
+      <li><b>Arma todo y mide en el Dupont, sin conectarlo a la Pi:</b> entre las posiciones de los pines 11 y 9, abierto suelto y ~0 Ω con ▶ apretado;
+      entre 13 y 9, lo mismo con ◀. Al apretar ▶, el 13 no cambia: ▶ y ◀ no están cruzados en el pogo. Separa el pogo: los dos, abiertos.</li>
       <li><b>Aislamiento:</b> las posiciones 9, 11 y 13 contra el cuadro de la moto y contra el + de la batería: abierto en todas. Si pita, algo está pelado.</li>
-      <li><b>De tope a tope:</b> en continuidad entre 11 y 9, gira el manubrio de lado a lado con el botón suelto: nunca debe pitar. Repite apretado: nunca debe cortarse.</li>
+      <li><b>De tope a tope y con golpes:</b> en continuidad entre 11 y 9, gira el manubrio de lado a lado con el botón suelto: nunca debe pitar.
+      Repite apretado y dale golpecitos al pogo con el dedo: si el pitido se corta, el tope no lo está sosteniendo.</li>
     </ol>
   </div>
   <div>
     <h3>Con la Pi, antes de enchufar los botones</h3>
-    <ol start="5">
+    <ol start="6">
       <li><b>Overlay cargado:</b> <code>pinctrl get 17,27</code> debe decir <code>ip    pu | hi</code> en los dos.</li>
       <li><b>Voltaje:</b> del pin 11 al pin 9, ~3.3 V; igual del 13 al 9.</li>
       <li><b>Mide el pull-up del RP1</b>, el dato que falta: el multímetro en µA entre el pin 11 y el pin 9 equivale a apretar el botón y no daña nada.
       Pull-up = 3.3 V ÷ esa corriente. <b>Nunca</b> pongas el multímetro en corriente entre el pin 1 y GND: eso es un corto.</li>
     </ol>
     <h3>Con todo conectado</h3>
-    <ol start="8">
+    <ol start="9">
       <li>Pi apagada, Dupont en la fila de adentro, con su pin 1 sobre el pin 1. Luego prende.</li>
-      <li><code>pinctrl poll 17,27</code> y aprieta cada botón: <code>hi</code> → <code>lo</code> → <code>hi</code>.</li>
-      <li><code>sudo evtest</code>: 106 (KEY_RIGHT) con ▶ y 105 (KEY_LEFT) con ◀, <code>value 1</code> al apretar y <code>value 0</code> al soltar, una vez por toque.</li>
-      <li>En la app (Python o C++): un toque, una vista.</li>
+      <li><code>pinctrl poll 17,27</code> y aprieta cada botón: <code>hi</code> → <code>lo</code> → <code>hi</code>. Despega y pega el pogo sin apretar nada: no debe aparecer ningún <code>lo</code>.</li>
+      <li><code>sudo evtest</code>: 106 (KEY_RIGHT) con ▶ y 105 (KEY_LEFT) con ◀, <code>value 1</code> al apretar y <code>value 0</code> al soltar.</li>
+      <li>En la app (Python o C++): un toque, una vista. Con el AS5600 conectado, pega y despega el pogo y mira que el ángulo crudo no se mueva.</li>
     </ol>
   </div>
 </div>
 
 <h2>Pendiente de confirmar, y cómo</h2>
 <ol>
-  <li><b>Cuál lengüeta es COM, NO y NC</b> en tu microinterruptor: paso 1. El datasheet solo da el diagrama, no la posición.</li>
-  <li><b>El valor del pull-up interno del RP1:</b> paso 7. Raspberry Pi no lo publica.</li>
+  <li><b>El agujero de los Langir, 16 o 19 mm:</b> con el vernier sobre la rosca, antes de imprimir la abrazadera. La tabla con cotas dice 16; las viñetas y el BOM, 19.</li>
+  <li><b>Que sean 1NO con dos tornillos</b> y no 1NO1NC con lengüetas, como dice la descripción: paso 1.</li>
+  <li><b>IP67 o IP65, y el grueso máximo de pared</b> de la abrazadera: la ficha se contradice y no da el grueso.</li>
+  <li><b>El pogo: grado IP, fuerza de los imanes, si solo pega en un sentido, posición exacta de la fila de abajo y cuál mitad es la de resortes.</b> Paso 2.</li>
+  <li><b>Que el pogo no mueva la lectura del AS5600</b>, y a qué distancia hay que dejarlo: paso 12.</li>
+  <li><b>El valor del pull-up interno del RP1:</b> paso 8. Raspberry Pi no lo publica.</li>
   <li><b>El umbral de «bajo» del RP1:</b> tampoco está publicado. Con 0 V al apretar no cambia nada.</li>
-  <li><b>3-145-275 o sellar el 122:</b> precio y existencia del de IP67 por detrás.</li>
-  <li><b>El largo del cable:</b> con el cordón, de tope a tope, más el lazo.</li>
-  <li><b>Tu UTP:</b> que sea multifilar y mida de 3 a 6 mm para el PG7.</li>
-  <li><b>El lado y el diámetro del semimanubrio</b> (22 mm esperado), y el espesor de la pared de la abrazadera: Schurter dibuja 6 mm como máximo para que la rosca M16 deje lugar a la tuerca. Pruébalo con el botón en la mano.</li>
-  <li><b>El largo de tu UTP:</b> que alcance para este tramo y el del sensor.</li>
-  <li><b>Que el O-ring selle sobre la pieza impresa:</b> la cara donde asienta el bisel tiene que quedar lisa y plana (imprímela contra la cama).</li>
+  <li><b>Que 250 ms basten con baches de verdad</b>, sin comerse un doble toque a propósito: en la moto, rodando.</li>
+  <li><b>El lugar del pogo y el largo de los dos tramos:</b> con el cordón, de tope a tope, más el lazo.</li>
+  <li><b>Tu UTP:</b> que sea multifilar, que mida de 3 a 6 mm para el PG7 y que alcance para los tres tramos.</li>
+  <li><b>El lado y el diámetro del semimanubrio</b> (22 mm esperado) para la abrazadera.</li>
+  <li><b>La temperatura del botón al sol:</b> la ficha llega a +55 °C.</li>
   <li><b>Que el Dupont 1 × 7 entre en la fila de adentro con el ventilador de la Pi 5 puesto.</b></li>
   <li><b>El nombre de los botones en <code>evtest</code>.</b></li>
 </ol>
 
 <h2>Fuentes</h2>
 <ul class="fuentes">
-  <li>Schurter, <a href="https://www.schurter.com/en/datasheet/typ_MSM_II_MO_SPDT.pdf">datasheet MSM II MO SPDT</a> y <a href="https://www.schurter.com/en/datasheet/3-145-122">página del 3-145-122</a>:
-  IP66/IP67 al frente; tabla de variantes con «IP specification backside» (3-145-122 = 16 mm, 100 mA, SPDT, IP40; 3-145-275 = lo mismo en IP67); microinterruptor SPDT con COM, NO y NC y lengüetas quick connect de 2.8 × 0.5 mm;
-  contacto de oro, máx. 30 V CC y 0.1 A, &lt; 50 mΩ, rebote &lt; 5 ms, 0.2 / 0.05 millones de operaciones (IP40 / IP67); 4.5 N y 1 mm de carrera; −30 a 85 °C;
-  tuerca de plástico M16 máx. 2 N·m, 19 mm entre caras; agujero Ø16.1 +0.1 sin antigiro en los no iluminados; dibujo de la p. 3: pared «max. 6» y 33.5 mm de la cara del panel a la punta de las lengüetas;
-  tuerca y microinterruptor sueltos en la caja. Hoja de la serie anterior, <a href="https://www.schurter.com/en/datasheet/typ_MSM_MO.pdf">MSM MO</a>: el microinterruptor se encaja en su portador después de apretar la tuerca, y recomienda zapatas totalmente aisladas. <a href="https://uk.rs-online.com/web/p/push-button-adapters-mounts/8767767">RS 0098.9206</a> (tuerca M16 × 1 de acero zincado con sello).</li>
+  <li>Langir, <a href="https://www.amazon.com.mx/dp/B0FJDGWQZ3">Amazon B0FJDGWQZ3</a> (revisada el 2026-12-14; variante «16 mm / cabeza alta», negro, 2 piezas, $307.92 en las compras):
+  título y viñetas: 1NO SPST, terminales de tornillo, 2 A a 36 V CC, IP67/IK09, acero inoxidable 304, −20 a +55 °C, 200 000 operaciones eléctricas y 1 000 000 mecánicas, «orificio de 19 mm»;
+  tabla con cotas de las imágenes: agujero de 16 mm, M16 × 1, bisel Ø18, actuador Ø12, 19.3 ± 1.0 mm, 6.2 mm entre terminales, Ø2.5, IP65/IK08, 3 A a 12 V CC;
+  foto de la variante: «Hole Size: 16mm»; descripción: «1NO1NC», «lengüeta de soldadura (2.8 × 0.5)», 50 mΩ, aleación de plata, 3–5 N, «par de torsión 5–14 Nm».</li>
+  <li>Pogo magnético, <a href="https://www.amazon.com.mx/dp/B0D73F82YX">Amazon B0D73F82YX</a> (EndyTech, 6 pines, 1 par, $139.44; revisada el 2026-12-14): 36 V CC, 2 A, latón chapado en oro sobre níquel,
+  resorte de acero inoxidable de 60 ± 20 g, carrera de 1.5 mm, 30 mΩ máx., 20 000 ciclos, carcasa PA46, imanes N52, «2,2 mm» en el título; fotos: 4 pines arriba y 2 abajo, un imán en cada extremo.</li>
   <li><b>Tu manual de servicio</b> (ZX636ED/FD, 2013), <code>~/Downloads/NinjaManual.pdf</code>: tabla «Left Switch Housing Connections» p. 500 (16-16);
   arranque R/BK y paro R en los pines 34 y 56 de la ECU p. 105; ruta del cable de los mandos izquierdos por dentro de la horquilla y por arriba de la columna p. 683 (18-3);
   advertencia de cables que no dejan llegar la dirección al tope p. 458 (14-12).</li>
@@ -754,8 +919,9 @@ sudo evtest
   <li>Linux: <a href="https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/input/gpio-keys.yaml">gpio-keys.yaml</a> (antirrebote de 5 ms por defecto);
   <a href="https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h">input-event-codes.h</a> (KEY_LEFT = 105, KEY_RIGHT = 106).
   <a href="https://gpiozero.readthedocs.io/en/stable/installing.html">gpiozero</a> (en venv necesita lgpio). <a href="https://pinout.xyz/pinout/gpio">pinout.xyz</a> (tampoco tiene las cifras del RP1).</li>
-  <li>Repo: <code>python/analizador.py</code> (<code>NEXT_KEYS</code> / <code>PREV_KEYS</code>, <code>BTN_*_GPIO</code> con gpiozero), <code>cpp/src/ui.cpp</code> (<code>IsKeyPressed</code> con KEY_RIGHT / KEY_LEFT),
-  <code>README.md</code> (botones probados solo con teclas y gpiozero simulado), <code>BOM.csv</code> (botón, PG7 de 3–6 mm, UTP, termofil) y <a href="../conexion.html">la hoja general</a>.</li>
+  <li>Repo: <code>python/analizador.py</code> (<code>NEXT_KEYS</code> / <code>PREV_KEYS</code>, <code>BTN_*_GPIO</code> con gpiozero, <code>BTN_MS</code> = 250 con <code>OBD2_BTN_MS</code>),
+  <code>cpp/src/ui.cpp</code> (<code>IsKeyPressed</code> con KEY_RIGHT / KEY_LEFT, <code>last_step_</code> y <code>btn_ms</code>), <code>cpp/src/main.cpp</code> (lee <code>OBD2_BTN_MS</code>),
+  <code>README.md</code> (botones probados solo con teclas y gpiozero simulado; tabla de variables), <code>BOM.csv</code> (botón, PG7 de 3–6 mm, UTP, termofil) y <a href="../conexion.html">la hoja general</a>.</li>
 </ul>
 
 </div>
