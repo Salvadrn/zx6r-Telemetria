@@ -169,26 +169,29 @@ html,body{margin:0}
 <h1>¿Cómo se conecta todo el sistema en la moto?</h1>
 <p class="bajada">La vista de conjunto, para leerla antes que las hojas de cada parte.
 Resuelve: dónde va cada pieza en tu ZX-6R, qué cables hay y cuáles entran a la caja (y por dónde), qué pines y puertos de la Raspberry Pi 5 se usan,
-cuánta corriente pide todo contra el convertidor y el fusible, en qué orden armarlo y probarlo, y cómo sacar la Pi para el ISIC y regresarla sin invertir nada.</p>
+cuánta corriente pide todo contra el convertidor y el fusible, en qué orden armarlo y probarlo, cómo sacar la Pi para el ISIC y regresarla sin invertir nada,
+y cómo quitar el manubrio sin cortar cables.</p>
 
 <div class="banda b-ok">
   <h3>Medido contra no medido</h3>
   <p style="margin:0">Nada de esto se ha medido en tu moto. El software solo se ha probado con el simulador y con un ELM327 falso en la red local.
-  Lo único medido en esta Pi 5 fue en la mesa, con otra fuente y no con el Pololu: 4.88 V mínimo y 49 °C máximo compilando, sin avisos de bajo voltaje (README, 2026-10-09).
+  Lo único medido en esta Pi 5 fue en la mesa, con otra fuente y no con el DROK: 4.88 V mínimo y 49 °C máximo compilando, sin avisos de bajo voltaje (README, 2026-10-09).
   Las ubicaciones y colores de cable salen de tu manual de servicio (<b>Ninja ZX-6R 636, ZX636ED/FD, 2013</b>); los voltajes y corrientes, de los datasheets citados al final.
   Lo que depende de medir o de una decisión que no se ha tomado dice <span class="pend">por confirmar</span>.</p>
 </div>
 
 <div class="banda b-dat">
-  <h3>Cinco cosas que salieron al juntar todo y no estaban en la hoja general</h3>
+  <h3>Seis cosas que salieron al juntar todo</h3>
   <ol style="margin:0">
-    <li><b>Margen de bajo voltaje de la Pi 5:</b> anota bajo voltaje abajo de 4.63 V ±5 % (hasta 4.86 V). El Pololu da 5.0 V ±4 % (desde 4.80 V).
-    Típico sobra ~0.3 V; en el peor caso no hay margen. Hay que medirlo (sección «Antes de energizar»).</li>
-    <li><b>La pantalla no se alimenta por el HDMI ni por su USB:</b> lleva su propio jack de barril y pide de <b>5.0 a 7.0 V</b> (datasheet Newhaven).
-    Con 4.8–5.2 V del Pololu queda en la orilla de abajo. Su plug y su cable no están en el BOM.</li>
-    <li><b>El cable micro-HDMI → HDMI no pasa por un prensaestopas PG7</b> (conectores moldeados en las dos puntas), y en el plan B tampoco el USB del OBDLink.</li>
-    <li><b>El botón Schurter 3-145-122 es IP67 solo por el frente:</b> su microswitch de atrás es IP40. La versión con la parte de atrás IP67 es la 3-145-275.</li>
-    <li><b>Sin pila en el reloj (RTC), cada sesión se guarda con fecha equivocada:</b> en la moto no hay internet para poner la hora, y la base guarda la fecha de inicio con el reloj de la Pi.</li>
+    <li><b>Margen de bajo voltaje de la Pi 5:</b> anota bajo voltaje abajo de 4.63 V ±5 % (hasta 4.86 V). El DROK da <b>5.2 V</b> nominales;
+    menos ~0.06 V del cable USB-C quedan ~0.3 V de margen. Su tolerancia no viene en la publicación: <span class="pend">por confirmar</span> midiendo (sección «Antes de energizar»).</li>
+    <li><b>La pantalla no se alimenta del USB de la Pi ni del HDMI:</b> lleva su propio par de 5.2 V desde las terminales del DROK (tramo D).
+    Si su puerto es USB-C va con otro Yeebline; si es micro-USB, con el cable ELNONE de la fase 3. Marca, puerto y consumo: <span class="pend">por confirmar</span>.</li>
+    <li><b>El HDMI no pasa por un prensaestopas PG7</b> (conectores moldeados): entra por un <b>pasamuros HDMI IP67</b> atornillado en la pared de la caja.
+    En el plan B, el USB del OBDLink sigue sin camino sellado.</li>
+    <li><b>El manubrio se quita sin cortar nada:</b> los botones Langir llegan a un <b>conector pogo magnético de 6 pines</b> junto al manubrio. Por ahí solo pasan ▶, ◀ y GND; el AS5600 va fijo al cuadro y no pasa por el pogo.</li>
+    <li><b>El DROK acepta 9–36 V:</b> el TVS SMBJ20A recorta a 32.4 V, abajo de su máximo. Por abajo, si al dar marcha la batería cae de 9 V, la Pi se reinicia (<span class="pend">por confirmar</span> midiendo).</li>
+    <li><b>Sin pila en el reloj (RTC), cada sesión se guarda con fecha equivocada:</b> en la moto no hay internet para poner la hora. La pila ML2020 ya está en la compra; va en el conector J5.</li>
   </ol>
 </div>
 
@@ -196,7 +199,7 @@ cuánta corriente pide todo contra el convertidor y el fusible, en qué orden ar
 <h2>1 · Dónde va cada pieza en la moto</h2>
 
 <div class="esq">
-  <svg class="w600" viewBox="0 0 600 386" role="img" aria-label="Vista lateral izquierda esquemática de la moto. Al frente: pantalla sobre el tablero, caja Hammond con la Pi 5, el convertidor y el TVS, sensor AS5600 sobre el perno de la cabeza del vástago, botones en el manubrio y cajas de fusibles bajo la cubierta interior izquierda. Bajo el asiento delantero, la batería. Bajo el asiento trasero, el conector KDS con el cable adaptador y el ELM327. WiFi punteado del ELM a la caja y del celular a la caja. Cable de 12 V de los fusibles a la caja y tierra de la caja al negativo de la batería.">
+  <svg class="w600" viewBox="0 0 600 386" role="img" aria-label="Vista lateral izquierda esquemática de la moto. Al frente: pantalla sobre el tablero, caja IP67 con la Pi 5, el convertidor DROK y el TVS, sensor AS5600 sobre el perno de la cabeza del vástago, botones en el manubrio unidos por un conector pogo magnético y cajas de fusibles bajo la cubierta interior izquierda. Bajo el asiento delantero, la batería. Bajo el asiento trasero, el conector KDS con el cable adaptador y el ELM327. WiFi punteado del ELM a la caja y del celular a la caja. Cable de 12 V de los fusibles a la caja y tierra de la caja al negativo de la batería.">
     <!-- orientación -->
     <text x="14" y="22" font-size="12" class="s">← frente · lado izquierdo de la moto</text>
     <!-- silueta (gris, solo para ubicar) -->
@@ -243,7 +246,7 @@ cuánta corriente pide todo contra el convertidor y el fusible, en qué orden ar
     <rect class="box" x="146" y="70" width="50" height="24" rx="3" style="stroke:#6b3fa0" stroke-width="2"/>
     <text x="171" y="87" text-anchor="middle" font-size="12.5" font-weight="500">1</text>
     <text x="171" y="62" text-anchor="middle" font-size="12">pantalla</text>
-    <!-- 2 caja Hammond -->
+    <!-- 2 caja IP67 -->
     <rect class="box" x="200" y="98" width="54" height="34" rx="4" style="stroke:#1e7d32" stroke-width="2.2"/>
     <text x="227" y="113" text-anchor="middle" font-size="12.5" font-weight="500">2</text>
     <text x="227" y="127" text-anchor="middle" font-size="12" class="tk">Pi 5</text>
@@ -288,13 +291,16 @@ cuánta corriente pide todo contra el convertidor y el fusible, en qué orden ar
 
 <div class="cols" style="margin-top:14px">
   <ol class="marcas">
-    <li><b>Pantalla</b> Newhaven NHD-5.0-HDMI-N-RSXP-CTU, al frente sobre el tablero, en su soporte impreso. Recibe <b>E</b> (HDMI) y <b>D</b> (5 V).
+    <li><b>Pantalla</b> HDMI de 7″, 1024 × 600, la que ya tienes (marca <span class="pend">por confirmar</span>), al frente sobre el tablero, en su soporte impreso. Recibe <b>E2</b> (HDMI) y <b>D</b> (5.2 V del DROK).
+    Trae touch, pero no se conecta: la app se maneja con los botones.
     <span class="why">Que no tape los testigos del tablero ni estorbe de tope a tope (conexion.html).</span></li>
-    <li><b>Caja Hammond 1554N2GYSL</b> con la Pi 5, el Pololu D36V50F5 y el TVS adentro. Al frente, junto al tablero.
-    <span class="why">Por dentro mide ~113 × 107 × 54.5 mm (plano de Hammond): caben la Pi 5 (85 × 56 mm) y el Pololu (25 × 25 mm). <span class="pend">por confirmar</span> que quepa detrás del tablero o del carenado.</span></li>
-    <li><b>AS5600</b> fijo al cuadro, sobre el perno de la cabeza del vástago; el imán gira con la tija. Cable <b>G</b> de menos de 50 cm.
+    <li><b>Caja IP67 de 150 × 100 × 70 mm</b> con tapa transparente (Otdorpatio), con la Pi 5, el DROK y el TVS adentro. Al frente, junto al tablero.
+    En su pared van el pasamuros HDMI y los prensaestopas PG7.
+    <span class="why">La Pi 5 mide 85 × 56 mm. Medidas interiores y del DROK: <span class="pend">por confirmar</span> con las piezas en la mano, igual que el espacio detrás del tablero o del carenado.</span></li>
+    <li><b>AS5600</b> (QoYKi, con su imán) fijo al cuadro, sobre el perno de la cabeza del vástago; el imán gira con la tija. Cable <b>G</b> de menos de 50 cm. No pasa por el pogo.
     <span class="why">El perno lleva 78 N·m con fijador: el portaimán se monta encima, sin aflojarlo (manual 14-3).</span></li>
-    <li><b>Botones ▶ ◀</b> Schurter en el semimanubrio. <span class="pend">por confirmar</span> de qué lado (izquierdo o derecho): no está decidido en el repo. Cable <b>F</b>.</li>
+    <li><b>Botones ▶ ◀</b> Langir (IP67, inox, 1NO, terminales de tornillo) en el semimanubrio, y junto a él el <b>conector pogo magnético de 6 pines</b> que permite quitar el manubrio.
+    <span class="pend">por confirmar</span> de qué lado (izquierdo o derecho): no está decidido en el repo. Cables <b>F1</b> y <b>F2</b>.</li>
   </ol>
   <ol class="marcas" start="5">
     <li><b>Cajas de fusibles 1 y 2</b>, bajo la cubierta interior izquierda (manual p. 587; cubierta, p. 473). Ahí va la toma de fusible con su fusible de 5 A. Sale <b>A</b>.
@@ -312,7 +318,7 @@ cuánta corriente pide todo contra el convertidor y el fusible, en qué orden ar
 <div class="cols">
   <div>
     <div class="esq">
-      <svg viewBox="0 0 400 648" role="img" aria-label="Esquemático del sistema: batería, fusibles con llave, fusible de 5 amperes, TVS a tierra y convertidor Pololu; del convertidor salen 5 volts al USB-C de la Pi 5 y a la pantalla; la Pi manda HDMI a la pantalla, recibe WiFi del ELM327 y del celular, y por el header alimenta y lee el AS5600 y los dos botones; la tierra regresa por su propio cable al negativo de la batería">
+      <svg viewBox="0 0 400 648" role="img" aria-label="Esquemático del sistema: batería, fusibles con llave, fusible de 5 amperes, TVS SMBJ20A a tierra y convertidor DROK de 5.2 volts; del convertidor salen 5.2 volts al USB-C de la Pi 5 por un cable Yeebline y, por otro par, a la pantalla de 7 pulgadas; la Pi manda HDMI a la pantalla por un pasamuros, recibe WiFi del ELM327 y del celular, y por el header alimenta y lee el AS5600 y, a través del conector pogo, los dos botones; la tierra regresa por su propio cable al negativo de la batería">
         <!-- batería -->
         <line x1="40" y1="24" x2="40" y2="52" stroke="#1f5e8b" stroke-width="2.6"/>
         <line x1="32" y1="31" x2="32" y2="45" stroke="currentColor" stroke-width="2.6"/>
@@ -338,17 +344,17 @@ cuánta corriente pide todo contra el convertidor y el fusible, en qué orden ar
         <polyline points="232,58 234,62 250,62 252,66" fill="none" stroke="currentColor" stroke-width="1.6"/>
         <polygon points="234,76 250,76 242,62" fill="none" stroke="currentColor" stroke-width="1.6"/>
         <line x1="242" y1="76" x2="242" y2="114" stroke="currentColor" stroke-width="2"/>
-        <text x="228" y="68" text-anchor="end" font-size="12">TVS SMBJ24A</text>
+        <text x="228" y="68" text-anchor="end" font-size="12">TVS SMBJ20A</text>
         <text x="228" y="83" text-anchor="end" font-size="12" class="s">banda al +</text>
-        <text x="228" y="98" text-anchor="end" font-size="12" class="tk">pico ≤ 38.9 V ✓</text>
-        <!-- Pololu -->
+        <text x="228" y="98" text-anchor="end" font-size="12" class="tk">pico ≤ 32.4 V ✓</text>
+        <!-- DROK -->
         <rect class="box" x="272" y="20" width="122" height="82" rx="5" stroke-width="1.8"/>
-        <text x="333" y="36" text-anchor="middle" font-size="12" font-weight="500">Pololu D36V50F5</text>
-        <text x="278" y="54" font-size="12">VIN</text>
-        <text x="333" y="72" text-anchor="middle" font-size="12" class="tp">5.0 V ±4 %</text>
-        <text x="278" y="96" font-size="12">GND</text>
-        <text x="344" y="96" text-anchor="middle" font-size="12">VOUT</text>
-        <text x="378" y="96" text-anchor="middle" font-size="12">GND</text>
+        <text x="333" y="36" text-anchor="middle" font-size="12" font-weight="500">DROK 9–36 V</text>
+        <text x="278" y="54" font-size="12">IN+</text>
+        <text x="333" y="72" text-anchor="middle" font-size="12" class="tp">salida 5.2 V · 6 A</text>
+        <text x="278" y="96" font-size="12">IN−</text>
+        <text x="344" y="96" text-anchor="middle" font-size="12">+</text>
+        <text x="378" y="96" text-anchor="middle" font-size="12">−</text>
         <!-- riel de tierra B -->
         <polyline points="300,102 300,114 22,114" fill="none" stroke="currentColor" stroke-width="2.2"/>
         <circle cx="242" cy="114" r="4" fill="currentColor"/>
@@ -362,23 +368,25 @@ cuánta corriente pide todo contra el convertidor y el fusible, en qué orden ar
         <!-- 5 V hacia abajo -->
         <line x1="344" y1="102" x2="344" y2="212" stroke="#1f5e8b" stroke-width="2.4"/>
         <line x1="378" y1="102" x2="378" y2="212" stroke="currentColor" stroke-width="2.4"/>
-        <text x="336" y="134" text-anchor="end" font-size="12" class="tp">4.8–5.2 V</text>
+        <text x="336" y="134" text-anchor="end" font-size="12" class="tp">5.2 V nominal</text>
         <!-- C: a la Pi -->
         <line x1="344" y1="172" x2="216" y2="172" stroke="#1f5e8b" stroke-width="2.4"/>
         <line x1="378" y1="188" x2="216" y2="188" stroke="currentColor" stroke-width="2.4"/>
         <circle cx="344" cy="172" r="4" fill="#1f5e8b"/>
         <circle cx="378" cy="188" r="4" fill="currentColor"/>
-        <text x="222" y="164" font-size="12" class="tp">C · hasta 3 A</text>
+        <text x="222" y="164" font-size="12" class="tp">C · USB-C · 3 A</text>
         <!-- D: a la pantalla -->
-        <text x="336" y="206" text-anchor="end" font-size="12" class="tp">D · 0.59 A</text>
+        <text x="336" y="206" text-anchor="end" font-size="12" class="tp">D · ≤ 0.85 A</text>
         <!-- pantalla -->
         <rect class="box" x="280" y="212" width="112" height="62" rx="6"/>
-        <text x="336" y="230" text-anchor="middle" font-size="12.5" font-weight="500">Pantalla 5″</text>
-        <text x="336" y="246" text-anchor="middle" font-size="12" class="s">jack: 5.0–7.0 V</text>
-        <text x="336" y="262" text-anchor="middle" font-size="12" class="s">HDMI · Newhaven</text>
+        <text x="336" y="230" text-anchor="middle" font-size="12.5" font-weight="500">Pantalla 7″</text>
+        <text x="336" y="246" text-anchor="middle" font-size="12" class="s">1024 × 600</text>
+        <text x="336" y="262" text-anchor="middle" font-size="12" class="s">5 V por USB</text>
         <!-- E: HDMI -->
         <line x1="216" y1="256" x2="280" y2="256" stroke="#6b3fa0" stroke-width="2.4"/>
-        <text x="222" y="250" font-size="12" class="td">E · HDMI</text>
+        <text x="222" y="246" font-size="12" class="td">E · HDMI</text>
+        <!-- pasamuros HDMI en la pared de la caja -->
+        <rect x="246" y="249" width="6" height="14" fill="currentColor"/>
         <!-- Pi 5 -->
         <rect class="box" x="16" y="160" width="200" height="270" rx="6" stroke-width="2"/>
         <text x="26" y="180" font-size="13" font-weight="500">Raspberry Pi 5</text>
@@ -434,15 +442,15 @@ cuánta corriente pide todo contra el convertidor y el fusible, en qué orden ar
         <rect class="box" x="138" y="474" width="78" height="58" rx="6"/>
         <text x="177" y="494" text-anchor="middle" font-size="12.5" font-weight="500">F · ▶ ◀</text>
         <text x="177" y="509" text-anchor="middle" font-size="12" class="s">a GND</text>
-        <text x="177" y="524" text-anchor="middle" font-size="12" class="s">manubrio</text>
+        <text x="177" y="524" text-anchor="middle" font-size="12" class="s">vía pogo</text>
         <text x="16" y="550" font-size="12" class="tk">3.3 V ✓ nunca 5 V</text>
         <text x="138" y="550" font-size="12" class="tg">suelto 3.3 V · presionado 0 V</text>
         <!-- cuentas -->
-        <text x="16" y="580" font-size="12" class="tk">5 V: 3.0 + 0.59 + 0.007 = 3.6 A de 5.5 A ✓</text>
-        <text x="16" y="596" font-size="12" class="tk">12 V: ≈ 1.7 A de los 5 A del fusible ✓</text>
+        <text x="16" y="580" font-size="12" class="tk">5.2 V: 3.0 + 0.85 + 0.007 = 3.9 A de 6 A ✓</text>
+        <text x="16" y="596" font-size="12" class="tk">12 V: ≈ 2 A de los 5 A del fusible ✓</text>
         <text x="16" y="612" font-size="12" class="s">Pi 5: aviso de bajo voltaje en 4.63 V ±5 %</text>
-        <text x="16" y="628" font-size="12" class="tb">Peor caso: 4.80 V − el cable · sin margen ✗</text>
-        <text x="16" y="644" font-size="12" class="tb">Pantalla: pide ≥ 5.0 V; el Pololu da 4.8–5.2 V ✗</text>
+        <text x="16" y="628" font-size="12" class="tk">5.2 V − 0.06 V del cable C ≈ 5.14 V ✓</text>
+        <text x="16" y="644" font-size="12" class="s">Tolerancia del DROK: por confirmar, medir</text>
       </svg>
     </div>
     <div class="leyenda">
@@ -452,6 +460,8 @@ cuánta corriente pide todo contra el convertidor y el fusible, en qué orden ar
       <span><i style="border-color:#8a6d00"></i>botones</span>
     </div>
     <p class="tiny sub" style="margin-top:6px">Los puntos marcan los nodos. Donde dos líneas se cruzan sin punto, no se tocan.
+    La barra sobre E es el pasamuros HDMI de la pared de la caja: adentro va el cable micro-HDMI → HDMI (E1) y afuera el HDMI de 0.9 m (E2).
+    Entre el header y los botones va el conector pogo del manubrio (no dibujado aquí: ver «¿Cómo quito el manubrio?»).
     Las dos tierras del dibujo (la de la batería y la BK/Y del ELM) terminan en el mismo negativo, pero no hay cable entre el ELM y la Pi.</p>
   </div>
 
@@ -459,47 +469,51 @@ cuánta corriente pide todo contra el convertidor y el fusible, en qué orden ar
     <h3>Dos caminos: el dato y la energía</h3>
     <p>El <b>dato</b> nace atrás: la ECU lo saca por el conector KDS, entra al ELM327 y cruza a la Pi por WiFi. La Pi sirve la página para el celular.</p>
     <p>La <b>energía</b> de todo lo que va adelante sale de la caja de fusibles por una toma con su <b>propio fusible de 5 A</b>, en un circuito que se apague con la llave
-    (no el de la ECU ni el de encendido). Pasa por el TVS y el Pololu, y de ahí salen dos pares de 5 V: <b>C</b> a la Pi por USB-C y <b>D</b> a la pantalla.
-    Todo regresa por <b>B</b>, un hilo propio al negativo de la batería.</p>
-    <p class="why">El AS5600 y los botones no tienen fuente propia: el AS5600 toma 3.3 V del pin 1 de la Pi y los botones no se alimentan, solo unen su GPIO con el pin 9.</p>
+    (no el de la ECU ni el de encendido). Pasa por el TVS SMBJ20A y el DROK, y de sus terminales de tornillo de 5.2 V salen dos pares: <b>C</b> a la Pi por un cable USB-C Yeebline y <b>D</b> a la pantalla.
+    El USB que trae el DROK no se usa. Todo regresa por <b>B</b>, un hilo propio al negativo de la batería.</p>
+    <p class="why">El AS5600 y los botones no tienen fuente propia: el AS5600 toma 3.3 V del pin 1 de la Pi y los botones no se alimentan, solo unen su GPIO con el pin 9 (a través del pogo).
+    La pantalla tampoco cuelga del USB de la Pi: así su consumo no entra al límite de 600 mA de los USB de la Pi 5.</p>
 
     <h3 style="margin-top:18px">Cuánta corriente pide todo</h3>
     <div class="tabla">
       <table style="min-width:420px">
-        <tr><th>Carga</th><th>A 5 V</th><th>De dónde sale</th></tr>
+        <tr><th>Carga</th><th>A 5.2 V</th><th>De dónde sale</th></tr>
         <tr><td>Raspberry Pi 5</td><td>3.0 A máx.</td><td>Sin USB-PD supone una fuente de 3 A, ya con 600 mA para USB y ventilador (Raspberry Pi). Encendida y sin nada conectado ronda 0.8 A.
           De sus USB solo cuelgan la memoria USB de la base y el ventilador (cuánto piden: <span class="pend">por confirmar</span>).</td></tr>
-        <tr><td>Pantalla NHD-5.0</td><td>0.59 A máx.</td><td>0.56 A típ. a 5 V (datasheet Newhaven).</td></tr>
+        <tr><td>Pantalla 7″</td><td>≤ 0.85 A</td><td>Valor de planeación para una HDMI de 7″ 1024 × 600 con touch. Su consumo real depende de la marca: <span class="pend">por confirmar</span> con su ficha o midiendo.</td></tr>
         <tr><td>AS5600</td><td>0.0065 A</td><td>6.5 mA máx., sale del 3.3 V de la Pi (datasheet ams).</td></tr>
-        <tr class="total"><td>Total a 5 V</td><td>3.6 A</td><td class="t-ok">de 5.5 A del Pololu ✓ (65 %). Su 5.5 A es a 36 V de entrada; a 12 V su gráfica da ~8 A.</td></tr>
-        <tr class="total"><td>A 12 V</td><td>≈ 1.7 A</td><td class="t-ok">18 W ÷ 90 % ÷ 11.5 V. De los 5 A del fusible ✓ (35 %); el silicón 18 AWG aguanta 8 A ✓</td></tr>
+        <tr class="total"><td>Total a 5.2 V</td><td>3.9 A</td><td class="t-ok">de 6 A del DROK ✓ (64 %).</td></tr>
+        <tr class="total"><td>A 12 V</td><td>≈ 2 A</td><td class="t-ok">20 W ÷ 90 % ÷ 11.5 V. De los 5 A del fusible ✓ (40 %); el silicón 18 AWG aguanta 8 A ✓</td></tr>
       </table>
     </div>
-    <p class="why">El 90 % es conservador: la gráfica de Pololu da ~95 % con 12 V de entrada y 3–4 A de salida. Con el motor andando (14.3–14.7 V, p. 494) baja a ~1.4 A.
-    Esa corriente se suma a lo que ya pasa por el alimentador de la caja de fusibles que elijas.
-    Con <code>usb_max_current_enable=1</code> (sección 4), el peor caso de papel sería la Pi a 5 A con sus USB llenos: 5.6 A en total, que el Pololu sí da con 12–14.7 V de entrada (~8 A en su gráfica) ✓ y ≈ 2.7 A a 12 V contra el fusible de 5 A ✓.</p>
+    <p class="why">El 90 % es un supuesto: la publicación del DROK no trae curva de eficiencia (<span class="pend">por confirmar</span>). Aun con 80 % serían 2.2 A a 12 V.
+    Con el motor andando (14.3–14.7 V, p. 494) baja a ~1.6 A. Esa corriente se suma a lo que ya pasa por el alimentador de la caja de fusibles que elijas.
+    Con <code>usb_max_current_enable=1</code> (sección 4), el peor caso de papel sería la Pi a 5 A con sus USB llenos: 5.9 A en total, <b>al límite de los 6 A del DROK</b>,
+    y ≈ 2.9 A a 12 V contra el fusible de 5 A ✓. No pasa mientras de los USB solo cuelguen la memoria y el ventilador.</p>
 
     <div class="caja" style="margin-top:14px">
       <h3>El voltaje que sí importa: el que llega a la Pi y a la pantalla</h3>
       <ul style="margin:0">
         <li><b>Pi 5:</b> anota bajo voltaje en el registro del kernel y en <code>get_throttled</code> si su entrada baja de <b>4.63 V ±5 %</b> (documentación oficial), o sea, en algún punto entre 4.40 y 4.86 V según la placa.
-        El Pololu da 4.80–5.20 V y el tramo C (30 cm de 18 AWG, ida y vuelta) le quita ~0.04 V a 3 A, más los contactos de las clemas y del USB-C.
-        Con un Pololu típico (5.0 V) quedan ~0.3 V de margen ✓; con uno en la orilla baja, ninguno ✗. Se sabe midiendo <code>EXT5V_V</code> (sección «Antes de energizar»).</li>
-        <li><b>Pantalla:</b> su datasheet pide <b>5.0 V mínimo</b> en su jack y adentro trae un diodo en serie. Con el mismo Pololu queda justo en la orilla, o abajo.
-        Si parpadea o se apaga con el motor arrancando, la salida limpia es un regulador aparte de 6 V solo para ella (Pololu D36V28F6, entrada 6.3–50 V, 2.7 A):
-        queda a la mitad de su rango de 5–7 V y además saca su corriente del tramo de la Pi. No está en el BOM.</li>
+        El DROK da 5.2 V nominales y el tramo C (Yeebline de 0.3 m, 20 AWG, ida y vuelta) le quita ~0.06 V a 3 A, más los contactos del tornillo y del USB-C.
+        Quedan ~0.3 V de margen ✓ si el DROK da lo que dice; su tolerancia no está publicada. Se sabe midiendo <code>EXT5V_V</code> (sección «Antes de energizar»).</li>
+        <li><b>Pantalla:</b> se alimenta por su puerto USB (USB-C o micro-USB, <span class="pend">por confirmar</span>) con 5.2 V del DROK, dentro de lo que da cualquier cargador USB.
+        Si parpadea o se apaga al dar marcha, primero mide el voltaje en su conector: el tramo D puede ser más largo que C.</li>
+        <li><b>Al dar marcha:</b> el DROK pide 9 V mínimo a la entrada. Si la batería cae abajo de eso con el motor de arranque, se apaga y la Pi se reinicia.
+        <span class="pend">por confirmar</span> midiendo el voltaje en la toma mientras das marcha.</li>
       </ul>
     </div>
 
     <div class="caja">
       <h3>Qué pasa al arrancar, al apagar y si algo se suelta</h3>
       <ul style="margin:0">
-        <li><b>Llave en ON:</b> la toma y el BR/W reciben 12 V. El ELM levanta su WiFi, el Pololu arranca suave y la Pi 5 enciende sola, sin apretar su botón. La app reintenta cada 2 s hasta conectar.</li>
+        <li><b>Llave en ON:</b> la toma y el BR/W reciben 12 V. El ELM levanta su WiFi, el DROK arranca y la Pi 5 enciende sola, sin apretar su botón. La app reintenta cada 2 s hasta conectar.</li>
         <li><b>Llave en OFF:</b> se corta todo de golpe. Por eso la raíz de solo lectura que propone la hoja general.</li>
         <li><b>Se suelta A:</b> todo lo de adelante se apaga; el fusible de 5 A protege ese hilo si se pela contra el chasis, y la ECU ni se entera.</li>
         <li><b>Se suelta B en el plan A:</b> todo se apaga y nada se quema, porque no hay otro camino de regreso. En el plan B sí lo hay: ver la duda de las tierras.</li>
+        <li><b>Se separa el pogo del manubrio:</b> los dos botones quedan «sueltos» (el pull-up está del lado de la Pi) y no responden; nada más. Un rebote del pogo solo se nota mientras aprietas, y el software ignora un segundo cambio de vista en menos de 250 ms (<code>OBD2_BTN_MS</code>).</li>
         <li><b>Se zafa el Dupont:</b> «sin sensor» en DIRECCIÓN y botones sin respuesta; la lectura de la moto sigue.</li>
-        <li><b>La Pi no está en la caja (está en el ISIC):</b> quita el fusible de 5 A de la toma. Así no quedan 5 V vivos en el USB-C suelto ni en la pantalla mientras ruedas.</li>
+        <li><b>La Pi no está en la caja (está en el ISIC):</b> quita el fusible de 5 A de la toma. Así no quedan 5.2 V vivos en el USB-C suelto ni en la pantalla mientras ruedas.</li>
       </ul>
     </div>
   </div>
@@ -514,42 +528,52 @@ Lo que entra a la caja tiene que pasar <b>pelado</b> por el prensaestopas; los c
   <table style="min-width:820px">
     <tr><th>Tramo</th><th>De → a</th><th>Hilos y para qué</th><th>Calibre / tipo</th><th>Largo</th><th>Entrada a la caja</th></tr>
     <tr class="grupo"><td colspan="6">Energía</td></tr>
-    <tr><td>A</td><td>Toma de fusible en la caja de fusibles 1 o 2 → TVS y VIN del Pololu</td>
+    <tr><td>A</td><td>Toma de fusible en la caja de fusibles 1 o 2 → TVS e IN+ del DROK</td>
       <td>1 hilo: +12 V con llave, ya protegido por el fusible de 5 A de la toma</td>
-      <td>Silicona 18 AWG, el rojo del cable de 2 vías (BOM)</td>
+      <td>Silicona 18 AWG, el rojo del cable de 2 vías</td>
       <td><span class="pend">por confirmar</span>: las dos piezas están adelante</td>
       <td>PG7 n.º 1, con B. <span class="pend">por confirmar</span> si el «2 vías» es redondo o son dos hilos pegados: plano no sella en el hule redondo; redondéalo con termofil.</td></tr>
-    <tr><td>B</td><td>GND del Pololu (y la pata sin banda del TVS) → negativo de la batería</td>
-      <td>1 hilo: el regreso de todo lo que va adelante</td>
+    <tr><td>B</td><td>IN− del DROK (y la pata sin banda del TVS) → negativo de la batería</td>
+      <td>1 hilo: el regreso de todo lo que va adelante. Ojillo del kit de terminales en el borne</td>
       <td>Silicona 18 AWG, el negro</td>
       <td><span class="pend">por confirmar</span>: la batería está bajo el asiento delantero (p. 510)</td>
       <td>PG7 n.º 1, con A. Al negativo de la batería y no a un tornillo del cuadro: ver la duda de las tierras.</td></tr>
-    <tr><td>C</td><td>VOUT y GND del Pololu → adaptador USB-C a clemas → USB-C de la Pi</td>
-      <td>2 hilos: 5 V y GND, hasta 3 A</td>
-      <td>Silicona 18 AWG (el BOM pide 20 AWG o más grueso ✓)</td>
-      <td>≤ 30 cm (BOM)</td>
+    <tr><td>C</td><td>OUT+ y OUT− del DROK (terminales de tornillo) → cable USB-C Yeebline → USB-C de la Pi</td>
+      <td>2 hilos: 5.2 V y GND, hasta 3 A. Rojo = +</td>
+      <td>Yeebline USB-C macho a 2 hilos, 20 AWG, 5 A máx.</td>
+      <td>0.3 m (el cable)</td>
       <td class="t-ok">No entra: todo va adentro ✓</td></tr>
-    <tr><td>D</td><td>VOUT y GND del Pololu → jack de alimentación de la pantalla</td>
-      <td>2 hilos: 5 V y GND, 0.59 A máx. Va a su propio par de hoyos del Pololu (VOUT y GND vienen duplicados)</td>
-      <td>Silicona 18 AWG + plug de barril, centro + según el esquemático (medida <span class="pend">por confirmar</span>; no está en el BOM)</td>
-      <td>Lo más corto: cada décima de volt cuenta (ver sección 2)</td>
-      <td>PG7 n.º 2. Se pasa pelado y el plug se suelda afuera, o un pigtail que entre por su punta pelada.</td></tr>
+    <tr><td>D</td><td>OUT+ y OUT− del DROK (segundo par en los mismos tornillos) → puerto de alimentación de la pantalla</td>
+      <td>2 hilos: 5.2 V y GND, ≤ 0.85 A. Nunca del USB de la Pi</td>
+      <td>Otro Yeebline si la pantalla es USB-C; cable micro-USB ELNONE (fase 3) si es micro-USB. Puerto: <span class="pend">por confirmar</span></td>
+      <td>0.3 m de fábrica; si no alcanza, empalme soldado con silicona 18 AWG y termofil</td>
+      <td>PG7 n.º 2. Entra la punta pelada desde afuera y se atornilla adentro; el conector queda del lado de la pantalla. Diámetro del cable: <span class="pend">por confirmar</span> (PG7: 3–6 mm).</td></tr>
     <tr class="grupo"><td colspan="6">Datos y señales</td></tr>
-    <tr><td>E</td><td>micro-HDMI 0 de la Pi → HDMI de la pantalla</td>
-      <td>Solo video. El +5 V del HDMI no alimenta la pantalla: solo su memoria EDID (esquemático Newhaven)</td>
-      <td>Cable micro-HDMI → HDMI de 1 m (BOM)</td>
-      <td>1 m (BOM)</td>
-      <td class="t-bad">✗ No pasa por un PG7: las dos puntas vienen moldeadas y la de HDMI es más ancha que el barreno de ~12.5 mm. Hace falta un prensaestopas partido o un pasamuros HDMI sellado (no están en el BOM).</td></tr>
-    <tr><td>F</td><td>Botones ▶ ◀ del manubrio → pines 11, 13 y 9</td>
-      <td>3 hilos: ▶, ◀ y GND común. ▶ y GND en un par; ◀ en otro par, con su compañero también a GND</td>
-      <td>UTP Cat5e (ya lo tienes)</td>
+    <tr><td>E1</td><td>micro-HDMI 0 de la Pi → pasamuros HDMI, por dentro</td>
+      <td>Solo video</td>
+      <td>Cable micro-HDMI → HDMI de 1 m</td>
+      <td>1 m: enróllalo holgado dentro de la caja</td>
+      <td class="t-ok">No entra: va adentro hasta el pasamuros ✓</td></tr>
+    <tr><td>E2</td><td>Pasamuros HDMI, por fuera → HDMI de la pantalla</td>
+      <td>Solo video. El HDMI no alimenta la pantalla</td>
+      <td>HDMI de 0.9 m (Amazon Basics)</td>
+      <td>0.9 m</td>
+      <td class="t-ok">Pasamuros HDMI IP67 PENGLIN atornillado en la pared ✓. Barreno y tuerca: <span class="pend">por confirmar</span> con la pieza en la mano.</td></tr>
+    <tr><td>F1</td><td>Botones Langir ▶ ◀ → mitad del pogo del lado del manubrio</td>
+      <td>3 hilos: ▶, ◀ y GND común. Cada botón (1NO) une su hilo con GND</td>
+      <td>UTP Cat5e (ya lo tienes), soldado a los pines del pogo</td>
+      <td>Lo más corto: el pogo va junto al manubrio</td>
+      <td class="t-ok">No entra: se queda en el manubrio ✓</td></tr>
+    <tr><td>F2</td><td>Mitad del pogo del lado de la moto → pines 11, 13 y 9</td>
+      <td>3 hilos: ▶ y GND en un par; ◀ en otro par, con su compañero también a GND</td>
+      <td>UTP Cat5e, soldado al pogo</td>
       <td>~1.5 m según la hoja general; mídelo con el manubrio de tope a tope</td>
       <td>PG7 n.º 3 ✓ si tu Cat5e mide 5–6 mm (<span class="pend">por confirmar</span> con vernier). El Dupont se arma adentro.</td></tr>
     <tr><td>G</td><td>AS5600 → pines 1, 3, 5 y 9</td>
       <td>4 hilos en dos pares: SCL con 3V3 y SDA con GND</td>
       <td>UTP Cat5e</td>
       <td class="t-ok">&lt; 50 cm</td>
-      <td>PG7 n.º 4 ✓, igual que F.</td></tr>
+      <td>PG7 n.º 4 ✓, igual que F2.</td></tr>
     <tr><td>H</td><td>Conector KDS → cable Lydesor → ELM327</td>
       <td>BR/W → 16, BK/Y → 4 y 5, LG/BK y GY/W → 7 y 15 (cuál es la K: <span class="pend">por confirmar</span>)</td>
       <td>Cable armado (Lydesor)</td>
@@ -559,10 +583,10 @@ Lo que entra a la caja tiene que pasar <b>pelado</b> por el prensaestopas; los c
       <td>USB: datos y GND. Une las tierras del KDS y de la Pi</td>
       <td>El cable del OBDLink; largo <span class="pend">por confirmar</span></td>
       <td>De bajo el asiento trasero hasta el frente</td>
-      <td class="t-bad">✗ El USB-A moldeado no pasa por un PG7: mismo problema que E.</td></tr>
+      <td class="t-bad">✗ El USB-A moldeado no pasa por un PG7, y el pasamuros es de HDMI: sin camino sellado (<span class="pend">por confirmar</span>).</td></tr>
   </table>
 </div>
-<p class="why">Las tierras de F y G llegan juntas al pin 9. Dos o tres hilos no caben bien en un solo terminal Dupont: únelos en un empalme soldado con termofil y que salga un solo hilo al terminal.</p>
+<p class="why">Las tierras de F2 y G llegan juntas al pin 9. Dos o tres hilos no caben bien en un solo terminal Dupont: únelos en un empalme soldado con termofil y que salga un solo hilo al terminal.</p>
 
 <!-- ======================================================= -->
 <h2>4 · La Pi 5: qué se conecta y dónde</h2>
@@ -595,7 +619,7 @@ Lo que entra a la caja tiene que pasar <b>pelado</b> por el prensaestopas; los c
       </div>
       <div class="hdrlab"><span>fila de adentro (impares)</span></div>
       <p class="tiny sub" style="margin:8px 0 0">Rayados: los 5 V de los pines 2 y 4. No se usan para alimentar; la Pi entra por USB-C.
-      En gris, lo que no se conecta. Las notas de la hoja general sobre pines dañados (6 y 14) eran de la Pi 4 de membrane-rig, no de esta.</p>
+      En gris, lo que no se conecta.</p>
     </div>
 
     <h3>A dónde va cada pin y cada puerto</h3>
@@ -612,13 +636,13 @@ Lo que entra a la caja tiene que pasar <b>pelado</b> por el prensaestopas; los c
       <div><div class="dst t-off">sin conectar (hueco vacío del Dupont)</div>
       <div class="why">Deja libre la posición 4 del conector de 7 vías.</div></div></div>
     <div class="fila"><div class="chip c-gnd"></div><div class="nom">pin 9 · GND</div>
-      <div><div class="dst">→ GND del AS5600 y común de los dos botones (F y G)</div>
+      <div><div class="dst">→ GND del AS5600 y común de los dos botones (F2 y G)</div>
       <div class="why">Es el regreso de las señales, por su propio hilo y no por el chasis. Un solo hilo al terminal, con el empalme soldado antes.</div></div></div>
     <div class="fila"><div class="chip c-sig"></div><div class="nom t-sig">pin 11 · GPIO17</div>
-      <div><div class="dst">→ botón ▶ siguiente (F)</div>
+      <div><div class="dst">→ botón ▶ siguiente (F2, pogo, F1)</div>
       <div class="why">El overlay <code>gpio-key</code> lo vuelve la tecla → (keycode 106), que las dos versiones de la app ya leen.</div></div></div>
     <div class="fila"><div class="chip c-sig"></div><div class="nom t-sig">pin 13 · GPIO27</div>
-      <div><div class="dst">→ botón ◀ anterior (F)</div>
+      <div><div class="dst">→ botón ◀ anterior (F2, pogo, F1)</div>
       <div class="why">La tecla ← (keycode 105). Con pull-up interno: suelto 3.3 V, presionado 0 V.</div></div></div>
     <div class="fila"><div class="chip c-bad"></div><div class="nom t-bad">pines 2 y 4 · 5V</div>
       <div><div class="dst t-bad">→ nada</div>
@@ -627,29 +651,29 @@ Lo que entra a la caja tiene que pasar <b>pelado</b> por el prensaestopas; los c
       <div><div class="dst t-off">sin conectar</div>
       <div class="why">Incluye las otras tierras (6 y 14): el regreso va todo por el 9.</div></div></div>
     <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">USB-C</div>
-      <div><div class="dst">→ 5 V del Pololu por el adaptador a clemas (C)</div>
-      <div class="why">El Pololu no negocia USB-PD: la Pi 5 supone 3 A y limita sus USB a 600 mA en total; con <code>usb_max_current_enable=1</code> sube a 1.6 A (Raspberry Pi). Arranca sola al recibir energía.</div></div></div>
+      <div><div class="dst">→ 5.2 V del DROK por el cable USB-C Yeebline (C)</div>
+      <div class="why">El DROK no negocia USB-PD: la Pi 5 supone 3 A y limita sus USB a 600 mA en total; con <code>usb_max_current_enable=1</code> sube a 1.6 A (Raspberry Pi). Arranca sola al recibir energía.</div></div></div>
     <div class="fila"><div class="chip c-dat"></div><div class="nom t-dat">micro-HDMI 0</div>
-      <div><div class="dst">→ pantalla (E)</div>
+      <div><div class="dst">→ pasamuros → pantalla (E1, E2)</div>
       <div class="why">El que dice HDMI0 en la serigrafía; en el software es HDMI-A-1 (Raspberry Pi). Etiquétalo para no cambiarlo de puerto al regresar la Pi.</div></div></div>
     <div class="fila"><div class="chip c-off"></div><div class="nom t-off">micro-HDMI 1</div>
       <div><div class="dst t-off">sin conectar</div><div class="why">Solo hay una pantalla.</div></div></div>
     <div class="fila"><div class="chip c-dat"></div><div class="nom t-dat">USB-A (2× USB 3.0, 2× USB 2.0)</div>
       <div><div class="dst">→ la memoria USB de la base (BOM, «ya tienes») · plan B: además el OBDLink EX en otro (I)</div>
-      <div class="why">Con la raíz de solo lectura, la base y <code>direccion.json</code> viven en esa memoria (hoja general, apagado sin comprar): es de la moto y se queda con su microSD.
+      <div class="why">La pantalla no se alimenta de aquí: va directo al DROK (D). Con la raíz de solo lectura, la base y <code>direccion.json</code> viven en esa memoria (hoja general, apagado sin comprar): es de la moto y se queda con su microSD.
       La memoria y el ventilador comparten el límite de los USB; el OBDLink se alimenta del KDS. Lo que pide cada uno: <span class="pend">por confirmar</span>.
       Los otros dos puertos, sin conectar.</div></div></div>
     <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">ventilador (JST-SH 4)</div>
       <div><div class="dst">→ Active Cooler, que se queda puesto en la Pi</div>
-      <div class="why">Viaja con la Pi al ISIC con su conector puesto. Comparte con los USB el límite de 600 mA, o de 1.6 A con <code>usb_max_current_enable=1</code> (Raspberry Pi). <span class="pend">por confirmar</span> si tu Pi 5 ya lo trae.</div></div></div>
-    <div class="fila"><div class="chip c-off"></div><div class="nom t-off">J5 · BAT (reloj)</div>
-      <div><div class="dst t-off">opcional: pila recargable oficial del RTC</div>
-      <div class="why">Sin ella, la hora se pierde cada vez que quitas la llave y en la moto no hay internet para recuperarla. No está en el BOM.</div></div></div>
+      <div class="why">El Active Cooler oficial está en la compra. Viaja con la Pi al ISIC con su conector puesto. Comparte con los USB el límite de 600 mA, o de 1.6 A con <code>usb_max_current_enable=1</code> (Raspberry Pi).</div></div></div>
+    <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">J5 · BAT (reloj)</div>
+      <div><div class="dst">→ pila ML2020 recargable con conector de 2 pines (en la compra)</div>
+      <div class="why">Sin ella, la hora se pierde cada vez que quitas la llave y en la moto no hay internet para recuperarla. Con ella puesta, activa la carga en el <code>config.txt</code>.</div></div></div>
     <div class="fila"><div class="chip c-off"></div><div class="nom t-off">botón de encendido</div>
       <div><div class="dst t-off">de la placa, adentro de la caja</div>
       <div class="why">Sirve para apagar limpio antes de sacar la Pi: un toque en Raspberry Pi OS Lite, dos en el escritorio (Raspberry Pi).</div></div></div>
     <div class="fila"><div class="chip c-off"></div><div class="nom t-off">Ethernet, CSI/DSI, PCIe, UART</div>
-      <div><div class="dst t-off">sin conectar</div><div class="why">La red es WiFi y la pantalla es HDMI.</div></div></div>
+      <div><div class="dst t-off">sin conectar</div><div class="why">La red es WiFi y la pantalla es HDMI. Su touch por USB tampoco se conecta.</div></div></div>
     <div class="fila"><div class="chip c-ok"></div><div class="nom t-ok">microSD</div>
       <div><div class="dst">→ la SanDisk High Endurance de la moto</div>
       <div class="why">Cada proyecto tiene la suya. Todo lo de la moto (overlays, WiFi del ELM, base) vive en esa tarjeta.</div></div></div>
@@ -664,14 +688,14 @@ dtparam=i2c_arm=on
 dtoverlay=gpio-key,gpio=17,active_low=1,gpio_pull=up,keycode=106
 # Boton anterior (flecha izquierda) - pin 13
 dtoverlay=gpio-key,gpio=27,active_low=1,gpio_pull=up,keycode=105
-# El Pololu da 5.5 A pero no negocia USB-PD:
+# El DROK da 6 A pero no negocia USB-PD:
 # sube el limite de los USB y el ventilador de 600 mA a 1.6 A
 usb_max_current_enable=1
-# Opcional: solo con la pila oficial del RTC puesta en J5
+# Carga de la pila ML2020 del RTC: quita el # solo con la pila puesta en J5
 #dtparam=rtc_bbat_vchg=3000000</pre>
       <p class="why" style="margin:0">Los comentarios van en su propia línea. <code>usb_max_current_enable=1</code> va activo: la memoria USB de la base y el Active Cooler comparten el límite de 600 mA,
       y si lo rebasan, el limitador de corriente de la Pi actúa sobre los USB con la base a media escritura. Es el caso que describe Raspberry Pi: una fuente que sí da 5 A pero no habla PD.
-      Se comprueba con <code>vcgencmd get_config usb_max_current_enable</code>. La del RTC va comentada: solo sirve con la pila puesta.</p>
+      Se comprueba con <code>vcgencmd get_config usb_max_current_enable</code>. La del RTC va comentada hasta que la pila esté puesta: solo se activa con una pila recargable.</p>
     </div>
 
     <div class="caja">
@@ -684,13 +708,13 @@ usb_max_current_enable=1
     </div>
 
     <div class="caja">
-      <h3>Lo que cambia contra la Pi 4 de la hoja general</h3>
+      <h3>Por qué la Pi 5 pide más cuidado que una Pi 4</h3>
       <ul style="margin:0">
-        <li><b>Pide más:</b> 5 V 5 A con USB-PD. Con el Pololu (sin PD) supone 3 A y deja 600 mA para USB y ventilador, 1.6 A con la línea del <code>config.txt</code>. Funciona bien así si nada pesado cuelga de los USB (white paper de Raspberry Pi).</li>
+        <li><b>Pide más:</b> 5 V 5 A con USB-PD. Con el DROK (sin PD) supone 3 A y deja 600 mA para USB y ventilador, 1.6 A con la línea del <code>config.txt</code>. Funciona bien así si nada pesado cuelga de los USB (white paper de Raspberry Pi).</li>
         <li><b>Mismo header, mismos pines:</b> 1, 3, 5, 9, 11 y 13 no cambian.</li>
-        <li><b>Aguanta más calor:</b> 0–70 °C según su ficha (la Pi 4: 0–50 °C), pero pide un lugar ventilado. En una caja IP68 el aire no sale: el Active Cooler mueve el aire de adentro y el calor sale por las paredes.
+        <li><b>Aguanta más calor:</b> 0–70 °C según su ficha (la Pi 4: 0–50 °C), pero pide un lugar ventilado. En una caja IP67 el aire no sale: el Active Cooler mueve el aire de adentro y el calor sale por las paredes.
         Mide <code>vcgencmd measure_temp</code> con la caja cerrada un día de calor.</li>
-        <li><b>Trae reloj (RTC) y botón de encendido</b>. Sin internet en la moto, el reloj sin pila no sirve para la fecha de las sesiones.</li>
+        <li><b>Trae reloj (RTC) y botón de encendido</b>. Sin internet en la moto, el reloj sin pila no sirve para la fecha de las sesiones: por eso la ML2020.</li>
       </ul>
     </div>
   </div>
@@ -699,12 +723,12 @@ usb_max_current_enable=1
 <!-- ======================================================= -->
 <h2>5 · Hojas por subsistema</h2>
 <div class="tarjetas">
-  <a class="tarjeta" href="1-alimentacion.html"><b>1 · Alimentación</b><span>De la caja de fusibles al USB-C y a la pantalla: toma de fusible, TVS, Pololu, tierra y caída de voltaje (A, B, C, D).</span></a>
+  <a class="tarjeta" href="1-alimentacion.html"><b>1 · Alimentación</b><span>De la caja de fusibles al USB-C y a la pantalla: toma de fusible, TVS, DROK, tierra y caída de voltaje (A, B, C, D).</span></a>
   <a class="tarjeta" href="2-diagnostico.html"><b>2 · Diagnóstico</b><span>Conector KDS → cable Lydesor → ELM327, el pretest y el plan B con OBDLink EX (H, I).</span></a>
-  <a class="tarjeta" href="3-pantalla.html"><b>3 · Pantalla</b><span>La Newhaven de 5″: micro-HDMI, su jack de alimentación y cómo entra el cable a la caja (D, E).</span></a>
-  <a class="tarjeta" href="4-botones.html"><b>4 · Botones</b><span>▶ y ◀ del manubrio a los pines 11 y 13, el overlay <code>gpio-key</code> y el sellado de los Schurter (F).</span></a>
+  <a class="tarjeta" href="3-pantalla.html"><b>3 · Pantalla</b><span>La de 7″ 1024 × 600: micro-HDMI, pasamuros HDMI y su alimentación del DROK (D, E1, E2).</span></a>
+  <a class="tarjeta" href="4-botones.html"><b>4 · Botones</b><span>Los Langir del manubrio a los pines 11 y 13 por el conector pogo, y el overlay <code>gpio-key</code> (F1, F2).</span></a>
   <a class="tarjeta" href="5-direccion.html"><b>5 · Dirección</b><span>AS5600 al I²C por los pines 1, 3, 5 y 9, el imán y el montaje sobre el perno (G).</span></a>
-  <a class="tarjeta" href="../conexion.html"><b>Hoja general</b><span>El razonamiento completo: KDS contra OBD2, WiFi, apagado seguro y qué comprar. Anterior al cambio a la Pi 5.</span></a>
+  <a class="tarjeta" href="../conexion.html"><b>Hoja general</b><span>El razonamiento completo: KDS contra OBD2, WiFi, apagado seguro y qué comprar, con ligas y precios.</span></a>
 </div>
 
 <!-- ======================================================= -->
@@ -727,8 +751,8 @@ usb_max_current_enable=1
     <div class="co-t">«¿Hace falta unir las tierras del ELM y de la Pi?»</div>
     <div class="co-b">
       <p><b>En el plan A, no.</b> Solo se hablan por radio, y un enlace de radio no necesita una referencia común. Cada uno mide sus señales contra su propia tierra:
-      el ELM contra el BK/Y del KDS (tierra de la ECU) y la Pi contra el negativo del Pololu, que regresa por B. De todos modos, las dos terminan en el negativo de la batería.</p>
-      <p><b>Lo que sí comparte tierra con la Pi</b> es todo lo que tiene cable hacia ella: la pantalla (D), el AS5600 y los botones (pin 9). Esos regresan por su hilo a la caja, no por el chasis.</p>
+      el ELM contra el BK/Y del KDS (tierra de la ECU) y la Pi contra el negativo del DROK, que regresa por B. De todos modos, las dos terminan en el negativo de la batería.</p>
+      <p><b>Lo que sí comparte tierra con la Pi</b> es todo lo que tiene cable hacia ella: la pantalla (D y E), el AS5600 y los botones (pin 9, a través del pogo). Esos regresan por su hilo a la caja, no por el chasis.</p>
       <p style="margin:0"><b>En el plan B, el cable USB las une solo.</b> Por eso B va directo al negativo de la batería, adonde regresan, por las tierras del cuadro y del motor, todas las de la moto, incluida la de la ECU (p. 131).
       <span class="t-bad">Y nunca dejes el OBDLink conectado con B suelto: la corriente de la Pi buscaría regresar por el hilo de tierra del USB, el OBDLink y el KDS, que no están hechos para eso.</span></p>
     </div>
@@ -740,11 +764,11 @@ usb_max_current_enable=1
       <p>Una pieza a la vez. Si algo falla, sabes cuál fue, y lo caro se conecta cuando ya probaste lo que lo alimenta.</p>
       <ol style="margin:0 0 8px; padding-left:18px">
         <li><b>Pretest, solo con el cable:</b> Lydesor + Steren + laptop, llave en ON, <code>python3 tools/pretest.py</code>. Te dice si hace falta el plan B antes de armar lo demás.</li>
-        <li><b>Energía, sin la Pi:</b> toma, A, B, TVS y Pololu. Llave en ON: 4.8–5.2 V en las clemas del adaptador USB-C. Llave en OFF: 0 V.</li>
+        <li><b>Energía, sin la Pi:</b> toma, A, B, TVS y DROK. Llave en ON: ~5.2 V en sus terminales de salida y en la punta USB-C del Yeebline (entre VBUS y la carcasa). Llave en OFF: 0 V.</li>
         <li><b>La Pi sola:</b> solo el USB-C, sin Dupont ni pantalla. <code>vcgencmd get_throttled</code> debe dar <code>0x0</code>.</li>
         <li><b>I²C:</b> con la Pi apagada, el Dupont con el AS5600. <code>i2cdetect -y 1</code> debe mostrar <code>36</code>.</li>
-        <li><b>Botones:</b> los dos hilos de F en el mismo Dupont. Cada uno debe cambiar de vista.</li>
-        <li><b>Pantalla:</b> primero D (mide el voltaje en su jack) y luego E.</li>
+        <li><b>Botones:</b> primero F2 con el pogo, puenteando sus pines con un cable a GND; luego F1 con los Langir. Cada uno debe cambiar de vista, con el pogo puesto y separándolo y volviéndolo a poner.</li>
+        <li><b>Pantalla:</b> primero D (mide el voltaje en su conector) y luego E1 y E2 por el pasamuros.</li>
       </ol>
       <p style="margin:0">Al final, todo junto con el motor encendido y la caja cerrada: <code>get_throttled</code> y la temperatura después de 20 minutos.</p>
     </div>
@@ -756,7 +780,7 @@ usb_max_current_enable=1
       <ul>
         <li><b>Apágala primero con su botón</b> y espera a que su LED pase de verde a rojo (rojo = sistema apagado, en espera); luego la llave en OFF. Con la llave en OFF el tramo A está muerto y nada de lo que desconectes lleva corriente.
         Raspberry Pi pide quitar la alimentación antes de conectar una HAT al header, porque puede reiniciar su controlador de energía; con el Dupont aplica lo mismo.</li>
-        <li><b>Desconecta:</b> el USB-C (C), el micro-HDMI 0 (E), el Dupont 1 × 7, la memoria USB de la base y, en el plan B, el USB del OBDLink (I). El Active Cooler se queda en la Pi con su conector.</li>
+        <li><b>Desconecta:</b> el USB-C (C), el micro-HDMI 0 (E1), el Dupont 1 × 7, la memoria USB de la base y, en el plan B, el USB del OBDLink (I). El Active Cooler se queda en la Pi con su conector.</li>
         <li><b>Márcalo antes de la primera vez:</b> un punto de pintura en la posición 1 del Dupont y junto al pin 1 del header. Corrido a la fila de afuera,
         el VCC del AS5600 cae en el pin 2 (5 V) y se quema el chip (máximo 4.0 V); si además va al revés, apretar cualquiera de los dos botones pone en corto un 5 V (◀ el pin 2, ▶ el pin 4) con la tierra del pin 6.
         Etiqueta también el micro-HDMI: «HDMI0».</li>
@@ -767,16 +791,39 @@ usb_max_current_enable=1
     </div>
   </div>
 
+  <div class="co co-dat">
+    <div class="co-t">«¿Cómo quito el manubrio?»</div>
+    <div class="co-b">
+      <p><b>Separas el conector pogo magnético y ya.</b> Los botones van en el semimanubrio y sus 3 hilos (F1) terminan en una mitad del pogo; la otra mitad lleva el cable F2 hasta la caja.
+      Se jala, sin desatornillar ni cortar nada. Del lado del manubrio se van los Langir con su cable; del lado de la moto se queda todo lo demás.</p>
+      <ul>
+        <li><b>Qué pasa por el pogo:</b> solo ▶, ◀ y GND, con <b>2 pines por línea</b> (6 pines en total): si un pin rebota con la vibración, el otro sigue haciendo contacto. Ni energía, ni HDMI, ni el AS5600.</li>
+        <li><b>Acomodo sugerido:</b> pines 1 y 2 = ▶, 3 y 4 = GND, 5 y 6 = ◀, con los dos pines de cada par unidos al mismo hilo en las dos mitades.
+        Con la tierra al centro, si el conector entrara girado media vuelta solo se intercambian ▶ y ◀, y la tierra sigue en su lugar.
+        <span class="pend">por confirmar</span> con la pieza en la mano si los pines van en una sola fila y si solo entra en una posición.</li>
+        <li><b>No se quema nada al separarlo con la llave en ON:</b> por ahí solo hay entradas de 3.3 V con pull-up y tierra, a microamperes. Los botones quedan «sueltos» y no responden. Aun así, hazlo con la llave en OFF.</li>
+        <li><b>El AS5600 no se toca:</b> va fijo al cuadro. Si el trabajo pide quitar la tija superior o el perno de la cabeza del vástago, el portaimán sale con él: al armar, revisa el AGC y repite «Fijar centro».</li>
+        <li><b>Al regresarlo:</b> que asiente con el imán, y prueba ▶ y ◀. Sujeta la unión con un cincho o velcro para que el giro del manubrio no la jale (la fuerza del imán: <span class="pend">por confirmar</span>).</li>
+        <li><b>La mitad que queda en la moto, tapada:</b> si le entra agua entre un pin de señal y uno de GND, la Pi lo lee como botón apretado. Una tapa impresa o una bolsa mientras el manubrio está fuera.</li>
+        <li><b>Lejos del sensor:</b> el pogo trae imanes. Con todo armado, gira de tope a tope y revisa que el AS5600 siga en STATUS <code>0x20</code> y que el ángulo no brinque cerca del pogo. La distancia segura: <span class="pend">por confirmar</span> así.</li>
+      </ul>
+      <p style="margin:0" class="why">El software ya ignora un segundo cambio de vista en menos de 250 ms (<code>OBD2_BTN_MS</code>), para que el rebote del pogo no cuente como dos toques.
+      El pogo aguanta 2 A y 36 V (publicación de Amazon); aquí pasan microamperes. Viene sin cable: hay que soldarlo.</p>
+    </div>
+  </div>
+
 </div>
 
 <!-- ======================================================= -->
 <h2>Antes de energizar</h2>
 <ol>
-  <li><b>Tierra B, sin nada conectado:</b> continuidad (0 Ω) entre el GND del Pololu y el negativo de la batería.</li>
-  <li><b>TVS:</b> la banda (cátodo) hacia el +12 V. Al revés conduce como diodo común y funde el fusible de 5 A en cuanto das la llave.</li>
+  <li><b>Tierra B, sin nada conectado:</b> continuidad (0 Ω) entre el IN− del DROK y el negativo de la batería.</li>
+  <li><b>TVS:</b> la banda (cátodo) hacia el +12 V. Al revés conduce como diodo común y funde el fusible de 5 A en cuanto das la llave. Va en la entrada del DROK, entre IN+ e IN−.</li>
   <li><b>Llave en OFF:</b> 0 V entre el hilo A y el negativo de la batería. Si marca 12 V, elegiste un circuito que no se apaga con la llave: la Pi te descargaría la batería.</li>
-  <li><b>Llave en ON, sin Pi ni pantalla:</b> 11.5–14.7 V en el VIN del Pololu y <b>4.8–5.2 V</b> en las clemas del adaptador USB-C y en el plug de la pantalla. Anota el valor exacto: decide el margen de la sección 2.</li>
-  <li><b>Dupont, sin energía:</b> continuidad de la posición 1 con el VCC del AS5600, y de la posición 5 con su GND y con la terminal común de los botones.</li>
+  <li><b>Llave en ON, sin Pi ni pantalla:</b> 11.5–14.7 V en el IN+ del DROK y <b>~5.2 V</b> en sus terminales de salida, en la punta USB-C del Yeebline y en el conector de la pantalla. Anota el valor exacto: decide el margen de la sección 2.
+  Revisa también la polaridad en la punta: + en VBUS, nunca al revés (rojo = +).</li>
+  <li><b>Al dar marcha:</b> el voltaje en el IN+ del DROK no debe bajar de 9 V. Si baja, la Pi se va a reiniciar cada vez que arranques.</li>
+  <li><b>Dupont y pogo, sin energía:</b> continuidad de la posición 1 con el VCC del AS5600, y de la posición 5 con su GND y, con el pogo puesto, con la terminal común de los botones. Con el pogo separado: abierto en ▶ y ◀.</li>
   <li><b>La Pi encendida, con la app corriendo:</b>
 <pre>vcgencmd get_throttled                # throttled=0x0: nunca hubo bajo voltaje
 vcgencmd pmic_read_adc | grep EXT5V   # el voltaje que de verdad le llega a la Pi
@@ -787,22 +834,22 @@ vcgencmd measure_temp                 # con la caja cerrada; la ficha dice 0-70 
 i2cget -y 1 0x36 0x0b           # STATUS: 0x20 = hay imán
 i2cget -y 1 0x36 0x1a           # AGC: busca ~64 (a 3.3 V va de 0 a 128)</pre></li>
   <li><b>Botones:</b> <code>sudo apt install evtest</code> y <code>sudo evtest</code>: ▶ debe dar <code>KEY_RIGHT</code> y ◀ <code>KEY_LEFT</code>.</li>
-  <li><b>Pantalla:</b> el voltaje en su jack con la imagen encendida. Si queda abajo de 5.0 V, ver «El voltaje que sí importa».</li>
+  <li><b>Pantalla:</b> el voltaje en su conector con la imagen encendida (≥ 4.75 V, lo mínimo de un puerto USB). Si queda abajo, acorta o engruesa el tramo D.</li>
 </ol>
 
 <h2>Pendiente de confirmar</h2>
 <ol>
-  <li>Qué circuito de la caja de fusibles 1 o 2 marca 0 V con la llave en OFF, qué tipo de fusible usa y hacia qué lado va la toma (p. 587).</li>
-  <li>El largo real de A, B, D y F en tu moto, y dónde cabe la caja Hammond detrás del tablero o del carenado.</li>
-  <li>De qué lado del manubrio van los botones.</li>
-  <li>Si el cable de silicona «2 vías» es redondo o son dos hilos pegados, y el diámetro de tu Cat5e (PG7: 3–6 mm).</li>
-  <li>Cómo entra el HDMI (E) a la caja: prensaestopas partido o pasamuros sellado.</li>
-  <li>La medida del jack de la pantalla (su plug no está en el BOM) y el voltaje real en él.</li>
-  <li>El voltaje real del Pololu con carga y el <code>EXT5V_V</code> de la Pi.</li>
-  <li>Si tu Pi 5 ya trae el Active Cooler y la temperatura en la caja cerrada.</li>
-  <li>Si los Schurter 3-145-122 quedan con la parte de atrás protegida del agua, o si conviene la 3-145-275.</li>
-  <li>Si se agrega la pila del RTC, y qué temperatura aguanta adentro de la caja.</li>
-  <li>Plan B: el largo del cable USB del OBDLink y cuánto pide por USB.</li>
+  <li>Qué circuito de la caja de fusibles 1 o 2 marca 0 V con la llave en OFF, qué tipo de fusible usa (mini o ATO) y hacia qué lado va la toma (p. 587).</li>
+  <li>El largo real de A, B, D y F2 en tu moto, las medidas interiores de la caja IP67 y dónde cabe detrás del tablero o del carenado.</li>
+  <li>De qué lado del manubrio van los botones y dónde va el pogo, lejos del AS5600.</li>
+  <li>Si el cable de silicona «2 vías» es redondo o son dos hilos pegados, y el diámetro de tu Cat5e y del Yeebline (PG7: 3–6 mm).</li>
+  <li>El barreno y la tuerca del pasamuros HDMI PENGLIN.</li>
+  <li>La marca de la pantalla, su puerto de alimentación (USB-C o micro-USB), su consumo real (≤ 0.85 A supuesto) y el voltaje en su conector.</li>
+  <li>El voltaje real del DROK con carga, su eficiencia y el <code>EXT5V_V</code> de la Pi; y si la batería baja de 9 V al dar marcha.</li>
+  <li>La temperatura de la Pi 5 en la caja cerrada con el Active Cooler.</li>
+  <li>El acomodo de los 6 pines del pogo, si entra en una sola posición y si su imán aguanta el giro y la vibración.</li>
+  <li>Qué temperatura aguanta la pila ML2020 adentro de la caja.</li>
+  <li>Plan B: el largo del cable USB del OBDLink, cuánto pide por USB y cómo entra sellado a la caja.</li>
   <li>Cuánto piden de los USB la memoria de la base y el Active Cooler.</li>
 </ol>
 
@@ -822,11 +869,19 @@ i2cget -y 1 0x36 0x1a           # AGC: busca ~64 (a 3.3 V va de 0 a 128)</pre></
   <a href="https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/rtc.adoc">RTC y su pila</a>;
   <a href="https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc">ventilador de la Pi 5</a>;
   <a href="https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf">ficha de la Pi 5</a> (0–70 °C, lugar ventilado).</li>
-  <li>Pantalla: <a href="https://newhavendisplay.com/5-0-inch-ips-capacitive-hdmi-tft-module/">Newhaven NHD-5.0-HDMI-N-RSXP-CTU</a>, datasheet: 5.0–7.0 V, 560/590 mA a 5 V, jack CN3 con diodo en serie, USB solo para el táctil, +5 V del HDMI solo a la EDID.</li>
-  <li>Pololu <a href="https://www.pololu.com/product/4091">D36V50F5</a> (5 V ±4 %, 5.5 A a 36 V, gráficas de corriente y eficiencia, hoyos de VOUT y GND duplicados) y
-  <a href="https://www.pololu.com/product/3783">D36V28F6</a>; Littelfuse SMBJ24A (≤ 38.9 V).</li>
-  <li>AS5600: datasheet de ams (6.5 mA, VDD3V3 máx. 4.0 V, 0x36). Schurter MSM II (3-145-122: atrás IP40; 3-145-275: atrás IP67).
-  Hammond 1554N2GYSL, plano (policarbonato, tapa ahumada, interior ~113 × 107 × 54.5 mm). Cable de silicona 18 AWG de UNIT Electronics (8 A).</li>
+  <li>Piezas y ligas, revisadas en Amazon México el 2026-10-13: <a href="https://www.amazon.com.mx/dp/B0D144CWR9">DROK 9–36 V → 5.2 V, 6 A</a> (terminales de tornillo y USB);
+  <a href="https://www.amazon.com.mx/dp/B0F2SD9GS9">SMBJ20A</a> (recorta a 32.4 V: VBR mín. 22.2 V, datasheet Littelfuse SMBJ);
+  <a href="https://www.amazon.com.mx/dp/B0GF9J5MVL">cable USB-C a 2 hilos Yeebline</a> (20 AWG, 0.3 m, 5 A máx.);
+  <a href="https://www.amazon.com.mx/dp/B09VNMHZRN">pasamuros HDMI IP67 PENGLIN</a>; <a href="https://www.amazon.com.mx/dp/B014I8SIJY">HDMI 0.9 m Amazon Basics</a>;
+  <a href="https://www.amazon.com.mx/dp/B0FG2669JD">caja IP67 150 × 100 × 70 mm Otdorpatio</a>;
+  <a href="https://www.amazon.com.mx/dp/B0FJDGWQZ3">botones Langir</a> (IP67, inox, 1NO, agujero de 19 mm);
+  <a href="https://www.amazon.com.mx/dp/B0D73F82YX">conector pogo magnético de 6 pines</a> (2 A, 36 V, latón, sin cable);
+  <a href="https://www.amazon.com.mx/dp/B0B778L7T3">AS5600 QoYKi con imán</a>; <a href="https://www.amazon.com.mx/dp/B0D9MJM3V7">pila ML2020</a>.
+  En MercadoLibre, el 2026-12-14: <a href="https://www.mercadolibre.com.mx/cable-micro-hdmi-a-hdmi-raspberry-pi-4-b-4k-60hz-1m-blanco/p/MLM45101999">micro-HDMI → HDMI 1 m</a>,
+  <a href="https://www.mercadolibre.com.mx/1-metro-cable-de-silicona-2-vias-calibre-18-awg-flexible/up/MLMU553383203">cable de silicona 18 AWG</a> (8 A) y
+  <a href="https://www.mercadolibre.com.mx/20-piezas-prensaestopa-glandula-pg7-ip68-cable-3-6mm/up/MLMU458344696">PG7 de 3–6 mm</a>.</li>
+  <li>AS5600: datasheet de ams (6.5 mA, VDD3V3 máx. 4.0 V, 0x36).</li>
+  <li>Software: <code>OBD2_BTN_MS</code> (250 ms) en <code>README.md</code>, <code>python/analizador.py</code> y la versión C++.</li>
   <li>Repo: <code>BOM.csv</code>, <code>README.md</code>, <code>docs/conexion.html</code>, <code>python/analizador.py</code> (I²C bus 1, 0x36, 25 Hz, fecha de sesión con el reloj de la Pi),
   <code>cpp/src/steer.cpp</code>, <code>tools/pretest.py</code>.</li>
 </ul>
