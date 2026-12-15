@@ -9,3 +9,6 @@ obd2_logs/
 *.db-shm
 cpp/build/
 !BOM.csv
+
+# CAD: registros de las corridas en Fusion
+cad/**/salida/*.log
