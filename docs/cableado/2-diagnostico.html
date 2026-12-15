@@ -389,7 +389,7 @@ si el ELM se queda gastando batería, y en el plan B (OBDLink EX por USB) si el 
 
 <div class="cols">
   <div class="lista">
-    <p>Solo si el pretest dice que tu Steren no acepta el inicio KDS, o si falla su WiFi (BOM, fase 3). Del adaptador para atrás no cambia nada:
+    <p>Solo si el pretest dice que tu Steren no acepta el inicio KDS, o si falla su WiFi (BOM, fase 3: <a href="https://www.amazon.com.mx/dp/B081VQVD3F">Amazon B081VQVD3F</a>, $1,668.36). Del adaptador para atrás no cambia nada:
     el EX se enchufa en el mismo OBD2 de 16 y usa los mismos cuatro cables. Lo nuevo es un cable USB del asiento trasero a la caja del frente.</p>
 
     <h3>A dónde va cada punta</h3>
@@ -421,7 +421,7 @@ si el ELM se queda gastando batería, y en el plan B (OBDLink EX por USB) si el 
 
   <div>
     <div class="esq">
-      <svg viewBox="0 0 400 504" role="img" aria-label="Plan B: bajo el asiento, el conector KDS con su adaptador y el OBDLink EX; un cable USB 2.0, con extensión pasiva si falta, va al frente y entra a la caja Hammond por un pasamuros USB-A IP67 hasta un puerto USB 2.0 de la Raspberry Pi 5; el convertidor Pololu alimenta la Pi; la tierra del conector va al chasis y la del convertidor al negativo de la batería, y el USB une las dos">
+      <svg viewBox="0 0 400 504" role="img" aria-label="Plan B: bajo el asiento, el conector KDS con su adaptador y el OBDLink EX; un cable USB 2.0, con extensión pasiva si falta, va al frente y entra a la caja IP67 por un pasamuros USB-A IP67 hasta un puerto USB 2.0 de la Raspberry Pi 5; el convertidor DROK alimenta la Pi; la tierra del conector va al chasis y la del convertidor al negativo de la batería, y el USB une las dos">
         <text x="10" y="18" font-size="12" font-weight="500">Bajo el asiento trasero</text>
         <rect class="box" x="10" y="28" width="170" height="42" rx="6"/>
         <text x="95" y="46" text-anchor="middle" font-size="13" font-weight="500">KDS + adaptador</text>
@@ -439,20 +439,20 @@ si el ELM se queda gastando batería, y en el plan B (OBDLink EX por USB) si el 
         <text x="236" y="166" font-size="12" class="tb">largo: por confirmar</text>
         <text x="236" y="182" font-size="12" class="s">+ extensión pasiva</text>
         <text x="236" y="198" font-size="12" class="tk">total ≤ 5 m (USB 2.0) ✓</text>
-        <!-- caja Hammond -->
+        <!-- caja IP67 -->
         <rect x="200" y="236" width="192" height="180" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
         <rect x="213" y="230" width="20" height="12" rx="2" fill="#6b3fa0"/>
         <text x="242" y="226" font-size="12" class="td">pasamuros USB-A IP67</text>
-        <text x="384" y="410" text-anchor="end" font-size="12" class="s">caja Hammond · al frente</text>
+        <text x="384" y="410" text-anchor="end" font-size="12" class="s">caja IP67 · al frente</text>
         <!-- Pi 5 -->
         <rect class="box" x="212" y="290" width="168" height="46" rx="6" stroke-width="2"/>
         <text x="296" y="309" text-anchor="middle" font-size="13" font-weight="500">Raspberry Pi 5</text>
         <text x="296" y="327" text-anchor="middle" font-size="12" class="s">USB 2.0 (negro)</text>
         <line x1="296" y1="336" x2="296" y2="350" stroke="#1f5e8b" stroke-width="2.4"/>
-        <!-- Pololu -->
+        <!-- DROK -->
         <rect class="box" x="212" y="350" width="168" height="40" rx="5"/>
-        <text x="296" y="367" text-anchor="middle" font-size="12">Pololu D36V50F5</text>
-        <text x="296" y="383" text-anchor="middle" font-size="12" class="s">5 V por USB-C</text>
+        <text x="296" y="367" text-anchor="middle" font-size="12">DROK 9–36 V → 5.2 V</text>
+        <text x="296" y="383" text-anchor="middle" font-size="12" class="s">5.2 V por USB-C</text>
         <!-- tierra del convertidor -->
         <polyline points="212,382 130,382 130,430" fill="none" stroke="currentColor" stroke-width="2"/>
         <line x1="118" y1="430" x2="142" y2="430" stroke="currentColor" stroke-width="2"/>
@@ -492,7 +492,7 @@ si el ELM se queda gastando batería, y en el plan B (OBDLink EX por USB) si el 
     <div class="co-t">«¿El ELM327 se conecta directo a la moto?»</div>
     <div class="co-b">
       <p><b>No.</b> Tu moto no tiene el conector OBD2 de 16 pines de un coche. Tiene el conector KDS de Kawasaki, de 4 cables, bajo el asiento trasero (p. 107).
-      El ELM se enchufa en el lado de 16 del cable adaptador «Kawasaki 4 → OBD2 16 hembra» (Lydesor, en el BOM), y el adaptador en el KDS.</p>
+      El ELM se enchufa en el lado de 16 del cable adaptador «Kawasaki 4 → OBD2 16 hembra» (Lydesor, <a href="https://www.amazon.com.mx/dp/B0D1PBD3BG">Amazon B0D1PBD3BG</a>, $462.59, fase 1 de las compras), y el adaptador en el KDS.</p>
       <p>El adaptador no tiene electrónica: solo lleva cuatro cables a cuatro posiciones. Es pasivo, no se alimenta y no tiene polaridad propia; por eso un multímetro basta para revisarlo.</p>
       <p style="margin:0">Que el cable entre no quiere decir que se entiendan: casi seguro tu ECU habla KDS (KWP2000 por línea K) y no contesta el OBD2 estándar,
       pero nadie lo ha probado en una ZX-6R 2013. Eso lo decide <code>tools/pretest.py</code> (<a href="../conexion.html#prueba">hoja general, §6</a>).</p>
@@ -530,7 +530,7 @@ si el ELM se queda gastando batería, y en el plan B (OBDLink EX por USB) si el 
       <p><b>Sí.</b> Con el ELM por WiFi, la moto y la Pi solo se hablan por radio. Con el EX, el cable USB lleva datos y tierra: une los pines 4 y 5
       (BK/Y → Joint Connector D → chasis) con la tierra de la Pi, que regresa al negativo de la batería por el convertidor.</p>
       <p>Mientras las dos tierras estén firmes, es el mismo punto eléctrico y no pasa nada. <b>El riesgo es que se zafe el negativo del convertidor.</b>
-      Entonces la corriente del Pololu, que son amperes, busca otro regreso y lo encuentra por la Pi, el USB, el EX y el BK/Y del conector:
+      Entonces la corriente del DROK, que son amperes, busca otro regreso y lo encuentra por la Pi, el USB, el EX y el BK/Y del conector:
       hilos y pistas hechos para miliamperes. Se calienta el cable USB o se quema una pista del EX.</p>
       <ul style="margin:0">
         <li>El negativo del convertidor, con terminal de ojo crimpada y apretada; mide ~0 Ω al negativo de la batería antes de conectar el USB.</li>
