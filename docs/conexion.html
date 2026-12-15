@@ -1104,7 +1104,7 @@ Sin envíos. La lista con estado (Pendiente / Pedido / Llegó) está en <code>BO
   <li><b>Si la ECU contesta el modo 01 y si tu Steren acepta el inicio KDS:</b> con la prueba de 5 minutos.</li>
   <li><b>El modelo exacto de tu Steren</b> (¿SCAN-020?), el nombre de la red, cuántos clientes acepta y si pasa tráfico entre ellos: mira la etiqueta y prueba abrir <code>:8080</code> desde el celular.</li>
   <li><b>El tipo de fusible y qué circuito está muerto con la llave en OFF:</b> abre la caja (p. 587) y mide. Que no sea el de la ECU ni el de encendido.</li>
-  <li><b>El diámetro del semimanubrio:</b> con un vernier (22 mm esperado), para la abrazadera de los Langir (agujero de 19 mm).</li>
+  <li><b>El diámetro del semimanubrio:</b> con un vernier (22 mm esperado), para la abrazadera de los Langir (agujero de 16 mm con rosca M16 × 1 según su tabla de cotas; mídelo al recibirlos).</li>
   <li><b>El conector pogo:</b> el acomodo de sus 6 pines (sugerido: ▶ ▶ GND GND ◀ ◀), si entra en una sola posición, si su imán aguanta el giro y la vibración, y que quede lejos del AS5600.</li>
   <li><b>Espacio y temperatura al frente, detrás del tablero:</b> las medidas interiores de la caja IP67 de 150 × 100 × 70 mm, y la temperatura de la Pi 5 (su ficha dice 0–70 °C) con la caja cerrada, un día de calor y el motor caliente.</li>
   <li><b>La pantalla:</b> marca y modelo, su puerto de alimentación (USB-C o micro-USB), cuánto consume de verdad (≤ 0.85 A supuesto) y si se lee al sol.</li>
@@ -1151,7 +1151,7 @@ Sin envíos. La lista con estado (Pendiente / Pedido / Llegó) está en <code>BO
   <li>CarPiHAT: <a href="https://github.com/gecko242/CarPiHat/wiki/Quick-Start-Guide">guía</a> (BCM25, BCM12, IN_2 = BCM17, OUT_0 = BCM27) y <a href="https://thepihut.com/products/carpihat-car-interface-hat-for-raspberry-pi">The Pi Hut</a>;
   <a href="https://juice4halt.com/wp-content/uploads/2017/11/datasheet20-5V.pdf">Juice4halt</a>; <a href="https://www.mausberrycircuits.com/collections/frontpage/products/4amp-car-supply-switch">Mausberry</a>.</li>
   <li>Piezas de la compra (ligas en «Qué comprar»): DROK 9–36 V → 5.2 V 6 A; cable USB-C Yeebline (20 AWG, 0.3 m, 5 A); pasamuros HDMI IP67 PENGLIN; caja IP67 Otdorpatio de 150 × 100 × 70 mm;
-  botones Langir (IP67, inox, 1NO, agujero de 19 mm); conector pogo magnético de 6 pines (2 A, 36 V, latón); AS5600 QoYKi con imán. Datos de sus publicaciones en Amazon México, no de un datasheet.</li>
+  botones Langir (IP67, inox, 1NO, agujero de 16 mm); conector pogo magnético de 6 pines (2 A, 36 V, latón); AS5600 QoYKi con imán. Datos de sus publicaciones en Amazon México, no de un datasheet.</li>
   <li><a href="https://rammount.com/products/ram-b-176u">RAM-B-176U</a> (pide un vástago hueco de 12–38 mm);
   <a href="https://www.waveshare.com/wiki/3.5inch_RPi_LCD_(A)">Waveshare 3.5″ (A)</a>.</li>
   <li>Repo: <code>python/analizador.py</code> (192.168.0.10:35000, :8080, <code>ATSP0</code>, PIDs, <code>BTN_*_GPIO</code>, teclas), <code>README.md</code> (overlay gpio-key,
