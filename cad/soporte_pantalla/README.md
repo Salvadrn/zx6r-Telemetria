@@ -34,9 +34,13 @@ Se imprime un solo juego de mordaza y tapa, el del diámetro del tubo. El juego 
 
 ## Ajustes
 
-1. **Abrazadera al tubo**, con una tira de hule de 1 mm. Gira y se desliza sobre el tubo antes de apretar.
-2. **Bisagra**, en pasos de 10°. Lleva un tornillo de pivote y uno de índice; los barrenos están en vernier y `revisar.py` imprime qué par coincide en cada paso.
+El tubo queda detrás de la pantalla, paralelo a su lado largo. Con el tubo horizontal:
+
+1. **Abrazadera al tubo**, con una tira de hule de 1 mm. Antes de apretar gira sobre el tubo, y eso inclina la pantalla hacia arriba o hacia abajo. También se desliza a lo largo.
+2. **Bisagra**, en pasos de 10°. Gira la pantalla hacia la izquierda o la derecha. Lleva un tornillo de pivote y uno de índice; los barrenos están en vernier y `revisar.py` imprime qué par coincide en cada paso.
 3. **Nivel** (giro de la pantalla sobre su centro): continuo dentro de ±16° alrededor de horizontal y de vertical, sin quitar la pantalla. Para otros ángulos el marco tiene doce cajas, pero cambiar los espárragos de caja obliga a quitar la pantalla.
+
+Con el tubo vertical (nivel a 90°) los dos primeros se intercambian: la abrazadera gira la pantalla a los lados y la bisagra la inclina.
 
 Rango libre de la bisagra, calculado con un tubo de 260 mm de largo:
 
@@ -45,7 +49,9 @@ Rango libre de la bisagra, calculado con un tubo de 260 mm de largo:
 | Horizontal | −40° a +40° | −30° a +40° |
 | +16° | −20° a +40° | −20° a +40° |
 | −16° | −20° a +20° | −10° a +20° |
-| Vertical | −40° a +60° | −40° a +60° |
+| Vertical (+90°) | −40° a +60° | −40° a +60° |
+
+Signos: en la bisagra, negativo es cuando el extremo del tubo del lado de los conectores (el izquierdo, visto desde atrás) se acerca a la pantalla. En el nivel, +16° es la pantalla girada 16° en sentido horario respecto del tubo, vista desde atrás. El nivel a −90° no se revisó.
 
 ## Cables
 
