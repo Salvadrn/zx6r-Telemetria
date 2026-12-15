@@ -155,7 +155,8 @@ html,body{margin:0}
 <p class="bajada">Del módulo AS5600 al header de la Raspberry Pi 5, y del imán al perno de la dirección.
 Resuelve: qué pin del módulo va a qué pin de la Pi, por qué a 3.3 V y nunca a 5 V, qué se hace con DIR, OUT y GPO,
 qué hilo del cable de red va trenzado con cuál y por qué no puede ser más largo, cómo queda el imán sobre el perno sin aflojarlo,
-y cómo se comprueba todo con <code>i2cdetect</code> antes de montarlo en la moto.</p>
+y cómo se comprueba todo con <code>i2cdetect</code> antes de montarlo en la moto.
+El sensor va <b>fijo al cuadro</b> y su cable va directo a la caja: <b>no pasa por el conector pogo</b> que deja quitar el manubrio (hoja Botones).</p>
 
 <div class="banda b-ok">
   <h3>Medido contra no medido</h3>
@@ -180,7 +181,7 @@ y cómo se comprueba todo con <code>i2cdetect</code> antes de montarlo en la mot
 <div class="cols">
   <div>
     <div class="caja">
-      <h3>El módulo AS5600 genérico (MercadoLibre MLM67347505)</h3>
+      <h3>El módulo AS5600 con imán (QoYKi, <a href="https://www.amazon.com.mx/dp/B0B778L7T3">Amazon B0B778L7T3</a>, $429.56)</h3>
       <div class="esq">
         <svg viewBox="0 0 400 284" width="100%" style="max-width:600px" role="img" aria-label="Módulo AS5600 visto del lado del chip: placa cuadrada con cuatro barrenos; en la orilla izquierda los pads VCC, OUT y GND; en la orilla derecha DIR, SCL, SDA y GPO; el chip de 8 patas al centro">
           <!-- placa -->
@@ -250,7 +251,8 @@ y cómo se comprueba todo con <code>i2cdetect</code> antes de montarlo en la mot
         </svg>
       </div>
       <p class="why" style="margin:8px 0 0">Es el módulo genérico más común: placa cuadrada, <b>VCC · OUT · GND</b> en una orilla y <b>DIR · SCL · SDA · GPO</b> en la de enfrente
-      (la pieza de Fritzing del foro y su foto). <span class="pend">por confirmar</span> que el tuyo sea así: no pude abrir la ficha de MercadoLibre, y hay variantes
+      (la pieza de Fritzing del foro y su foto). Las fotos de la ficha de Amazon muestran este mismo orden, con C1, C2 y R1–R4, una tira de 7 pines suelta y el imán;
+      la descripción da VCC a 3.3 V. <span class="pend">por confirmar</span> que el que llegue sea igual a las fotos, porque hay variantes
       (una de 33 × 33 mm trae conector PH2.0 de 4). Cablea por el nombre impreso, nunca por la posición. Las patas 1 y 2 del chip son VDD5V y VDD3V3.</p>
     </div>
 
@@ -469,6 +471,8 @@ dtoverlay=gpio-key,gpio=27,active_low=1,gpio_pull=up,keycode=105</pre>
       <li><b>Menos de 50 cm</b> de la caja al sensor. Los dos extremos van fijos al cuadro (la caja y el soporte del sensor), así que este cable no se dobla al girar
       y no necesita gaza, a diferencia del de los botones. El sensor sí queda arriba de la tija, pero el cable va amarrado al soporte y de ahí al cuadro, sin apoyarse en la tija ni en los semimanubrios, que giran:
       el manual pide que ningún cable impida que el manubrio llegue a su tope (14-12, p. 458).</li>
+      <li><b>No pasa por el pogo.</b> El conector magnético que deja quitar el manubrio (hoja Botones) solo lleva ▶, ◀ y GND. El AS5600 va fijo al cuadro y su cable
+      va directo a la caja: quitar el manubrio no lo toca ni lo descalibra. Los imanes del pogo son N52: mantenlo lejos del sensor y de su imán.</li>
       <li><b>Entra a la caja por su propio prensaestopas PG7</b> (para cable de 3 a 6 mm). Un Cat5e típico mide 5.0 mm; <span class="pend">por confirmar</span> el tuyo.</li>
       <li><b>En el módulo, los hilos van soldados directo</b>, entrando por la cara de atrás (la que no tiene el chip). Así del lado del imán solo asoma la soldadura de los pads, en las orillas de la placa:
       que el portaimán no pase debajo de los pads al girar. Del lado del sensor no uses tira de pines ni Dupont: con vibración, un contacto flojo es un «sin sensor» intermitente.</li>
@@ -530,9 +534,9 @@ dtoverlay=gpio-key,gpio=27,active_low=1,gpio_pull=up,keycode=105</pre>
         <line x1="152" y1="56" x2="212" y2="57" stroke="currentColor" stroke-width="0.8"/>
         <text x="10" y="78" font-size="12" class="td">AS5600, chip hacia abajo</text>
         <line x1="174" y1="74" x2="230" y2="67" stroke="currentColor" stroke-width="0.8"/>
-        <text x="10" y="98" font-size="12">imán diametral D42DIA</text>
+        <text x="10" y="98" font-size="12">imán del módulo</text>
         <line x1="154" y1="94" x2="256" y2="97" stroke="currentColor" stroke-width="0.8"/>
-        <text x="10" y="112" font-size="12" class="s">6.35 × 3.18 mm · N42</text>
+        <text x="10" y="112" font-size="12" class="tb">diametral: por confirmar</text>
         <text x="10" y="130" font-size="12" class="s">portaimán impreso</text>
         <line x1="128" y1="126" x2="248" y2="112" stroke="#9e9e9e" stroke-width="0.8"/>
         <text x="10" y="144" font-size="12" class="s">(en lugar del tapón o encima)</text>
@@ -556,8 +560,9 @@ dtoverlay=gpio-key,gpio=27,active_low=1,gpio_pull=up,keycode=105</pre>
       <li><b>El perno no se toca.</b> Lleva 78 N·m (8.0 kgf·m) con fijador no permanente (manual 14-3, p. 449).
       Encima trae un tapón, el «steering stem head bolt plug»: se quita antes que el perno (14-11, p. 457) y se vuelve a poner al final (14-12, p. 458).
       El portaimán va en lugar de ese tapón o encima de él. <span class="pend">por confirmar</span> la forma y medida del tapón con un vernier antes de diseñar la pieza.</li>
-      <li><b>El imán.</b> K&amp;J D42DIA del BOM: 6.35 × 3.18 mm, N42, diametral, 80 °C máximo (dato de la hoja general; hoy el sitio de K&amp;J estaba en mantenimiento).
-      Va pegado en el portaimán. Si tu módulo trae imán, pruébalo antes de pedir el otro: gíralo a mano sobre el chip y mira el ángulo crudo (sección 6). Si no cambia, es axial.</li>
+      <li><b>El imán.</b> El que trae el módulo: un disco de unos 6 mm según las fotos. Amazon no publica su medida, su grado ni su temperatura máxima, ni dice si es diametral.
+      Va pegado en el portaimán. Antes de diseñar la pieza, gíralo a mano sobre el chip y mira el ángulo crudo (sección 6): si recorre la vuelta, es diametral y sirve; si no cambia, es axial
+      y hay que conseguir uno diametral de 6 mm, que ya no está en las compras. <span class="pend">por confirmar</span> sus medidas con el vernier.</li>
       <li><b>Centrado.</b> El eje del imán puede quedar a máximo 0.25 mm del centro del chip, con un imán de 6 mm (datasheet p. 33). El portaimán centra el imán sobre el perno
       y el soporte centra el chip sobre el eje: los errores de las dos piezas se suman.</li>
       <li><b>Altura.</b> El hueco típico es de 0.5 a 3 mm y depende del imán (p. 33). Se afina con el AGC: a 3.3 V va de 0 a 128 y lo robusto es la mitad, ~64 (p. 20).
@@ -696,12 +701,13 @@ i2ctransfer -y 1 w1@0x36 0x0c r2  # angulo crudo</pre>
 <!-- ======================================================= -->
 <h2>Pendiente de confirmar, y cómo</h2>
 <ol>
-  <li><b>El orden de los pads de tu módulo:</b> con la serigrafía, al recibirlo. La ficha de MercadoLibre no se pudo abrir.</li>
+  <li><b>El orden de los pads de tu módulo:</b> con la serigrafía, al recibirlo. Las fotos de Amazon coinciden con esta hoja.</li>
   <li><b>El puente de 3.3 V, los pull-ups y los capacitores C1 y C2 del módulo:</b> con el multímetro (sección 6, pasos 2 y 3) y a la vista.</li>
-  <li><b>Si el módulo trae imán y si es diametral:</b> girándolo sobre el chip. Si sirve, el D42DIA ya no hace falta.</li>
+  <li><b>Que el imán del módulo sea diametral, y sus medidas:</b> girándolo sobre el chip y con el vernier. Si es axial, hay que comprar uno diametral de 6 mm.</li>
+  <li><b>Que el pogo de los botones no mueva la lectura:</b> pega y despega el pogo con el sensor leyendo; el ángulo crudo no debe cambiar. Si cambia, aléjalo del sensor.</li>
   <li><b>El tapón del perno de la cabeza del vástago:</b> forma y medida con un vernier, para diseñar el portaimán (manual 14-11, p. 457).</li>
   <li><b>Dónde se ancla el soporte al cuadro</b> sin rozar la llave, los semimanubrios, los chicotes ni las mangueras de tope a tope.</li>
-  <li><b>La distancia real de la caja al sensor:</b> que quede abajo de 50 cm. Depende de dónde quepa la caja Hammond.</li>
+  <li><b>La distancia real de la caja al sensor:</b> que quede abajo de 50 cm. Depende de dónde quepa la caja IP67 de 150 × 100 × 70 mm.</li>
   <li><b>Tu cable Cat5e:</b> hilo sólido o multifilar, y su diámetro para el PG7.</li>
   <li><b>El sentido del ángulo:</b> si hace falta «Invertir» (lo esperable con el chip boca abajo).</li>
   <li><b>El pull-up de GPIO2 y GPIO3 en la Pi 5:</b> la documentación oficial dice que es fijo sin dar el valor; los 1.8 kΩ de los cálculos vienen de pinout.xyz.</li>
@@ -727,7 +733,8 @@ i2ctransfer -y 1 w1@0x36 0x0c r2  # angulo crudo</pre>
   <a href="https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/overlays/README">README de overlays</a> (<code>i2c_arm</code>, 100 kHz por defecto);
   <a href="https://pinout.xyz/pinout/i2c">pinout.xyz</a> (pull-up de 1.8 kΩ a 3.3 V; <a href="https://pinout.xyz/pinout/3v3_power">~500 mA en el 3V3</a> como regla práctica);
   la Pi 5 del ISIC leída por SSH el 2026-10-09 (<code>/proc/device-tree/model</code> y <code>__symbols__/i2c_arm</code> = <code>aliases/i2c1</code>).</li>
-  <li>Imán: <a href="https://www.kjmagnetics.com/d42dia-neodymium-diametric-disc-magnet">K&amp;J D42DIA</a> (sitio en mantenimiento el 2026-10-09; medidas del BOM y 80 °C de la hoja general).</li>
+  <li>Módulo e imán: <a href="https://www.amazon.com.mx/dp/B0B778L7T3">Amazon B0B778L7T3</a> (QoYKi, revisada el 2026-12-14): fotos con VCC · OUT · GND y DIR · SCL · SDA · GPO, C1, C2, R1–R4, tira de 7 pines e imán de disco;
+  descripción: VCC 3.3 V, DIR a masa = el valor sube en sentido horario, GPO con pull-up interno. No da medida, grado ni tipo del imán. Una foto muestra dos módulos y dos imanes: <span class="pend">por confirmar</span> si son una o dos piezas.</li>
   <li>Repo: <code>python/analizador.py</code> (bus 1, 0x36, STATUS 0x0B con máscara 0x20, ángulo 0x0C–0x0D, 25 lecturas/s, reintento cada 2 s, <code>direccion.json</code>),
   <code>cpp/src/steer.cpp</code> (lo mismo en C++), <code>web/index.html</code> (Fijar centro, Invertir), <code>BOM.csv</code> y <a href="../conexion.html">la hoja general</a>.</li>
 </ul>
