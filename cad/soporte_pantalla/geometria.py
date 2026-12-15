@@ -16,8 +16,9 @@ Tres ajustes:
     1. girar la abrazadera sobre el tubo (continuo, por friccion);
     2. bisagra con eje perpendicular al tubo, en pasos de 10 grados
        (un tornillo de pivote y uno de indice, barrenos en vernier);
-    3. nivel: el marco gira sobre el eslabon (continuo dentro de +-16 grados
-       por ranuras de arco, y cada 30 grados cambiando los esparragos de caja).
+    3. nivel: el marco gira sobre el eslabon, continuo dentro de +-16 grados por ranuras de
+       arco. Cuatro esparragos fijos (0, 90, 180 y 270) dan horizontal y vertical sin quitar
+       la pantalla; para otros angulos hay doce cajas, y cambiarlos pide quitar la pantalla.
 
 Origen de cada dato de la pantalla (Newhaven NHD-7.0-HDMI-HR-RSXP, hoja de
 datos rev. 2 del 21-sep-2023, plano de la pagina 4):
@@ -63,49 +64,62 @@ W_FLEX = (0.6, 14.3)
 # Espacio que hay que dejar libre para las clavijas (medidas tipicas, no de un cable en particular)
 CLAVIJA_HDMI = (24.0, 14.0, 70.0)   # ancho en v, grueso en u, hasta que w llega
 CLAVIJA_DC = (6.5, 60.0)            # radio, hasta que w llega
+# Clavijas recomendadas: adaptador HDMI a 90 grados que sale hacia -u y barril acodado hacia +v
+ACODADO_HDMI = (20.0, 22.0, 45.0)   # alto sobre el receptaculo, ancho en v, largo hacia -u
+ACODADO_DC = (15.0, 5.5, 35.0, 5.0) # alto del cuerpo, radio del cuerpo, largo del brazo hacia +v, radio del brazo
 
 # --------------------------------------------------------------------------
 # Tornilleria (todo M5, inoxidable A2)
 # --------------------------------------------------------------------------
 M5_PASO = 5.5        # barreno de paso
-M5_JUSTO = 5.4       # pivote e indice de la bisagra
-M5_CABEZA_R = 4.75   # ISO 7380, cabeza de boton de 9.5
-M5_CABEZA_H = 2.75
+M5_JUSTO = 5.2       # pivote e indice de la bisagra: sin juego; si no entra, repasar con broca de 5
+M5_CABEZA_R = 4.25   # DIN 912, cabeza cilindrica de 8.5 (Allen de 4)
+M5_CABEZA_H = 5.0
 M5_HEX = 8.0         # entre caras de tuerca y de cabeza hexagonal
 M5_HEX_H = 3.5       # altura de la cabeza hexagonal DIN 933
 M5_TUERCA_H = 5.0    # DIN 985 de seguridad
-M5_RONDANA_R = 5.0   # DIN 125
+M5_RONDANA_R = 5.0   # DIN 125: tuercas de las orejas
 M5_RONDANA_H = 1.0
+M5_ANCHA_R = 7.5     # DIN 9021: abrazadera, bisagra y junta de nivel, donde el apriete sostiene la posicion
+M5_ANCHA_H = 1.2
 
 # --------------------------------------------------------------------------
 # Marco
 # --------------------------------------------------------------------------
-POSTE_R = 6.5
+POSTE_R = 5.75                 # chico: junto al poste de arriba a la izquierda sale el adaptador HDMI
+OREJA_PASO = 6.0               # barrenos de las orejas, holgados por la contraccion en 179 mm
 POSTE_ALTO = 10.0
 W_F = W_OREJA + POSTE_ALTO     # 22.46: plano frontal de vigas, pilar y cubo
 MARCO_E = 12.0
 W_B = W_F + MARCO_E            # 34.46: cara trasera del marco (va sobre la cama)
 VIGA_V0, VIGA_V1 = 34.0, 46.0
-VIGA_U = OREJA_U + POSTE_R
+VIGA_U = OREJA_U + POSTE_R - 1.0   # termina dentro del poste, sin quedar tangente a el
 PILAR_U = 22.0
 CUBO_R = 33.0
 ESP_R = 25.0                   # radio de los esparragos de la junta de nivel
 ESP_N = 12                     # cajas hexagonales cada 30 grados
 ESP_CAJA_H = 3.8
+ESP_CAJA_HEX = 8.3             # la cabeza de 8.0 entra sin forzar; va pegada
+ESP_PASO = 5.2                 # barreno del esparrago en el cubo
+ESP_FIJOS = (0.0, 90.0, 180.0, 270.0)   # grados: los cuatro esparragos que se quedan puestos
+ESP_LARGO = 30.0
 PILOTO_R = 6.0                 # punta del cono de centrado
 PILOTO_H = 3.0
-PILOTO_HOLGURA = 0.3
+PILOTO_HOLGURA = 0.5
 PROTECTOR = True               # labio que protege el flex del canto inferior
 PROT_U0, PROT_U1 = -32.0, 42.0
 PROT_V_INT = -62.0             # cara del labio que mira al flex
-PROT_E = 3.0
+PROT_E = 5.0
 PROT_W0 = 2.0                  # hasta donde llega hacia el frente
+CINCHO_U = (-75.35, -57.2)     # muescas para cincho en la viga de arriba: HDMI y corriente
+CINCHO_ANCHO = 5.5
+CINCHO_FONDO = 1.5
 
 # --------------------------------------------------------------------------
 # Eslabon
 # --------------------------------------------------------------------------
 ESL_E = 26.0                   # espesor (direccion del eje de la bisagra)
-CAB_U = 32.0                   # media anchura de la cabeza
+CAB_U = 33.0                   # media anchura de la cabeza
 CAB_E = 9.0                    # espesor de la cabeza en w
 RANURA_SEMI = 16.0             # grados a cada lado
 L_H = 32.0                     # de la cara trasera del marco al eje de la bisagra
@@ -116,23 +130,23 @@ IDX_OREJA = tuple(30.0 * k for k in range(-3, 4))    # grados, en la oreja de la
 BISAGRA_MAX = 60.0
 OJO_R = 8.5
 BOSS_R = 6.0
-OJO_BASE_U = 14.0             # la rondana del esparrago (u >= 19) asienta en plano
+OJO_BASE_U = 13.0              # la rondana ancha del esparrago (u >= 16.5) asienta en plano
 OJO_BASE_W1 = 56.0
-OJO_FILETE = 4.0
+OJO_FILETE = 3.0
 
 # --------------------------------------------------------------------------
 # Abrazadera
 # --------------------------------------------------------------------------
 TUBO = 25.4                    # 25.4 (1 in) o 22.2 (7/8 in)
 HULE = 1.0                     # tira de hule entre el tubo y la abrazadera
-Z_P = 36.0                     # del eje del tubo al eje de la bisagra
+Z_P = 38.0                     # del eje del tubo al eje de la bisagra
 W_T = W_P + Z_P                # 102.46
-OREJA_R = IDX_R + M5_JUSTO / 2.0 + 3.3   # 21.5
+OREJA_R = 21.5
 MORD_U = 18.0                  # media anchura sobre el tubo (36 de tubo recto)
-MORD_W = 25.0                  # media altura
+MORD_W = 27.0                  # media altura
 MORD_E = 19.6                  # espesor de cada mitad
 ABR_HUELGO = 1.0               # de cada mitad al plano del eje (2 en total)
-ABR_TORN = 18.5                # del eje del tubo a cada tornillo
+ABR_TORN = 19.5                # del eje del tubo a cada tornillo
 V_T = ESL_E / 2.0 - (MORD_E + ABR_HUELGO)    # -7.6: el tubo queda abajo del centro
 
 
@@ -181,6 +195,10 @@ def giro(eje, punto, grados):
          (z * x * C - y * s, z * y * C + x * s, c + z * z * C))
     Rp = (_dot(R[0], punto), _dot(R[1], punto), _dot(R[2], punto))
     return (R, (punto[0] - Rp[0], punto[1] - Rp[1], punto[2] - Rp[2]))
+
+
+def traslado(d):
+    return (IDENT[0], (float(d[0]), float(d[1]), float(d[2])))
 
 
 def componer(A, B):
@@ -304,6 +322,7 @@ class Resta(_Combo):
 
 
 EU, EV, EW = (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)
+TANGENCIA = 0.02   # mm: lo que se corre una herramienta para cortar una cara en vez de rozarla
 
 
 def caja(u0, u1, v0, v1, w0, w1):
@@ -347,7 +366,7 @@ def ranura_arco(radio, ancho, centro_grados, semi_grados, w0, w1):
     puntas = []
     for signo in (-1.0, 1.0):
         a = math.radians(centro_grados + signo * semi_grados)
-        puntas.append(cil_w(radio * math.cos(a), radio * math.sin(a), w0, w1, ancho / 2.0))
+        puntas.append(cil_w(radio * math.cos(a), radio * math.sin(a), w0, w1, ancho / 2.0 - TANGENCIA))
     return Union(Inter(anillo, lados[0], lados[1]), puntas[0], puntas[1])
 
 
@@ -355,14 +374,16 @@ def filete_w(uc, vc, su, sv, r, w0, w1):
     """Relleno redondeado en una esquina interior, con eje en w. (su, sv) apuntan al hueco."""
     u0, u1 = sorted((uc - su * 1.0, uc + su * r))
     v0, v1 = sorted((vc - sv * 1.0, vc + sv * r))
-    return Resta(caja(u0, u1, v0, v1, w0, w1), cil_w(uc + su * r, vc + sv * r, w0 - 1.0, w1 + 1.0, r))
+    c = r - TANGENCIA
+    return Resta(caja(u0, u1, v0, v1, w0, w1), cil_w(uc + su * c, vc + sv * c, w0 - 1.0, w1 + 1.0, r))
 
 
 def filete_v(uc, wc, su, sw, r, v0, v1):
     """Igual que filete_w, con eje en v. (su, sw) apuntan al hueco."""
     u0, u1 = sorted((uc - su * 1.0, uc + su * r))
     w0, w1 = sorted((wc - sw * 1.0, wc + sw * r))
-    return Resta(caja(u0, u1, v0, v1, w0, w1), cil_v(uc + su * r, wc + sw * r, v0 - 1.0, v1 + 1.0, r))
+    c = r - TANGENCIA
+    return Resta(caja(u0, u1, v0, v1, w0, w1), cil_v(uc + su * c, wc + sw * c, v0 - 1.0, v1 + 1.0, r))
 
 
 def polar(radio, grados):
@@ -393,15 +414,19 @@ def marco():
     h = []
     for su in (-1.0, 1.0):
         for sv in (-1.0, 1.0):
-            h.append(cil_w(su * OREJA_U, sv * OREJA_V, W_OREJA - 1.0, W_B + 1.0, M5_PASO / 2.0))
+            h.append(cil_w(su * OREJA_U, sv * OREJA_V, W_OREJA - 1.0, W_B + 1.0, OREJA_PASO / 2.0))
     for k in range(ESP_N):
         g = 360.0 * k / ESP_N
         u, v = polar(ESP_R, g)
-        h.append(cil_w(u, v, W_F - 1.0, W_B + 1.0, M5_PASO / 2.0))
-        h.append(hexagono_w(u, v, W_F - 1.0, W_F + ESP_CAJA_H, M5_HEX, g))
+        h.append(cil_w(u, v, W_F - 1.0, W_B + 1.0, ESP_PASO / 2.0))
+        h.append(hexagono_w(u, v, W_F - 1.0, W_F + ESP_CAJA_H, ESP_CAJA_HEX, g))
+    for u in CINCHO_U:
+        u0, u1 = u - CINCHO_ANCHO / 2.0, u + CINCHO_ANCHO / 2.0
+        h.append(caja(u0, u1, VIGA_V1 - CINCHO_FONDO, VIGA_V1 + 1.0, W_F - 1.0, W_B + 1.0))
+        h.append(caja(u0, u1, VIGA_V0 - 1.0, VIGA_V1 + 1.0, W_B - CINCHO_FONDO, W_B + 1.0))
     rp = PILOTO_R + PILOTO_HOLGURA
     h.append(cil_w(0.0, 0.0, W_B - PILOTO_H - 1.0, W_B + 1.0, rp - 1.0, rp + PILOTO_H + 1.0))
-    h.append(cil_w(0.0, 0.0, W_F - 1.0, W_B - PILOTO_H, rp))
+    h.append(cil_w(0.0, 0.0, W_F - 1.0, W_B - PILOTO_H + 1.0, rp))
     return Resta(Union(*s), *h)
 
 
@@ -417,7 +442,7 @@ def eslabon():
         s.append(cil_v(u, w, v0, 0.0, BOSS_R))
         largo = math.hypot(u, w - W_P)
         eje = (u / largo, 0.0, (w - W_P) / largo)
-        s.append(Caja((u / 2.0, v0 / 2.0, (w + W_P) / 2.0), eje, EV, largo, abs(v0), 2.0 * BOSS_R))
+        s.append(Caja((u / 2.0, v0 / 2.0, (w + W_P) / 2.0), eje, EV, largo, abs(v0), 2.0 * BOSS_R - 0.4))
     for su in (-1.0, 1.0):
         s.append(filete_v(su * OJO_BASE_U, wc, su, 1.0, OJO_FILETE, v0, 0.0))
     h = [ranura_arco(ESP_R, M5_PASO, 0.0, RANURA_SEMI, W_B - 1.0, wc + 1.0),
@@ -489,6 +514,18 @@ def clavijas():
             'clavija_corriente': cil_w(DC_EJE[0], DC_EJE[1], DC[4], CLAVIJA_DC[1], CLAVIJA_DC[0])}
 
 
+def clavijas_en_angulo():
+    """Espacio de las clavijas recomendadas. Medidas tipicas, no de un producto en particular."""
+    hu = (HDMI[0] + HDMI[1]) / 2.0
+    hv = (HDMI[2] + HDMI[3]) / 2.0
+    alto, ancho, largo = ACODADO_HDMI
+    h, r, brazo, rb = ACODADO_DC
+    wb = DC[4] + h - rb
+    return {'adaptador_hdmi': caja(hu - largo, hu + 7.0, hv - ancho / 2.0, hv + ancho / 2.0, HDMI[4], HDMI[4] + alto),
+            'barril_acodado': Union(cil_w(DC_EJE[0], DC_EJE[1], DC[4], DC[4] + h, r),
+                                    Cil((DC_EJE[0], DC_EJE[1], wb), (DC_EJE[0], DC_EJE[1] + brazo, wb), rb))}
+
+
 def tubo(largo=260.0, diam=None):
     d = TUBO if diam is None else diam
     return cil_u(V_T, W_T, -largo / 2.0, largo / 2.0, d / 2.0)
@@ -502,60 +539,72 @@ def _tornillo(asiento, direccion, largo, cabeza_r, cabeza_h):
     return Union(Cil(atras, asiento, cabeza_r), Cil(asiento, punta, 2.5))
 
 
-def _tuerca(base, direccion, con_rondana=True):
+def _tuerca(base, direccion, rondana=(M5_RONDANA_R, M5_RONDANA_H)):
     """Rondana y tuerca de seguridad apoyadas en `base`, creciendo hacia `direccion`."""
     d = _unit(direccion)
-    h0 = M5_RONDANA_H if con_rondana else 0.0
+    h0 = rondana[1] if rondana else 0.0
     a = (base[0] + d[0] * h0, base[1] + d[1] * h0, base[2] + d[2] * h0)
     b = (a[0] + d[0] * M5_TUERCA_H, a[1] + d[1] * M5_TUERCA_H, a[2] + d[2] * M5_TUERCA_H)
-    piezas = [Cil(a, b, M5_HEX / math.sqrt(3.0))]
-    if con_rondana:
-        piezas.append(Cil(base, a, M5_RONDANA_R))
-    return Union(*piezas)
+    partes = [Cil(a, b, M5_HEX / math.sqrt(3.0))]
+    if rondana:
+        partes.append(Cil(base, a, rondana[0]))
+    return Union(*partes)
 
 
-# Lista de tornilleria: (clave, descripcion, cantidad)
+ANCHA = (M5_ANCHA_R, M5_ANCHA_H)
+
+# Lista de tornilleria: (clave, descripcion, cantidad). Todo M5 en inoxidable A2.
 LISTA = [
-    ('M5x35_boton', 'Tornillo ISO 7380 M5 x 35, cabeza de boton (4 de las orejas y 2 de la bisagra)', 6),
-    ('M5x50_boton', 'Tornillo ISO 7380 M5 x 50, cabeza de boton (abrazadera)', 2),
-    ('M5x25_hex', 'Tornillo DIN 933 M5 x 25, cabeza hexagonal (esparragos de la junta de nivel)', 2),
-    ('M5_seguridad', 'Tuerca de seguridad DIN 985 M5', 10),
-    ('M5_rondana', 'Rondana plana DIN 125 M5', 14),
-    ('hule', 'Tira de hule de 1 mm (EPDM, neopreno o camara de bici), 36 x 85 mm', 1),
+    ('M5x35_allen', 'Tornillo Allen DIN 912 M5 x 35, cabeza cilindrica (4 de las orejas y 2 de la bisagra)', 6),
+    ('M5x55_allen', 'Tornillo Allen DIN 912 M5 x 55, cabeza cilindrica (abrazadera)', 2),
+    ('M5x30_hex', 'Tornillo DIN 933 M5 x 30, cabeza hexagonal (esparragos de la junta de nivel, pegados en su caja)', 4),
+    ('M5_seguridad', 'Tuerca de seguridad DIN 985 M5', 12),
+    ('M5_rondana', 'Rondana plana DIN 125 M5, de 10 mm (tuercas de las orejas)', 4),
+    ('M5_rondana_ancha', 'Rondana ancha DIN 9021 M5, de 15 mm (abrazadera, bisagra y junta de nivel)', 12),
+    ('hule', 'Tira de hule de 1 mm (EPDM, neopreno o camara de bici): 36 x 76 mm para tubo de 25.4, 36 x 66 para 22.2', 1),
+    ('cincho', 'Cincho de 4.8 mm para amarrar los cables a la viga de arriba', 2),
 ]
+LARGO_OREJA, LARGO_BISAGRA, LARGO_ABRAZADERA = 35.0, 35.0, 55.0
 
 
-def tornilleria(idx_grados=0.0, esp_grados=0.0):
-    """Tornilleria en la pose nominal, por grupos. Las tuercas son cilindros del diametro entre vertices."""
+def tornilleria(idx_grados=0.0, nivel=0.0):
+    """Tornilleria por grupos. Las tuercas son cilindros del diametro entre vertices.
+
+    `idx_grados`: barreno del eslabon donde va el tornillo de indice. `nivel`: giro del eslabon
+    respecto del marco; los esparragos que quedan bajo la cabeza del eslabon llevan ahi su tuerca
+    y los otros dos la llevan contra el marco.
+    """
     t = {}
     orejas = []
     for su in (-1.0, 1.0):
         for sv in (-1.0, 1.0):
             u, v = su * OREJA_U, sv * OREJA_V
-            orejas.append(_tornillo((u, v, W_OREJA - OREJA_E), EW, 35.0, M5_CABEZA_R, M5_CABEZA_H))
+            orejas.append(_tornillo((u, v, W_OREJA - OREJA_E), EW, LARGO_OREJA, M5_CABEZA_R, M5_CABEZA_H))
             orejas.append(_tuerca((u, v, W_B), EW))
     t['orejas'] = Union(*orejas)
     esp = []
-    for g in (esp_grados, esp_grados + 180.0):
+    for g in ESP_FIJOS:
         u, v = polar(ESP_R, g)
         esp.append(hexagono_w(u, v, W_F + ESP_CAJA_H - M5_HEX_H, W_F + ESP_CAJA_H, M5_HEX - 0.2, g))
-        esp.append(cil_w(u, v, W_F + ESP_CAJA_H, W_F + ESP_CAJA_H + 25.0, 2.5))
-        esp.append(_tuerca((u, v, W_B + CAB_E), EW))
+        esp.append(cil_w(u, v, W_F + ESP_CAJA_H, W_F + ESP_CAJA_H + ESP_LARGO, 2.5))
+        d = abs((g - nivel + 90.0) % 180.0 - 90.0)        # angulo al eje largo de la cabeza del eslabon
+        activo = d <= RANURA_SEMI + 1e-6
+        esp.append(_tuerca((u, v, W_B + CAB_E if activo else W_B), EW, ANCHA))
     t['esparragos'] = Union(*esp)
     v1 = ESL_E / 2.0
     bis = []
     ui, wi = idx_pos(idx_grados)
     for u, w in ((0.0, W_P), (ui, wi)):
-        bis.append(Cil((u, v1, w), (u, v1 + M5_RONDANA_H, w), M5_RONDANA_R))
-        bis.append(_tornillo((u, v1 + M5_RONDANA_H, w), (0.0, -1.0, 0.0), 35.0, M5_CABEZA_R, M5_CABEZA_H))
-        bis.append(_tuerca((u, -v1, w), (0.0, -1.0, 0.0)))
+        bis.append(Cil((u, v1, w), (u, v1 + M5_ANCHA_H, w), M5_ANCHA_R))
+        bis.append(_tornillo((u, v1 + M5_ANCHA_H, w), (0.0, -1.0, 0.0), LARGO_BISAGRA, M5_CABEZA_R, M5_CABEZA_H))
+        bis.append(_tuerca((u, -v1, w), (0.0, -1.0, 0.0), ANCHA))
     t['bisagra'] = Union(*bis)
     abr = []
     v_bajo = V_T - ABR_HUELGO - MORD_E
     for w in (W_T - ABR_TORN, W_T + ABR_TORN):
-        abr.append(Cil((0.0, v1, w), (0.0, v1 + M5_RONDANA_H, w), M5_RONDANA_R))
-        abr.append(_tornillo((0.0, v1 + M5_RONDANA_H, w), (0.0, -1.0, 0.0), 50.0, M5_CABEZA_R, M5_CABEZA_H))
-        abr.append(_tuerca((0.0, v_bajo, w), (0.0, -1.0, 0.0)))
+        abr.append(Cil((0.0, v1, w), (0.0, v1 + M5_ANCHA_H, w), M5_ANCHA_R))
+        abr.append(_tornillo((0.0, v1 + M5_ANCHA_H, w), (0.0, -1.0, 0.0), LARGO_ABRAZADERA, M5_CABEZA_R, M5_CABEZA_H))
+        abr.append(_tuerca((0.0, v_bajo, w), (0.0, -1.0, 0.0), ANCHA))
     t['abrazadera'] = Union(*abr)
     return t
 
@@ -585,6 +634,39 @@ def indice_para(grados):
             if abs((grados + b) - a) < 1e-6:
                 return (b, a)
     return None
+
+
+# --------------------------------------------------------------------------
+# Listas para el CAD
+# --------------------------------------------------------------------------
+PLACA_V = -220.0      # donde queda la fila de piezas orientadas, lejos del conjunto
+PLACA_HUECO = 12.0
+
+
+def piezas(tubo=None):
+    """Las cuatro piezas impresas en su lugar: (nombre, solido)."""
+    t = TUBO if tubo is None else tubo
+    return [('Marco', marco()), ('Eslabón', eslabon()),
+            ('Mordaza %.1f mm' % t, mordaza(t)), ('Tapa %.1f mm' % t, tapa(t))]
+
+
+def placa():
+    """Las piezas orientadas para imprimir, con la cara de apoyo en w = 0 y en fila sobre u:
+    (archivo, nombre, solido). Son giros, nunca espejos."""
+    O = (0.0, 0.0, 0.0)
+    lista = [('marco', 'Marco', marco().mover(giro(EU, O, 180.0))),
+             ('eslabon', 'Eslabón', eslabon().mover(giro(EU, O, 90.0)))]
+    for t in (25.4, 22.2):
+        lista.append(('mordaza_%.1f' % t, 'Mordaza %.1f mm' % t, mordaza(t).mover(giro(EU, O, -90.0))))
+        lista.append(('tapa_%.1f' % t, 'Tapa %.1f mm' % t, tapa(t).mover(giro(EU, O, 90.0))))
+    fila = []
+    u = 0.0
+    for archivo, nombre, s in lista:
+        bb = s.bb
+        d = (u - bb[0][0], PLACA_V - (bb[1][0] + bb[1][1]) / 2.0, -bb[2][0])
+        fila.append((archivo, nombre, s.mover(traslado(d))))
+        u += (bb[0][1] - bb[0][0]) + PLACA_HUECO
+    return fila
 
 
 # --------------------------------------------------------------------------
