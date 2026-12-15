@@ -271,6 +271,10 @@ def paso_verificar(app, doc):
     log('pares revisados en pose nominal: %d' % len(pares))
     marco, esl = piezas[nombres[0]], piezas[nombres[1]]
     mor, tap = piezas[nombres[2]], piezas[nombres[3]]
+    control = cruce(marco, movido(esl, g.traslado((0.0, 0.0, -5.0))))
+    ok = (not isinstance(control, str)) and control > 1000.0
+    fallas += 0 if ok else 1
+    log('%s control: el eslabon metido 5 mm en el marco debe chocar y da %s mm3' % ('ok   ' if ok else 'FALLA', control))
     for rho in (-16.0, 16.0, 90.0):
         v = cruce(marco, movido(esl, g.pose_nivel(rho)))
         ok = (not isinstance(v, str)) and v < 0.5
@@ -306,7 +310,13 @@ def paso_exportar(app, doc):
         ok = em.execute(op)
         log('STL %s: %s, %d bytes' % (archivo, ok, os.path.getsize(ruta) if os.path.exists(ruta) else -1))
     ruta = SALIDA + '/soporte_pantalla.step'
-    ok = em.execute(em.createSTEPExportOptions(ruta, root))
+    occ_placa = [root.occurrences.item(i) for i in range(root.occurrences.count)
+                 if root.occurrences.item(i).component.name == COMP_PLACA][0]
+    occ_placa.isLightBulbOn = False          # el STEP solo lleva lo visible: va el conjunto, sin la placa
+    try:
+        ok = em.execute(em.createSTEPExportOptions(ruta, root))
+    finally:
+        occ_placa.isLightBulbOn = True
     log('STEP: %s, %d bytes' % (ok, os.path.getsize(ruta) if os.path.exists(ruta) else -1))
     try:
         ruta = SALIDA + '/placa_impresion.3mf'
