@@ -4,7 +4,9 @@ Corre dentro de Fusion, un paso por llamada (el cliente pone PASO y llama run):
 
     sondear     solo lee: documentos abiertos y cual esta activo.
     crear       documento nuevo DOC en Default Project.
-    construir   mete las piezas, las referencias y la placa de impresion.
+    abrir       abre DOC desde Default Project si no esta abierto.
+    construir   mete las piezas, las referencias, la placa de impresion y la barra de prueba.
+    barra       agrega solo la barra de prueba a un documento ya construido, la revisa y saca su STL.
     verificar   un solo solido por pieza, volumen contra el calculado y choques por booleana.
     exportar    STL por pieza orientada para imprimir, STEP del conjunto y 3MF de la placa.
     guardar     guarda una version nueva.
@@ -31,6 +33,7 @@ LOG = SALIDA + '/construir.log'
 NOTA = 'Soporte de pantalla: piezas, referencias y placa de impresión'
 
 COMP_PLACA = 'Para imprimir'
+COMP_BARRA = 'Barra de prueba (imprimir primero)'
 REFERENCIAS = ('Pantalla NHD-7.0-HDMI-HR (referencia)', 'Clavijas, espacio libre (referencia)',
                'Tubo (referencia)', 'Tornillería M5 (referencia)')
 
@@ -178,18 +181,33 @@ def paso_sondear(app):
         log('%s no esta abierto' % DOC)
 
 
-def paso_crear(app):
-    if buscar_doc(app):
-        raise Exception('Ya hay un documento abierto con ese nombre')
+def carpeta_raiz(app):
     hub = app.data.activeHub
-    proj = None
     for i in range(hub.dataProjects.count):
         p = hub.dataProjects.item(i)
         if p.name == 'Default Project':
-            proj = p
-    if proj is None:
-        raise Exception('No encontre Default Project')
-    carpeta = proj.rootFolder
+            return p.rootFolder
+    raise Exception('No encontre Default Project')
+
+
+def paso_abrir(app):
+    d = buscar_doc(app)
+    if d:
+        log('%s ya estaba abierto' % d.name)
+        return
+    carpeta = carpeta_raiz(app)
+    hallados = [carpeta.dataFiles.item(i) for i in range(carpeta.dataFiles.count)
+                if carpeta.dataFiles.item(i).name == DOC]
+    if len(hallados) != 1:
+        raise Exception('Hay %d archivos llamados %s en Default Project' % (len(hallados), DOC))
+    d = app.documents.open(hallados[0], True)
+    log('abierto %s (version %d de %d)' % (d.name, d.dataFile.versionNumber, d.dataFile.latestVersionNumber))
+
+
+def paso_crear(app):
+    if buscar_doc(app):
+        raise Exception('Ya hay un documento abierto con ese nombre')
+    carpeta = carpeta_raiz(app)
     for i in range(carpeta.dataFiles.count):
         if carpeta.dataFiles.item(i).name == DOC:
             raise Exception('Ya existe un archivo con ese nombre en Default Project: abrirlo en vez de crear otro')
@@ -220,7 +238,65 @@ def paso_construir(app, doc):
     log('referencias listas')
     meter(root, COMP_PLACA, [(nombre, tb(solido, nombre)) for _, nombre, solido in g.placa()])
     log('placa de impresion lista: %d cuerpos' % len(g.placa()))
+    _, nombre, solido = g.barra()
+    meter(root, COMP_BARRA, [(nombre, tb(solido, nombre))])
+    log('barra de prueba lista')
     log('componentes en la raiz: %d' % root.occurrences.count)
+
+
+def revisar_barra(g, root):
+    """Fallas de la barra: un solo solido, volumen, caja, apoyo y choques puesta sobre la pantalla."""
+    _, nombre, solido = g.barra()
+    b = cuerpo(componente(root, COMP_BARRA), nombre)
+    vol, est = b.volume * 1000.0, g.volumen(solido, 0.5)
+    mn, mx = b.boundingBox.minPoint.asArray(), b.boundingBox.maxPoint.asArray()
+    caja = tuple(round((mx[i] - mn[i]) * 10.0, 2) for i in range(3))
+    calc = g.caja_de(solido)
+    ok = (b.isSolid and b.lumps.count == 1 and abs(vol - est) <= 0.04 * est and abs(mn[2]) < 1e-4
+          and all(abs(caja[i] - calc[i]) <= 0.05 for i in range(3)))
+    fallas = 0 if ok else 1
+    log('%s %s: lumps=%d volumen %.0f mm3 (calculado %.0f) caja %s (calculada %s) apoya en Z %.3f'
+        % ('ok   ' if ok else 'FALLA', nombre, b.lumps.count, vol, est, caja, calc, mn[2] * 10.0))
+    puesta = tb(g.barra_prueba(), 'barra puesta')
+    refs = componente(root, REFERENCIAS[0])
+    for i in range(refs.bRepBodies.count):
+        r = refs.bRepBodies.item(i)
+        v = cruce(puesta, r)
+        ok = (not isinstance(v, str)) and v < 0.5
+        fallas += 0 if ok else 1
+        log('%s barra puesta contra %s: %s mm3' % ('ok   ' if ok else 'FALLA', r.name, v))
+    control = cruce(movido(puesta, g.traslado((0.0, 0.0, -5.0))), cuerpo(refs, 'orejas'))
+    ok = (not isinstance(control, str)) and control > 100.0
+    log('%s control: la barra metida 5 mm en las orejas debe chocar y da %s mm3' % ('ok   ' if ok else 'FALLA', control))
+    return fallas + (0 if ok else 1)
+
+
+def stl(em, b, archivo):
+    ruta = '%s/stl/%s.stl' % (SALIDA, archivo)
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    op = em.createSTLExportOptions(b, ruta)
+    op.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementHigh
+    op.isBinaryFormat = True
+    op.sendToPrintUtility = False
+    ok = em.execute(op)
+    log('STL %s: %s, %d bytes' % (archivo, ok, os.path.getsize(ruta) if os.path.exists(ruta) else -1))
+
+
+def paso_barra(app, doc):
+    g = geometria()
+    des = diseno(doc)
+    root = des.rootComponent
+    if componente(root, COMP_BARRA):
+        raise Exception('El documento ya tiene %s' % COMP_BARRA)
+    if componente(root, COMP_PLACA) is None:
+        raise Exception('El documento no esta construido')
+    archivo, nombre, solido = g.barra()
+    meter(root, COMP_BARRA, [(nombre, tb(solido, nombre))])
+    fallas = revisar_barra(g, root)
+    log('fallas: %d' % fallas)
+    if fallas:
+        raise Exception('%d revisiones de la barra fallaron' % fallas)
+    stl(des.exportManager, cuerpo(componente(root, COMP_BARRA), nombre), archivo)
 
 
 def paso_verificar(app, doc):
@@ -288,6 +364,8 @@ def paso_verificar(app, doc):
         fallas += 0 if ok else 1
         log('%s bisagra %+.0f: eslabon contra mordaza %s y tapa %s; marco contra mordaza %s y tapa %s'
             % ('ok   ' if ok else 'FALLA', th, v1, v2, v3, v4))
+    if componente(root, COMP_BARRA):
+        fallas += revisar_barra(g, root)
     log('fallas: %d' % fallas)
     if fallas:
         raise Exception('%d revisiones fallaron' % fallas)
@@ -299,24 +377,21 @@ def paso_exportar(app, doc):
     root = des.rootComponent
     em = des.exportManager
     placa = componente(root, COMP_PLACA)
-    os.makedirs(SALIDA + '/stl', exist_ok=True)
     for archivo, nombre, _ in g.placa():
-        b = cuerpo(placa, nombre)
-        ruta = '%s/stl/%s.stl' % (SALIDA, archivo)
-        op = em.createSTLExportOptions(b, ruta)
-        op.meshRefinement = adsk.fusion.MeshRefinementSettings.MeshRefinementHigh
-        op.isBinaryFormat = True
-        op.sendToPrintUtility = False
-        ok = em.execute(op)
-        log('STL %s: %s, %d bytes' % (archivo, ok, os.path.getsize(ruta) if os.path.exists(ruta) else -1))
+        stl(em, cuerpo(placa, nombre), archivo)
+    if componente(root, COMP_BARRA):
+        archivo, nombre, _ = g.barra()
+        stl(em, cuerpo(componente(root, COMP_BARRA), nombre), archivo)
     ruta = SALIDA + '/soporte_pantalla.step'
-    occ_placa = [root.occurrences.item(i) for i in range(root.occurrences.count)
-                 if root.occurrences.item(i).component.name == COMP_PLACA][0]
-    occ_placa.isLightBulbOn = False          # el STEP solo lleva lo visible: va el conjunto, sin la placa
+    sueltas = [root.occurrences.item(i) for i in range(root.occurrences.count)
+               if root.occurrences.item(i).component.name in (COMP_PLACA, COMP_BARRA)]
+    for occ in sueltas:                      # el STEP solo lleva lo visible: va el conjunto, sin lo orientado
+        occ.isLightBulbOn = False
     try:
         ok = em.execute(em.createSTEPExportOptions(ruta, root))
     finally:
-        occ_placa.isLightBulbOn = True
+        for occ in sueltas:
+            occ.isLightBulbOn = True
     log('STEP: %s, %d bytes' % (ok, os.path.getsize(ruta) if os.path.exists(ruta) else -1))
     try:
         ruta = SALIDA + '/placa_impresion.3mf'
@@ -344,14 +419,16 @@ def run(_context):
             paso_sondear(app)
         elif PASO == 'crear':
             paso_crear(app)
+        elif PASO == 'abrir':
+            paso_abrir(app)
         else:
             doc = buscar_doc(app)
             if doc is None:
                 raise Exception('%s no esta abierto' % DOC)
             if app.activeDocument is None or app.activeDocument.name != doc.name:
                 doc.activate()
-            {'construir': paso_construir, 'verificar': paso_verificar, 'exportar': paso_exportar,
-             'guardar': paso_guardar}[PASO](app, doc)
+            {'construir': paso_construir, 'barra': paso_barra, 'verificar': paso_verificar,
+             'exportar': paso_exportar, 'guardar': paso_guardar}[PASO](app, doc)
         log('LISTO (%.1f s)' % (time.time() - _t0))
     except Exception:
         log('ERROR ' + traceback.format_exc())
