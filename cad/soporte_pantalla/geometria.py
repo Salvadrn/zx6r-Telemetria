@@ -149,6 +149,15 @@ ABR_HUELGO = 1.0               # de cada mitad al plano del eje (2 en total)
 ABR_TORN = 19.5                # del eje del tubo a cada tornillo
 V_T = ESL_E / 2.0 - (MORD_E + ABR_HUELGO)    # -7.6: el tubo queda abajo del centro
 
+# --------------------------------------------------------------------------
+# Barra de prueba: se imprime antes del marco, para medir la contraccion y los ajustes
+# --------------------------------------------------------------------------
+BARRA_E = 6.0                  # grueso de la barra
+BARRA_CAL = 140.0              # entre las caras de afuera de las costillas: cabe en un vernier de 150
+BARRA_COSTILLA_E = 3.0         # por dentro quedan 134.0; el promedio de las dos medidas es 137.0
+BARRA_COSTILLA_H = 4.0
+BARRA_V = -300.0               # donde queda orientada para imprimir, aparte de la fila de piezas
+
 
 def radio_taladro(tubo=None):
     """Radio del asiento: tubo + hule a cada lado, con 0.2 de apriete."""
@@ -480,6 +489,24 @@ def tapa(tubo=None):
                  *_taladro_y_tornillos(tubo))
 
 
+def barra_prueba():
+    """La viga de arriba del marco con sus dos postes, recortada a BARRA_E de grueso y en el mismo
+    lugar que en el marco, asi que se presenta igual sobre la pantalla. Lleva los dos barrenos de
+    las orejas, dos costillas para medir la contraccion con un vernier y, al centro, una caja
+    hexagonal con su barreno, como las de los esparragos."""
+    w1 = W_F + BARRA_E
+    vm = (VIGA_V0 + VIGA_V1) / 2.0
+    s = [caja(-VIGA_U, VIGA_U, VIGA_V0, VIGA_V1, W_F, w1)]
+    h = [cil_w(0.0, vm, W_F - 1.0, w1 + 1.0, ESP_PASO / 2.0),
+         hexagono_w(0.0, vm, W_F - 1.0, W_F + ESP_CAJA_H, ESP_CAJA_HEX)]
+    for su in (-1.0, 1.0):
+        s.append(cil_w(su * OREJA_U, OREJA_V, W_OREJA, w1, POSTE_R))
+        u0, u1 = sorted((su * (BARRA_CAL / 2.0 - BARRA_COSTILLA_E), su * BARRA_CAL / 2.0))
+        s.append(caja(u0, u1, VIGA_V0, VIGA_V1, W_F - BARRA_COSTILLA_H, W_F + 1.0))
+        h.append(cil_w(su * OREJA_U, OREJA_V, W_OREJA - 1.0, w1 + 1.0, OREJA_PASO / 2.0))
+    return Resta(Union(*s), *h)
+
+
 # --------------------------------------------------------------------------
 # Referencias: pantalla, clavijas, tubo y tornilleria
 # --------------------------------------------------------------------------
@@ -667,6 +694,14 @@ def placa():
         fila.append((archivo, nombre, s.mover(traslado(d))))
         u += (bb[0][1] - bb[0][0]) + PLACA_HUECO
     return fila
+
+
+def barra():
+    """La barra de prueba orientada como el marco, con la cara trasera en w = 0 y fuera de la fila:
+    (archivo, nombre, solido)."""
+    s = barra_prueba().mover(giro(EU, (0.0, 0.0, 0.0), 180.0))
+    d = (-s.bb[0][0], BARRA_V - (s.bb[1][0] + s.bb[1][1]) / 2.0, -s.bb[2][0])
+    return 'barra_prueba', 'Barra de prueba', s.mover(traslado(d))
 
 
 # --------------------------------------------------------------------------
