@@ -84,21 +84,23 @@ Para ver cómo se ve cada resultado sin la moto: `python3 tools/pretest.py --dem
 
 ## Qué comprar
 
-La lista completa está en **[`BOM.xlsx`](BOM.xlsx)** (Excel) y en [`BOM.csv`](BOM.csv), con el precio de cada pieza en pesos y su liga. Todo es de Amazon México y MercadoLibre. Los precios de MercadoLibre se revisaron el 2026-12-14 y los de Amazon el 2026-10-13 (ese día no se pudo abrir Amazon); cambian seguido. El Excel calcula los totales solo y tiene una columna de estado (Pendiente / Pedido / Llegó) para ir marcando lo que compras. Va en fases:
+La lista completa está en **[`BOM.xlsx`](BOM.xlsx)** (Excel) y en [`BOM.csv`](BOM.csv), con el precio de cada pieza en pesos y su liga. Todo es de Amazon México y MercadoLibre, menos la pantalla, que se pide a Newhaven. Los precios de MercadoLibre se revisaron el 2026-12-14, los de Amazon el 2026-10-13 (después no se pudo abrir Amazon) y el de la pantalla el 2026-12-17; cambian seguido. El Excel calcula los totales solo y tiene una columna de estado (Pendiente / Pedido / Llegó) para ir marcando lo que compras. Va en fases:
 
 | Fase | Qué | Aprox. |
 |---|---|---|
 | 1 · Prueba | Solo el cable adaptador KDS → OBD2, para ver si tu Steren habla con la moto | ~$463 |
-| 2 · Montaje | microSD, ventilador y pila del reloj de la Pi 5, energía (convertidor DROK, TVS, toma de fusible, fusibles, cable), cables HDMI y pasamuros, caja y prensaestopas, botones con conector pogo magnético, sensor de dirección y cableado | ~$5,787 + envíos |
-| 3 · Condicional | OBDLink EX (~$1,668), solo si el Steren no pasa la prueba, y cable micro-USB a 2 hilos (~$456), solo si tu pantalla es micro-USB | hasta ~$2,124 |
+| 2 · Montaje | microSD, ventilador y pila del reloj de la Pi 5, energía (convertidor DROK, TVS, toma de fusible, fusibles, cable), pantalla Newhaven (~$1,960) con su clavija de corriente y su adaptador HDMI en ángulo, cables HDMI y pasamuros, caja y prensaestopas, tornillería del soporte, botones con conector pogo magnético, sensor de dirección y cableado | ~$7,748 + envíos + 3 renglones sin precio |
+| 3 · Condicional | OBDLink EX, solo si el Steren no pasa la prueba | ~$1,668 |
 
-Fases 1 + 2: **$6,250.05** ($5,235.82 en Amazon y $1,014.23 en MercadoLibre). Con la fase 3 completa: **$8,374.11**.
+Fases 1 + 2: **$8,210.31** ($5,235.82 en Amazon, $1,014.23 en MercadoLibre y $1,960.26 en Newhaven). Con la fase 3: **$9,878.67**. Faltan de sumar tres renglones sin precio: la clavija de corriente de la pantalla, el adaptador HDMI en ángulo y la tornillería del soporte.
 
 El conector pogo magnético (2 piezas de $139.44, cada una es un par macho-hembra; una queda de repuesto) va entre los botones y la caja para que el manubrio se quite sin desatornillar cables. Ver [Botones del manubrio](#botones-del-manubrio).
 
-La computadora no se compra: es la Raspberry Pi 5 de 8 GB del proyecto ISIC (ver abajo). La pantalla tampoco: es la tuya, HDMI de 7″ y 1024 × 600 con touch.
+La computadora no se compra: es la Raspberry Pi 5 de 8 GB del proyecto ISIC (ver abajo).
 
-Los envíos no están incluidos.
+La pantalla de la moto es la **Newhaven NHD-7.0-HDMI-HR-RSXP**: 7″, 1024 × 600, 1100 cd/m² y sin touch, que la aplicación no usa. El [soporte impreso](cad/soporte_pantalla/README.md) está hecho para ella. La HDMI de 7″ con touch que ya tienes sirve para probar en la mesa.
+
+Los envíos no están incluidos. La pantalla viene de Estados Unidos: pide el total con envío e impuestos antes de pagarla.
 
 ## Documentos
 
@@ -106,11 +108,12 @@ Los envíos no están incluidos.
 
 - [`docs/conexion.html`](docs/conexion.html): la hoja principal. Prueba de protocolo, esquemático completo, pin por pin y la lista de compras con marca y modelo.
 - [`docs/cableado/0-sistema.html`](docs/cableado/0-sistema.html): vista general, cómo se conecta todo el sistema en la moto.
-- [`docs/cableado/1-alimentacion.html`](docs/cableado/1-alimentacion.html): energía, de la batería a la toma de fusible, el TVS, el convertidor DROK y los USB-C de la Pi y la pantalla.
+- [`docs/cableado/1-alimentacion.html`](docs/cableado/1-alimentacion.html): energía, de la batería a la toma de fusible, el TVS, el convertidor DROK, el USB-C de la Pi y la clavija de la pantalla.
 - [`docs/cableado/2-diagnostico.html`](docs/cableado/2-diagnostico.html): el ELM327 (o el OBDLink EX) en el conector KDS de 4 pines con el cable adaptador.
-- [`docs/cableado/3-pantalla.html`](docs/cableado/3-pantalla.html): video de la Pi a la pantalla de 7″ por el pasamuros HDMI de la caja.
+- [`docs/cableado/3-pantalla.html`](docs/cableado/3-pantalla.html): video y corriente de la pantalla Newhaven de 7″, con el pasamuros HDMI de la caja.
 - [`docs/cableado/4-botones.html`](docs/cableado/4-botones.html): los dos botones del manubrio a GPIO17 y GPIO27, pasando por el conector pogo.
 - [`docs/cableado/5-direccion.html`](docs/cableado/5-direccion.html): el sensor AS5600 por I²C y su montaje con el imán en el eje de la dirección.
+- [`cad/soporte_pantalla/README.md`](cad/soporte_pantalla/README.md): el soporte impreso de la pantalla, con los STL, la tornillería y la barra de prueba que se imprime primero.
 
 ## Conexión en la moto
 
@@ -346,6 +349,7 @@ cpp/                   versión C++ (CMake)
 web/index.html         visor web; lo sirven las dos versiones
 docs/conexion.html     hoja de conexión
 docs/cableado/         seis hojas de cableado, una por subsistema
+cad/soporte_pantalla/  soporte impreso de la pantalla (Fusion, STL, STEP)
 BOM.xlsx, BOM.csv      lista de materiales con precios y ligas
 tools/pretest.py       pretest: ¿OBD2 estándar o KDS? (antes de comprar)
 docs/*.png, *.jpg      capturas para este README
