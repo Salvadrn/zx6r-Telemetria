@@ -1,4 +1,4 @@
-"""Capturas del soporte desde Fusion: conjunto visto desde atras, perfil y placa de impresion.
+"""Capturas del soporte desde Fusion: conjunto visto desde atras, perfil, placa de impresion y barra.
 
 Corre dentro de Fusion despues de construir.py. Deja las referencias translucidas y, al terminar,
 todo visible otra vez y activo el documento que estaba activo antes.
@@ -15,6 +15,8 @@ DOC = 'Soporte pantalla telemetría'
 LOG = DIR + '/salida/capturar.log'
 IMG = DIR + '/img'
 COMP_PLACA = 'Para imprimir'
+COMP_BARRA = 'Barra de prueba (imprimir primero)'
+SOLO = ''               # nombre de una captura para sacar solo esa; vacio saca todas
 RECTAS = ('clavija_hdmi', 'clavija_corriente')      # en la foto van las clavijas en angulo
 ANCHO, ALTO = 1600, 1100
 OPACIDAD = 0.35
@@ -43,6 +45,8 @@ def caja(ocs):
 
 
 def foto(vp, nombre, ocs, direccion, arriba, k=2.3):
+    if SOLO and nombre != SOLO:
+        return
     mn, mx = caja(ocs)
     c = [(mn[i] + mx[i]) / 2.0 for i in range(3)]
     diag = sum((mx[i] - mn[i]) ** 2 for i in range(3)) ** 0.5
@@ -85,7 +89,8 @@ def run(_context):
         os.makedirs(IMG, exist_ok=True)
         ocs = [root.occurrences.item(i) for i in range(root.occurrences.count)]
         placa = [o for o in ocs if o.component.name == COMP_PLACA]
-        conjunto = [o for o in ocs if o.component.name != COMP_PLACA]
+        barra = [o for o in ocs if o.component.name == COMP_BARRA]
+        conjunto = [o for o in ocs if o.component.name not in (COMP_PLACA, COMP_BARRA)]
         for o in conjunto:
             if o.component.name.endswith('(referencia)'):
                 for b in cuerpos(o):
@@ -95,7 +100,7 @@ def run(_context):
         try:
             for b in rectas:
                 b.isLightBulbOn = False
-            for o in placa:
+            for o in placa + barra:
                 o.isLightBulbOn = False
             foto(vp, 'conjunto_atras', conjunto, (0.55, 0.45, 1.0), (0.0, 1.0, 0.0))
             foto(vp, 'conjunto_atras', conjunto, (0.55, 0.45, 1.0), (0.0, 1.0, 0.0))
@@ -106,6 +111,11 @@ def run(_context):
             for o in conjunto:
                 o.isLightBulbOn = False
             foto(vp, 'placa_impresion', placa, (0.25, -1.0, 0.9), (0.0, 0.0, 1.0), k=1.9)
+            for o in placa:
+                o.isLightBulbOn = False
+            for o in barra:
+                o.isLightBulbOn = True
+                foto(vp, 'barra_prueba', barra, (0.2, -1.0, 0.75), (0.0, 0.0, 1.0), k=2.2)
         finally:
             for o in ocs:
                 o.isLightBulbOn = True
