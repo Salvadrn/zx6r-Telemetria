@@ -209,6 +209,46 @@ linea(max(g.caja_de(marco)[:2]) <= 250.0, 'el marco cabe en una cama de 256 mm (
 for archivo, nombre, s in g.placa():
     linea(abs(s.bb[2][0]) < 1e-6, 'placa: %s apoya en la cama y mide %.1f de alto' % (nombre, s.bb[2][1]))
 
+titulo('9. Barra de prueba')
+barra = g.barra_prueba()
+for nombre in ('cuerpo', 'pcb', 'hdmi', 'corriente', 'clema', 'conector_flex', 'flex', 'tornillos_pcb'):
+    c = g.cruce(barra, pant[nombre], PASO, holgura=1.5)
+    linea(c == 0.0, 'barra a mas de 1.5 mm de %s (puntos a menos: %.1f mm3)' % (nombre, c))
+c = g.cruce(barra, pant['orejas'], PASO)
+linea(c == 0.0, 'los postes de la barra se apoyan en las orejas sin entrar (%.1f mm3)' % c)
+distintos, total_p = 0, 0
+for su in (-1.0, 1.0):
+    for i in range(48):
+        for j in range(52):
+            for w in (g.W_OREJA + 0.5, g.W_F - 0.5, g.W_F + 0.5, g.W_F + g.BARRA_E - 0.5):
+                p = (su * (83.5 + 0.25 * i), 32.5 + 0.25 * j, w)
+                total_p += 1
+                if marco.contiene(p) != barra.contiene(p):
+                    distintos += 1
+linea(distintos == 0, 'postes y barrenos de las orejas iguales a los del marco (%d puntos distintos de %d)' % (distintos, total_p))
+w = g.W_F - g.BARRA_COSTILLA_H / 2.0
+caras = []
+for su in (-1.0, 1.0):
+    for cara, adentro in ((g.BARRA_CAL / 2.0, -0.01), (g.BARRA_CAL / 2.0 - g.BARRA_COSTILLA_E, 0.01)):
+        caras.append(barra.contiene((su * (cara + adentro), 40.0, w)) and not barra.contiene((su * (cara - adentro), 40.0, w)))
+linea(all(caras), 'costillas: %.2f mm entre caras de afuera y %.2f entre caras de adentro'
+      % (g.BARRA_CAL, g.BARRA_CAL - 2.0 * g.BARRA_COSTILLA_E))
+linea(g.BARRA_E - g.ESP_CAJA_H >= 2.0, 'quedan %.1f mm de piso bajo la caja hexagonal' % (g.BARRA_E - g.ESP_CAJA_H))
+linea(barra.contiene((0.0, 40.0 + g.ESP_CAJA_HEX / 2.0 + 0.9, g.W_F + 1.0)),
+      'la caja hexagonal no rompe el canto de la barra (%.2f mm de pared)' % ((g.VIGA_V1 - g.VIGA_V0 - g.ESP_CAJA_HEX) / 2.0))
+holgura = (g.OREJA_PASO - 0.2) + g.OREJA_D - 2.0 * 5.0 - 0.2
+medio = g.BARRA_CAL - g.BARRA_COSTILLA_E
+print('  nota  los tornillos M5 admiten %.2f mm de error entre barrenos (barreno impreso 0.2 mm mas chico y' % holgura)
+print('        +-0.2 del plano ya descontados): hasta %.2f %% de contraccion, o un promedio de vernier de %.2f a %.2f'
+      % (100.0 * holgura / (2.0 * g.OREJA_U), medio * (1.0 - holgura / (2.0 * g.OREJA_U)), medio))
+archivo, nombre, s = g.barra()
+linea(abs(s.bb[2][0]) < 1e-6, 'placa: %s apoya en la cama y mide %.1f de alto' % (nombre, s.bb[2][1]))
+fila = max(abs(s2.bb[1][0] - g.PLACA_V) for _, _, s2 in g.placa())
+linea(g.PLACA_V - fila - s.bb[1][1] >= 5.0, 'placa: la barra queda a %.1f mm de la fila de piezas' % (g.PLACA_V - fila - s.bb[1][1]))
+vol = g.volumen(barra, 0.5) / 1000.0
+print('  %-18s %6.1f cm3 macizo   caja %s mm   %s' % (
+    'barra de prueba', vol, g.caja_de(barra), '  '.join('%s %.0f g' % (n, vol * d) for n, d in DENS)))
+
 print('\n%d fallas. %.0f s.' % (len(fallas), time.time() - t0))
 for f in fallas:
     print('  FALLA ' + f)
