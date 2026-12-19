@@ -14,6 +14,11 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-19 · Regla nueva: al terminar, todo se sube a `main`
+- **Dónde:** PC con Windows.
+- **Qué:** en `CLAUDE.md`, «Pregunta antes de hacer push» cambió por «al terminar un encargo, pasa la rama de trabajo a `main` y súbela a GitHub sin preguntar». Después se pasó la rama `hojas-newhaven` a `main` sin merge commit (fast-forward: `main` no tenía cambios nuevos), se borró la rama y se subió `main` a GitHub con este registro incluido. Así queda resuelto el pendiente de subir las hojas de la entrada de abajo.
+- **Por qué:** el dueño lo pidió: siempre que se termine algo, se sube a `main`, y él avisa cuando haya una excepción.
+
 ## 2026-12-19 · Hojas de cableado al día con la pantalla Newhaven
 - **Dónde:** PC con Windows, rama `hojas-newhaven` (todavía sin subir).
 - **Qué:** se actualizaron 4 hojas, con un commit por hoja:
