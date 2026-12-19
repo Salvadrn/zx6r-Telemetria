@@ -14,11 +14,15 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-19 · Bitácora e instrucciones pasadas a `main` y subidas a GitHub
+- **Dónde:** PC con Windows.
+- **Qué:** se pasó la rama `bitacora` a `main` sin merge commit (fast-forward: `main` no tenía cambios nuevos), se borró la rama `bitacora`, que ya no hacía falta, y se subió `main` a GitHub con este registro incluido.
+- **Por qué:** el dueño lo pidió, para que las sesiones de la Mac también vean `CLAUDE.md` y esta bitácora. En la Mac, haz `git pull` antes de trabajar.
+
 ## 2026-12-19 · Se empezó la bitácora y las instrucciones para Claude
 - **Dónde:** PC con Windows, rama `bitacora`.
 - **Qué:** se agregaron `CLAUDE.md` (reglas para Claude) y este archivo, `BITACORA.md`.
 - **Por qué:** el dueño trabaja con Claude en varias sesiones y en dos computadoras, y quiere que todas sepan qué se modificó y por qué.
-- **Pendiente:** pasar la rama `bitacora` a `main` y subirla a GitHub, para que la Mac también vea estos archivos.
 
 ## 2026-12-19 · Repo clonado en la PC con Windows
 - **Dónde:** PC con Windows.
