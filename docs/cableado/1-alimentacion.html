@@ -152,14 +152,14 @@ html,body{margin:0}
 
 <h1>¿Cómo llega la corriente de la batería a la Pi y a la pantalla?</h1>
 <p class="bajada">Batería → caja de fusibles → toma de fusible de 5 A → cable de 18 AWG → TVS SMBJ20A → convertidor DROK de 5.2 V → cable USB-C Yeebline → Raspberry Pi 5,
-y del mismo DROK un segundo par a la pantalla. Resuelve: en qué ranura va la toma y hacia qué lado, dónde se conecta la tierra, hacia dónde va la banda del TVS,
+y del mismo DROK un segundo par a la clavija de la pantalla Newhaven. Resuelve: en qué ranura va la toma y hacia qué lado, dónde se conecta la tierra, hacia dónde va la banda del TVS,
 qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, si la Pi 5 arranca con una fuente que no negocia USB-PD y si los 5.2 V alcanzan para que no marque bajo voltaje.</p>
 
 <div class="banda b-ok">
   <h3>Medido contra no medido</h3>
   <p style="margin:0">Nada de esta hoja se ha medido en la moto ni en la mesa. Hasta hoy solo se probó el software, con un simulador y un ELM327 falso.
   Los datos salen del manual de servicio de la moto (<b>ZX636ED/FD, 2013</b>), de la ficha y las fotos del DROK en Amazon México (revisadas el 2026-12-14),
-  de la hoja de la serie SMBJ de Littelfuse, de la documentación de Raspberry Pi y del <code>BOM.csv</code> del 2026-12-14.
+  de la hoja de la serie SMBJ de Littelfuse, de la documentación de Raspberry Pi, del <code>BOM.csv</code> del 2026-12-17 y, para la pantalla Newhaven, de su hoja de datos como la cita el <a href="../../cad/soporte_pantalla/README.md">README del soporte</a>.
   El DROK no trae hoja de datos: lo que su ficha no dice (tolerancia, eficiencia, voltaje mínimo real, protecciones) está marcado <span class="pend">por confirmar</span>.</p>
 </div>
 
@@ -169,8 +169,8 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
     <li><b>No todas las ranuras se apagan con la llave.</b> Según el diagrama eléctrico (p. 502), en la caja 1 los fusibles FAN 15 A y METER 7.5 A
     se alimentan del cable W, que viene de la batería por el principal de 30 A: tienen corriente con la llave en OFF. El de las direccionales (caja 2) se alimenta del BL, que según la tabla del interruptor (p. 503) también tiene corriente con la llave en P.
     Con la toma en FAN o METER, la Pi nunca se apaga; en TURN, se queda prendida si dejas la llave en P. En los dos casos te quedas sin batería. Solo HEAD 15 A y BRAKE/HORN 7.5 A sirven (sección 2).</li>
-    <li><b>El jack redondo del DROK está vivo.</b> Es otra entrada, en paralelo con la bornera de entrada: con la llave en ON tiene 12–14.7 V. No conectes nada ahí, y menos la pantalla.</li>
-    <li><b>La pantalla no se alimenta del USB de la Pi ni del USB-A del DROK.</b> Va con su propio par desde la bornera de salida del DROK (sección 4 y hoja <a href="3-pantalla.html">Pantalla</a>).</li>
+    <li><b>El jack redondo del DROK está vivo.</b> Es otra entrada, en paralelo con la bornera de entrada: con la llave en ON tiene 12–14.7 V. No conectes nada ahí, y menos la pantalla: su clavija de 5.5 × 2.1 mm entra justo y la Newhaven aguanta 7.0 V como máximo. Tápalo.</li>
+    <li><b>La pantalla no tiene USB.</b> Va con su propio par de 18 AWG desde la bornera de salida del DROK hasta su clavija de barril; nada del USB de la Pi ni del USB-A del DROK (sección 4 y hoja <a href="3-pantalla.html">Pantalla</a>).</li>
     <li><b>Según su ficha, el DROK pide 9 V de entrada como mínimo.</b> Al dar marcha, la batería puede bajar de ahí por un momento: <span class="pend">por confirmar</span> que la Pi no se reinicie (sección «Qué pasa al prender»).</li>
   </ul>
 </div>
@@ -181,7 +181,7 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
 <div class="cols">
   <div>
     <div class="esq">
-      <svg viewBox="0 0 400 950" role="img" aria-label="Esquemático de alimentación: batería de 12 V; el positivo pasa por el fusible principal de 30 A y el interruptor de encendido al bus BR de la caja de fusibles 1; de ahí una toma de fusible con 5 A, cable rojo de 18 AWG y un prensaestopas a la caja IP67; dentro, un TVS SMBJ20A de positivo a tierra pegado a la entrada del convertidor DROK; de su salida de 5.2 V salen el cable USB-C Yeebline a la Raspberry Pi 5 y un segundo par que sale por otro prensaestopas a la pantalla. La tierra va en cable negro de 18 AWG del negativo de la batería, con ojillo, a la entrada negativa del DROK.">
+      <svg viewBox="0 0 400 950" role="img" aria-label="Esquemático de alimentación: batería de 12 V; el positivo pasa por el fusible principal de 30 A y el interruptor de encendido al bus BR de la caja de fusibles 1; de ahí una toma de fusible con 5 A, cable rojo de 18 AWG y un prensaestopas a la caja IP67; dentro, un TVS SMBJ20A de positivo a tierra pegado a la entrada del convertidor DROK; de su salida de 5.2 V salen el cable USB-C Yeebline a la Raspberry Pi 5 y un segundo par de 18 AWG que sale por otro prensaestopas a la clavija de barril de la pantalla Newhaven. La tierra va en cable negro de 18 AWG del negativo de la batería, con ojillo, a la entrada negativa del DROK.">
         <!-- batería -->
         <line x1="194" y1="20" x2="194" y2="48" stroke="#1f5e8b" stroke-width="2.6"/>
         <line x1="204" y1="27" x2="204" y2="41" stroke="currentColor" stroke-width="2.6"/>
@@ -219,7 +219,7 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
         <text x="78" y="300" font-size="12" class="tp">0 V · llave en OFF</text>
         <text x="78" y="316" font-size="12" class="tp">≈ 12.5 V · llave en ON (estimado)</text>
         <text x="78" y="332" font-size="12" class="tp">14.3–14.7 V · motor (p. 494)</text>
-        <text x="78" y="348" font-size="12" class="tk">rojo 18 AWG · ≤ 3.1 A &lt; 5 A ✓</text>
+        <text x="78" y="348" font-size="12" class="tk">rojo 18 AWG · ≤ 3.4 A &lt; 5 A ✓</text>
         <text x="360" y="300" text-anchor="end" font-size="12" class="s">negro 18 AWG</text>
         <!-- caja IP67 y prensaestopas -->
         <rect x="10" y="373" width="380" height="470" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
@@ -245,7 +245,7 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
         <text x="372" y="539" text-anchor="end" font-size="12" font-weight="500">IN−</text>
         <text x="205" y="546" text-anchor="middle" font-size="13" font-weight="500">DROK 9–36 V → 5.2 V</text>
         <text x="205" y="564" text-anchor="middle" font-size="12" class="tk">32.4 V &lt; 36 V de entrada máx. ✓</text>
-        <text x="205" y="582" text-anchor="middle" font-size="12" class="to">jack DC y USB-A: sin usar</text>
+        <text x="205" y="582" text-anchor="middle" font-size="12" class="tb">jack DC: tapado · USB-A: sin usar</text>
         <text x="40" y="610" font-size="12" font-weight="500">OUT+ (5V)</text>
         <text x="372" y="610" text-anchor="end" font-size="12" font-weight="500">OUT− (GND)</text>
         <!-- tramo de 5 V -->
@@ -272,10 +272,10 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
         <!-- salida a la pantalla -->
         <rect class="box" x="53" y="838" width="14" height="10" rx="2"/>
         <rect class="box" x="363" y="838" width="14" height="10" rx="2"/>
-        <text x="72" y="866" font-size="12" class="tp">2.º par por un PG7 · ≈ 5.2 V</text>
+        <text x="72" y="866" font-size="12" class="tp">2.º par · 18 AWG por un PG7 → clavija</text>
         <rect class="box" x="30" y="880" width="350" height="60" rx="6" stroke-width="1.8"/>
-        <text x="205" y="903" text-anchor="middle" font-size="13" font-weight="500">pantalla 7″ 1024 × 600</text>
-        <text x="205" y="922" text-anchor="middle" font-size="12" class="s">0.5–0.85 A · por su puerto de corriente</text>
+        <text x="205" y="903" text-anchor="middle" font-size="13" font-weight="500">pantalla Newhaven 7″</text>
+        <text x="205" y="922" text-anchor="middle" font-size="12" class="s">1.2–1.5 A · clavija 5.5 × 2.1 · pide ≥ 5.0 V</text>
       </svg>
     </div>
     <div class="leyenda">
@@ -298,7 +298,7 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
         <tr><td>IN+ → IN− del DROK</td><td>0 V</td><td>≈ batería</td><td>14.3–14.7 V</td></tr>
         <tr><td>OUT+ → OUT− del DROK</td><td>0 V</td><td>5.0–5.3 V</td><td>5.0–5.3 V</td></tr>
         <tr><td>Lo que ve la Pi (<code>EXT5V_V</code>)</td><td>0 V</td><td>OUT − hasta 0.09 V</td><td>OUT − hasta 0.09 V</td></tr>
-        <tr><td>Puerto de la pantalla</td><td>0 V</td><td>OUT − ~0.02 V</td><td>OUT − ~0.02 V</td></tr>
+        <tr><td>Clavija de la pantalla</td><td>0 V</td><td>OUT − ~0.1 V; pide ≥ 5.0 V</td><td>OUT − ~0.1 V; pide ≥ 5.0 V</td></tr>
       </table>
     </div>
     <p class="why">Batería YTX9-BS: «12.8 V o más» en reposo y carga del regulador de 14.3–14.7 V (manual p. 494). Con la llave en ON y el motor apagado baja un poco por las luces, la ECU y la bomba;
@@ -309,18 +309,21 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
     <div class="caja" style="margin-top:14px">
       <h3>Corriente a 12 V de toda la carga, y por qué alcanzan 5 A y 18 AWG</h3>
       <ul style="margin:0">
-        <li><b>Uso normal:</b> la Pi 5 gasta unos 0.8 A (consumo típico de la placa, documentación oficial) y una pantalla de 7″ como la tuya, de 0.5 a 0.85 A <span class="pend">por confirmar</span> en la tuya.
-        Son 1.3–1.65 A × 5.2 V = 6.8–8.6 W. El DROK no publica su eficiencia; con ~90 % <span class="pend">por confirmar</span>, 7.5–9.5 W de entrada:
-        <b>0.6–0.76 A a 12.5 V</b>.</li>
-        <li><b>Lo más que puede pedir la carga:</b> con <code>usb_max_current_enable=1</code> la Pi 5 llega a 5 A (lo que Raspberry Pi pide de fuente) y la pantalla a 0.85 A:
-        <b>5.85 A, justo abajo de los 6 A del DROK</b> <span class="okt">✓</span>. Son 30.4 W → ~34 W de entrada → <b>3.1 A a 11 V</b> (batería baja). El fusible de 5 A no se funde por carga <span class="okt">✓</span>
-        Sin esa línea, la Pi se queda en 3 A: 3.85 A en total y ~2 A a 11 V.</li>
+        <li><b>Uso normal:</b> la Pi 5 gasta unos 0.8 A (consumo típico de la placa, documentación oficial) y la pantalla Newhaven, 1.2 A típico y hasta 1.5 A (su hoja).
+        Son 2.0–2.3 A × 5.2 V = 10.4–12 W. El DROK no publica su eficiencia; con ~90 % <span class="pend">por confirmar</span>, 11.6–13.3 W de entrada:
+        <b>0.9–1.1 A a 12.5 V</b>.</li>
+        <li><b>Lo más que puede pedir la carga:</b> con <code>usb_max_current_enable=1</code> la Pi 5 llega a 5 A (lo que Raspberry Pi pide de fuente) y la pantalla a 1.5 A:
+        <b>6.5 A, que en papel pasa de los 6 A del DROK</b>. En la práctica no se llega: de los USB de la Pi solo cuelgan la memoria y el ventilador, y la Pi no se acerca a 5 A (sección 4).
+        Aun en ese caso de papel, son 33.8 W → ~37.6 W de entrada → <b>3.4 A a 11 V</b> (batería baja): el fusible de 5 A no se funde por carga <span class="okt">✓</span>
+        Sin esa línea, la Pi se queda en 3 A: 4.5 A en total y ~2.4 A a 11 V.</li>
         <li><b>Los 6 A solo valen con 9–24 V de entrada.</b> Según la ficha, de 24 a 32 V da 5 A y de 32 a 36 V, 3.5 A. En marcha normal estás en 12.5–14.7 V; arriba de 24 V solo se llega en un pico, que el TVS recorta.</li>
-        <li><b>Cable de 18 AWG:</b> ~21 mΩ por metro. A 3.1 A se calienta 0.2 W por metro y a 5 A, justo antes de que se funda el fusible, 0.53 W por metro: queda tibio a lo mucho <span class="okt">✓</span>.
+        <li><b>Cable de 18 AWG:</b> ~21 mΩ por metro. A 3.4 A se calienta 0.24 W por metro y a 5 A, justo antes de que se funda el fusible, 0.53 W por metro: queda tibio a lo mucho <span class="okt">✓</span>.
         Así el fusible protege al cable, no al revés.</li>
-        <li><b>Caída en el lado de 12 V:</b> unos 3 m de ida y vuelta a 3.1 A son 0.2 V. Le sobra al DROK mientras la batería esté arriba de ~9.2 V.</li>
+        <li><b>Caída en el lado de 12 V:</b> unos 3 m de ida y vuelta a 3.4 A son 0.2 V. Le sobra al DROK mientras la batería esté arriba de ~9.2 V.</li>
         <li><b>Caída en el lado de 5 V:</b> el Yeebline es de 20 AWG (~33 mΩ por metro) y mide 0.3 m: 0.6 m de cobre entre ida y vuelta son 20 mΩ, <b>60 mV a 3 A</b> y 16 mV a los 0.8 A de uso normal.
         Los contactos del USB-C suman unos centésimos más (estimado). En la tabla y en la sección 4 se cuentan 0.09 V en el peor caso.</li>
+        <li><b>Caída hasta la pantalla:</b> su par es de 18 AWG y la clavija trae 0.3 m más. Con 1 m de par son 2.6 m de cobre entre ida y vuelta, 55 mΩ y <b>0.08 V a 1.5 A</b>, más los contactos.
+        La Newhaven pide 5.0 V o más en la clavija: si el DROK sale bajo, no alcanza. La prueba está en la hoja <a href="3-pantalla.html">Pantalla</a>.</li>
       </ul>
     </div>
   </div>
@@ -470,7 +473,7 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
       Que la toma genérica aguante 15 A en esa ranura: <span class="pend">por confirmar</span> en su empaque o ficha.</div></div></div>
     <div class="fila"><div class="chip c-ok"></div><div class="nom t-ok">ranura de arriba</div>
       <div><div class="dst">→ fusible de 5 A (del juego del BOM)</div>
-      <div class="why">La carga normal es de 0.6–0.76 A y el máximo posible, 3.1 A a 11 V: 5 A no se funde por uso, sí por un corto.</div></div></div>
+      <div class="why">La carga normal es de 0.9–1.1 A y el máximo posible, 3.4 A a 11 V: 5 A no se funde por uso, sí por un corto.</div></div></div>
     <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">cable de salida</div>
       <div><div class="dst">→ rojo 18 AWG → prensaestopas PG7 → IN+ del DROK</div>
       <div class="why">Únelo con un empalme a tope engargolado (viene en el kit de terminales del BOM) y termofil encima. Pasa el cable lejos del escape y de las bobinas.</div></div></div>
@@ -555,7 +558,7 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
     <div class="fila"><div class="chip c-bad"></div><div class="nom t-bad">jack DC</div>
       <div><div class="dst t-bad">nada: está vivo</div>
       <div class="why">La ficha dice que la entrada funciona «por el jack DC o por las terminales»: están en paralelo. Con la llave en ON, su centro tiene los 12–14.7 V de la batería.
-      Tápalo con cinta o termofil para que nadie conecte ahí la pantalla, que tiene un plug parecido en muchos modelos.</div></div></div>
+      Tápalo con cinta o termofil: es de 5.5 × 2.1 mm, igual que la clavija de la pantalla Newhaven, que entra justo ahí y se quemaría (aguanta 7.0 V como máximo).</div></div></div>
     <div class="fila"><div class="chip c-off"></div><div class="nom t-off">USB-A</div>
       <div><div class="dst t-off">sin usar</div>
       <div class="why">Es la misma salida de 5.2 V, con un chip que le dice al celular cuánto puede cargar. La Pi no lo necesita y un cable USB-A → USB-C suma contactos y caída (ver la duda).</div></div></div>
@@ -680,7 +683,7 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
         </svg>
       </div>
       <p class="why" style="margin:4px 0 0">Ficha: «polo positivo rojo, polo negativo negro», puntas preestañadas, 5 A máx. Para el tornillo del DROK, corta la punta estañada y pela de nuevo (ver OUT+).
-      El paquete trae 4: uno para la Pi, otro para la pantalla si su puerto es USB-C y dos de repuesto.</p>
+      El paquete trae 4: uno para la Pi y tres de repuesto. La pantalla no lleva Yeebline: usa su clavija de barril.</p>
     </div>
 
     <h3>A dónde va cada punta del Yeebline</h3>
@@ -694,9 +697,9 @@ qué bornera del DROK es la entrada y cuál la salida, qué se queda sin usar, s
       <div><div class="dst">→ USB-C de la Pi 5</div>
       <div class="why">Es la entrada de energía de la Pi. El cableado se queda en la moto: cuando la Pi se va al ISIC, se desconecta aquí.</div></div></div>
     <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">2.º par</div>
-      <div><div class="dst">→ puerto de corriente de la pantalla</div>
-      <div class="why">Otro Yeebline si la pantalla es USB-C, o el cable micro-USB a 2 hilos (ELNONE, fase 3 del BOM) si es micro-USB. Sale de la caja por su propio PG7.
-      Cuál de sus puertos es el de corriente depende del modelo: hoja <a href="3-pantalla.html">Pantalla</a>.</div></div></div>
+      <div><div class="dst">→ clavija de barril de la pantalla</div>
+      <div class="why">Par de 18 AWG desde los mismos tornillos de salida del DROK. Sale de la caja por su propio PG7 y, junto a la pantalla, se empalma con la clavija acodada de 5.5 × 2.1 mm (EAHOSUCC, con 0.3 m de 18 AWG), centro positivo.
+      La Newhaven pide 5.0 V o más en la clavija con la imagen encendida: la prueba está en la hoja <a href="3-pantalla.html">Pantalla</a>.</div></div></div>
 
     <h3>Conectores de la Pi 5 que tocan la energía</h3>
     <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">USB-C</div>
@@ -771,7 +774,8 @@ usb_max_current_enable=1
 # Carga de la pila ML2020 del reloj (J5)
 dtparam=rtc_bbat_vchg=3000000</pre>
       <p class="why" style="margin:0">Se comprueba con <code>vcgencmd get_config usb_max_current_enable</code>. Va en la microSD de la moto y no en la EEPROM: la microSD se queda con la moto y la EEPROM se va con la placa.
-      Con esa línea, la Pi a 5 A más la pantalla a 0.85 A suman 5.85 A: cabe en los 6 A del DROK, pero sin sobra. Como la pantalla va directo al DROK y no a los USB de la Pi, en la práctica la Pi no se acerca a 5 A: solo la memoria USB y el ventilador cuelgan de esos USB.</p>
+      Con esa línea, la Pi a 5 A más la pantalla a 1.5 A sumarían 6.5 A: en papel pasa de los 6 A del DROK. En la práctica la Pi no se acerca a 5 A, porque la pantalla va directo al DROK y de los USB de la Pi solo cuelgan la memoria y el ventilador.
+      No le conectes nada más a esos USB en la moto.</p>
     </div>
   </div>
 </div>
@@ -793,7 +797,7 @@ dtparam=rtc_bbat_vchg=3000000</pre>
       </ul>
       <p><b>Qué ranura:</b> según el diagrama (p. 502), IG 15 A es la del encendido y la ECU, y alimenta el BR/W del KDS: no. FAN 15 A y METER 7.5 A salen del W directo de la batería: no.
       TURN 7.5 A (caja 2) sale del BL, que la llave también alimenta en P (tabla del interruptor, p. 503): no. Quedan <b>HEAD 15 A</b> y <b>BRAKE/HORN 7.5 A</b> <span class="pend">por confirmar</span> con el multímetro.</p>
-      <p style="margin:0">Prefiero HEAD: si la toma quedara al revés y ese fusible carga los focos, como dice su nombre, el faro en alta (prenden los dos de 55 W, unos 9 A, pp. 82 y 540) más los 3.1 A del peor caso de la Pi y la pantalla aún caben en 15 A.
+      <p style="margin:0">Prefiero HEAD: si la toma quedara al revés y ese fusible carga los focos, como dice su nombre, el faro en alta (prenden los dos de 55 W, unos 9 A, pp. 82 y 540) más los 3.4 A del peor caso de la Pi y la pantalla aún caben en 15 A.
       En la de 7.5 A ya van las luces de posición, la de freno y el claxon.</p>
     </div>
   </div>
@@ -862,7 +866,7 @@ dtparam=rtc_bbat_vchg=3000000</pre>
     Con el plan B (OBDLink EX por USB) puede no apagarse: la corriente buscaría regresar por el USB y la tierra BK/Y del conector KDS, si el OBDLink no aísla sus tierras <span class="pend">por confirmar</span>. Revisa el ojillo si usas el plan B.</li>
     <li><b>Se zafa el USB-C:</b> la Pi se apaga; la pantalla sigue prendida, sin imagen, mientras la llave esté en ON.</li>
     <li><b>Se zafa el par de la pantalla:</b> pantalla negra. La Pi sigue leyendo y guardando, y el visor del celular sigue funcionando.</li>
-    <li><b>Toma en una ranura que vive con la llave en OFF o en P:</b> la Pi nunca se apaga. Con la pantalla gasta unos 0.6–0.76 A a 12 V: en menos de un día la batería de 8 Ah ya no arranca la moto.</li>
+    <li><b>Toma en una ranura que vive con la llave en OFF o en P:</b> la Pi nunca se apaga. Con la pantalla gasta unos 0.9–1.1 A a 12 V: en menos de un día la batería de 8 Ah ya no arranca la moto.</li>
   </ul>
 </div>
 
@@ -872,6 +876,7 @@ dtparam=rtc_bbat_vchg=3000000</pre>
   <li><b>La toma, en la mesa:</b> deja solo el fusible de 5 A (arriba) y mide continuidad entre cada pata y el cable de salida. La que suena es la común: márcala con plumón.</li>
   <li><b>La ranura, en la moto:</b> haz las tres mediciones de la duda (OFF, P y ON). Anota cuál terminal es el lado vivo.</li>
   <li><b>El DROK, en la mesa:</b> voltéalo y anota cuál tornillo de cada bornera es VIN+ / VIN− y 5V / GND según la serigrafía. Continuidad entre VIN− y GND: debe sonar.</li>
+  <li><b>El jack redondo del DROK:</b> tápalo con termofil o cinta antes de meterlo a la caja. Es entrada de 12 V y la clavija de la pantalla entra ahí.</li>
   <li><b>El TVS, antes de soldar:</b> modo diodo, roja sin banda y negra en la banda: ~0.6 V. Al revés: «OL».</li>
   <li><b>El DROK, sin nada a la salida:</b> resistencia entre IN+ e IN−. No debe quedarse en 0 Ω; si marca corto, revisa el TVS y la soldadura.</li>
   <li><b>Llave en OFF:</b> 0 V entre IN+ e IN−. Llave en P: también 0 V.</li>
@@ -898,7 +903,7 @@ vcgencmd measure_temp             # en caja cerrada, un día de calor</pre></li>
   <li><b>Que el TVS «BV-SMBJ20A» de Amazon cumpla como el de Littelfuse</b> y si puentea directo las patas de la bornera de entrada.</li>
   <li><b>Si el diodo contra polaridad del DROK protege la bornera o solo el jack.</b></li>
   <li><b>Que la Pi 5 prenda con el Yeebline</b>, en la mesa.</li>
-  <li><b>Cuánto gasta tu pantalla</b> (0.5–0.85 A es lo típico en estas pantallas).</li>
+  <li><b>Cuánto gasta la Newhaven de verdad</b> (su hoja dice 1.2 A típico y 1.5 A máximo) y el voltaje en su clavija con la imagen encendida: 5.0 V o más.</li>
   <li><b>El largo del negro hasta la batería</b> y que el ojillo del kit entre en el tornillo del borne.</li>
   <li><b>La forma del cable de 2 vías:</b> si es plano, un prensaestopas redondo (PG7, 3–6 mm) no sella bien. Redondéalo con termofil grueso.</li>
   <li><b>Cuánta corriente aguanta la toma genérica</b> con el fusible original de 15 A abajo: en su empaque o ficha.</li>
@@ -915,6 +920,7 @@ vcgencmd measure_temp             # en caja cerrada, un día de calor</pre></li>
   <li>El nombre «XY-3606» y las serigrafías VIN+ / VIN− / 5V / GND salen de una foto de la ficha, no de la pieza.</li>
   <li>Los valores del SMBJ20A son los de Littelfuse; el de Amazon es de otra marca y no trae hoja.</li>
   <li>La caída de los contactos del USB-C es un estimado mío.</li>
+  <li>Los datos de la pantalla Newhaven salen de su hoja de datos, como los cita el README del soporte; no abrí la hoja.</li>
   <li>El aviso de fuente sin USB-PD: no sé si sale en cada arranque ni si tapa el tablero en pantalla completa.</li>
 </ul>
 
@@ -932,6 +938,8 @@ vcgencmd measure_temp             # en caja cerrada, un día de calor</pre></li>
   <li>TVS: <a href="https://www.amazon.com.mx/dp/B0F2SD9GS9">BV-SMBJ20A, Amazon</a> (10 piezas, sin hoja); Littelfuse <a href="https://www.digikey.com/en/products/detail/littelfuse-inc/SMBJ20A/285988">SMBJ20A</a> (ficha de DigiKey):
   20 V de standoff, 22.2 V de ruptura mín., 32.4 V a 18.6 A, 600 W, DO-214AA, unidireccional. SMBJ24A (38.9 V), por comparación.</li>
   <li>Cable <a href="https://www.amazon.com.mx/dp/B0GF9J5MVL">Yeebline USB-C macho a 2 hilos</a>: 20 AWG, 0.3 m, 5 A máx., rojo +, negro −, puntas preestañadas.</li>
+  <li>Pantalla: Newhaven <a href="https://newhavendisplay.com/7-0-inch-ips-hdmi-tft-module-without-touchscreen/">NHD-7.0-HDMI-HR-RSXP</a> (5.0–7.0 V, 1.2 A típico y 1.5 A máximo a 5 V según su hoja, citada en <code>cad/soporte_pantalla/README.md</code>);
+  clavija de barril <a href="https://www.amazon.com.mx/dp/B0DJ6BNW9C">EAHOSUCC</a> (5.5 × 2.1 mm acodada, 0.3 m de 18 AWG, del BOM del 2026-12-17).</li>
   <li>Raspberry Pi: <a href="https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc">fuentes de alimentación</a>
   (Pi 5: 5 A recomendado, 1.6 A o 600 mA para USB, 800 mA típicos, umbral de 4.63 V ±5 %, <code>pmic_read_adc</code>);
   <a href="https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-009856-WP-1-USB%20Power%20delivery%20on%20Raspberry%20Pi%205.pdf">whitepaper RP-009856, USB Power Delivery on Raspberry Pi 5</a>
@@ -943,7 +951,7 @@ vcgencmd measure_temp             # en caja cerrada, un día de calor</pre></li>
   <a href="https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/frequency-management.adoc">temperatura y ventilador</a> (80–85 °C, el ventilador comparte el límite de los USB);
   <a href="https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/os/graphics-utilities.adoc"><code>get_throttled</code></a>.</li>
   <li>Orientación de la toma de fusible: <a href="https://www.blackboxmycar.com/pages/fuse-facts-the-right-way-to-use-an-add-a-fuse">BlackboxMyCar, «Fuse facts»</a> (fusible original abajo; al revés, el original carga los dos circuitos).</li>
-  <li>Repo: <code>BOM.csv</code> (compras finales, 2026-12-14) y <code>docs/conexion.html</code>.</li>
+  <li>Repo: <code>BOM.csv</code> (compras finales, 2026-12-14; pantalla Newhaven y su clavija, 2026-12-17), <code>cad/soporte_pantalla/README.md</code> y <code>docs/conexion.html</code>.</li>
 </ul>
 
 </div>
