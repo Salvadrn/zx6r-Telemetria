@@ -14,6 +14,24 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-19 · Hojas de cableado al día con la pantalla Newhaven
+- **Dónde:** PC con Windows, rama `hojas-newhaven` (todavía sin subir).
+- **Qué:** se actualizaron 4 hojas, con un commit por hoja:
+  - `docs/cableado/3-pantalla.html`: la Newhaven NHD-7.0-HDMI-HR-RSXP en lugar de la pantalla genérica con touch. La sección 3 («los tres patrones de USB») ahora explica la clavija de barril, el adaptador HDMI a 90°, los cinchos y el jack del DROK. Cuentas con 1.2–1.5 A y prueba de 5.0 V o más en la clavija con la imagen encendida.
+  - `docs/cableado/1-alimentacion.html`: el segundo par va a la clavija de la pantalla; uso normal de 0.9–1.1 A a 12.5 V (antes 0.6–0.76 A); un paso para tapar el jack del DROK; la caída de voltaje hasta la pantalla.
+  - `docs/cableado/0-sistema.html`: el tramo D es de 18 AWG hasta la clavija, E2 lleva el adaptador a 90° y el total queda en 4.5 A de 6 A (antes 3.9 A).
+  - `docs/conexion.html`: la lista de compras queda igual al `BOM.csv` del 17. Entran la Newhaven ($1,960.26), la clavija, el adaptador HDMI y la tornillería del soporte (estos tres sin precio). Sale el cable micro-USB ELNONE. Fase 1 + 2 = $8,210.31, igual que el README. El OBDLink pasa a ser el n.º 26.
+- **Por qué:** el 2026-12-17 se eligió la Newhaven y se cambió el BOM, pero las hojas eran del 14 y seguían con una pantalla alimentada por micro-USB o USB-C. El dueño pidió ponerlas al día.
+- **Lo que salió al rehacer las cuentas:**
+  - La Newhaven pide de 5.0 a 7.0 V y el DROK da 5.2 V nominales (5.0–5.3 V según su ficha). Con 1 m de par se pierden ~0.08 V a 1.5 A, más los contactos: hay que medir 5.0 V o más en la clavija con la imagen encendida.
+  - El jack redondo del DROK es su entrada de 12 V y es de 5.5 × 2.1 mm, igual que la clavija de la pantalla: va tapado.
+  - En papel, con `usb_max_current_enable=1`, la Pi a 5 A más la pantalla a 1.5 A suman 6.5 A, más que los 6 A del DROK. En la práctica no se llega, porque de los USB de la Pi solo cuelgan la memoria y el ventilador. Las hojas ahora dicen que no se le conecte nada más a esos USB.
+- **Cómo se revisó:** se abrieron las 4 hojas en el navegador. Ningún texto nuevo se sale de los dibujos ni se encima con otro, y la lista de compras suma $462.59 + $7,747.72 = $8,210.31.
+- **Ojo:** los datos de la Newhaven (voltaje, corriente, brillo, temperatura) salen del README del soporte y del BOM; no se abrió su hoja de datos.
+- **Pendiente:**
+  - Pasar la rama `hojas-newhaven` a `main` y subirla a GitHub.
+  - En `docs/conexion.html`, el renglón 16 de la lista de compras (botones Langir) todavía dice «agujero de 19 mm»; el BOM y el resto de las hojas dicen 16 mm. No se cambió porque no era parte de este encargo.
+
 ## 2026-12-19 · Bitácora e instrucciones pasadas a `main` y subidas a GitHub
 - **Dónde:** PC con Windows.
 - **Qué:** se pasó la rama `bitacora` a `main` sin merge commit (fast-forward: `main` no tenía cambios nuevos), se borró la rama `bitacora`, que ya no hacía falta, y se subió `main` a GitHub con este registro incluido.
