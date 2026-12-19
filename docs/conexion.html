@@ -219,7 +219,7 @@ Al final: qué comprar y en qué orden.</p>
         <line x1="298" y1="252" x2="298" y2="410" stroke="#1f5e8b" stroke-width="2.4"/>
         <text x="306" y="300" font-size="12" class="tp">5.2 V · USB-C</text>
         <text x="306" y="315" font-size="12" class="tk">y a la pantalla</text>
-        <text x="306" y="330" font-size="12" class="tk">3.9 A de 6 A ✓</text>
+        <text x="306" y="330" font-size="12" class="tk">4.5 A de 6 A ✓</text>
         <!-- Pi, al frente -->
         <rect class="box" x="15" y="410" width="373" height="64" rx="6" stroke-width="2"/>
         <text x="201" y="434" text-anchor="middle" font-size="13.5" font-weight="500">Raspberry Pi 5 · al frente, cerca del manubrio</text>
@@ -234,7 +234,7 @@ Al final: qué comprar y en qué orden.</p>
         <text x="332" y="496" font-size="12" class="tg">GPIO</text>
         <rect class="box" x="15" y="508" width="120" height="46" rx="6"/>
         <text x="75" y="527" text-anchor="middle" font-size="13.5" font-weight="500">Pantalla</text>
-        <text x="75" y="544" text-anchor="middle" font-size="12" class="s">7″ · HDMI</text>
+        <text x="75" y="544" text-anchor="middle" font-size="12" class="s">Newhaven · HDMI</text>
         <rect class="box" x="141" y="508" width="120" height="46" rx="6"/>
         <text x="201" y="527" text-anchor="middle" font-size="13.5" font-weight="500">Dirección</text>
         <text x="201" y="544" text-anchor="middle" font-size="12" class="s">AS5600</text>
@@ -445,8 +445,8 @@ Al final: qué comprar y en qué orden.</p>
       <div class="why">La Pi 5 pide 5 V 5 A con USB-PD. El DROK no negocia PD: la Pi supone 3 A y limita sus USB a 600 mA, o 1.6 A con <code>usb_max_current_enable=1</code>.
       No la alimentes por los pines 2 y 4.</div></div></div>
     <div class="fila"><div class="chip c-dat"></div><div class="nom t-dat">micro-HDMI 0</div>
-      <div><div class="dst">→ cable micro-HDMI → HDMI → pasamuros IP67 → HDMI de 0.9 m → pantalla 7″</div>
-      <div class="why">La Pi 5 trae 2 micro-HDMI; se usa el HDMI0. La pantalla es tuya, 1024 × 600 (marca <span class="pend">por confirmar</span>), y se alimenta aparte, del DROK, no del USB de la Pi.</div></div></div>
+      <div><div class="dst">→ cable micro-HDMI → HDMI → pasamuros IP67 → HDMI de 0.9 m → adaptador a 90° → pantalla Newhaven 7″</div>
+      <div class="why">La Pi 5 trae 2 micro-HDMI; se usa el HDMI0. La pantalla es la Newhaven NHD-7.0-HDMI-HR-RSXP, 1024 × 600, y se alimenta aparte: del DROK, por su clavija de barril, no del USB de la Pi (hoja <a href="cableado/3-pantalla.html">Pantalla</a>).</div></div></div>
     <div class="fila"><div class="chip c-bad"></div><div class="nom t-bad">pines 2 y 4 · 5V</div>
       <div><div class="dst t-bad">→ nada</div>
       <div class="why">La energía entra por USB-C. Un Dupont corrido a la fila de afuera pondría 5 V en el VCC del AS5600.</div></div></div>
@@ -593,13 +593,14 @@ usb_max_current_enable=1</pre>
         <!-- notas -->
         <text x="10" y="246" font-size="12" class="tk">TVS: deja pasar 14.7 V y recorta los picos a ≤ 32.4 V ✓</text>
         <text x="10" y="262" font-size="12" class="tk">El DROK acepta de 9 a 36 V en la entrada ✓</text>
-        <text x="10" y="278" font-size="12" class="tk">5.2 V hasta 6 A: Pi 3 A + pantalla ≤ 0.85 A ✓</text>
+        <text x="10" y="278" font-size="12" class="tk">5.2 V hasta 6 A: Pi 3 A + pantalla ≤ 1.5 A ✓</text>
         <text x="10" y="300" font-size="12" class="tb">✗ No tomes estos 12 V del BR/W del conector KDS:</text>
         <text x="10" y="316" font-size="12" class="tb">un corto ahí funde el fusible de la ECU con la moto andando.</text>
       </svg>
     </div>
     <p class="tiny sub" style="margin-top:6px">Del DROK a la Pi va el cable USB-C Yeebline (20 AWG, 0.3 m), atornillado a sus terminales; el USB de la placa del DROK no se usa.
-    La pantalla lleva su propio par de los mismos tornillos (ver <a href="cableado/0-sistema.html">la hoja del sistema</a>). El DROK da 5.2 V y la fuente oficial 5.1 V; la Pi 5 avisa bajo voltaje desde 4.63 V ±5 %.
+    La pantalla lleva su propio par de los mismos tornillos hasta su clavija de barril de 5.5 × 2.1 mm, centro positivo (ver <a href="cableado/0-sistema.html">la hoja del sistema</a>).
+    El jack redondo del DROK es entrada de 12 V y esa clavija entra ahí: va tapado. El DROK da 5.2 V y la fuente oficial 5.1 V; la Pi 5 avisa bajo voltaje desde 4.63 V ±5 %.
     Con la Pi andando, <code>vcgencmd get_throttled</code> debe dar <code>0x0</code> (sin bajo voltaje).</p>
   </div>
 </div>
@@ -846,9 +847,9 @@ sudo nmcli con up "Steren SCAN-020"</pre>
     <div class="co-t">«¿Cómo alimento la Pi en la moto?»</div>
     <div class="co-b">
       <ul>
-        <li><b>Corriente:</b> la Pi 5 pide 5 V 5 A con USB-PD; sin PD supone 3 A (documentación oficial). La pantalla de 7″ suma ≤ 0.85 A (valor de planeación; el real, <span class="pend">por confirmar</span>).
-        Convertidor: <b>DROK de 9–36 V a 5.2 V, hasta 6 A</b>, con sus terminales de tornillo (su USB no se usa). Total ≈ 3.9 A de 6 A ✓.
-        De sus terminales salen dos pares: uno a la Pi por un cable USB-C Yeebline y otro a la pantalla. La pantalla no se alimenta del USB de la Pi.</li>
+        <li><b>Corriente:</b> la Pi 5 pide 5 V 5 A con USB-PD; sin PD supone 3 A (documentación oficial). La pantalla Newhaven suma 1.2 A típico y 1.5 A máximo (su hoja).
+        Convertidor: <b>DROK de 9–36 V a 5.2 V, hasta 6 A</b>, con sus terminales de tornillo (su USB no se usa). Total ≈ 4.5 A de 6 A ✓.
+        De sus terminales salen dos pares: uno a la Pi por un cable USB-C Yeebline y otro a la clavija de barril de la pantalla. La pantalla no tiene USB: no se alimenta de la Pi.</li>
         <li><b>Por qué 5.2 V:</b> la Pi 5 avisa bajo voltaje desde 4.63 V ±5 % (hasta 4.86 V). Con 5.2 V y ~0.06 V de caída en el cable quedan ~0.3 V de margen.
         La tolerancia del DROK no está publicada: mídela (<code>vcgencmd pmic_read_adc</code>, <code>EXT5V_V</code>).</li>
         <li><b>De dónde:</b> de un circuito que se apague con la llave, con su <b>propio fusible de 5 A</b>. Se toma con una toma de fusible en la caja de fusibles 1 o 2,
@@ -1033,15 +1034,15 @@ EOF</pre>
 
 <!-- ======================================================= -->
 <h2>7 · Qué comprar, en orden</h2>
-<p class="sub" style="margin-top:-4px">Todo de Amazon México o MercadoLibre. Precios de Amazon revisados el 2026-10-13 (hoy no se pudo volver a abrir) y de MercadoLibre el 2026-12-14: cambian seguido.
-Sin envíos. La lista con estado (Pendiente / Pedido / Llegó) está en <code>BOM.xlsx</code>.</p>
+<p class="sub" style="margin-top:-4px">Todo de Amazon México o MercadoLibre, menos la pantalla, que se pide a Newhaven. Precios de Amazon revisados el 2026-10-13 (después no se pudo volver a abrir), de MercadoLibre el 2026-12-14 y de la pantalla el 2026-12-17: cambian seguido.
+Sin envíos; la pantalla viene de Estados Unidos: pide el total con envío e impuestos antes de pagarla. La lista con estado (Pendiente / Pedido / Llegó) está en <code>BOM.xlsx</code>.</p>
 
 <div class="tabla">
   <table style="min-width:820px">
     <tr><th>#</th><th>Qué</th><th>Pieza y liga</th><th>Precio (MXN)</th><th>Para qué, y por qué esa</th></tr>
     <tr class="grupo"><td colspan="5">Ya tienes</td></tr>
     <tr><td>—</td><td>Computadora</td><td>Raspberry Pi 5 de 8 GB, la del proyecto ISIC</td><td>—</td><td>Se comparte cambiando la microSD, con la Pi apagada. Ver la hoja del sistema.</td></tr>
-    <tr><td>—</td><td>Pantalla</td><td>HDMI de 7″, 1024 × 600, con touch. Marca <span class="pend">por confirmar</span></td><td>—</td><td>El touch no se conecta: la app usa botones. Su puerto de alimentación (USB-C o micro-USB) decide el cable de la fase 3.</td></tr>
+    <tr><td>—</td><td>Pantalla de pruebas</td><td>HDMI de 7″, 1024 × 600, con touch</td><td>—</td><td>Ya no es la de la moto: va la Newhaven (n.º 22). Sirve para probar en la mesa; el marco del soporte no le queda.</td></tr>
     <tr><td>—</td><td>Diagnóstico</td><td>ELM327 WiFi Steren (¿SCAN-020?)</td><td>—</td><td>Con este se hace la prueba de 5 minutos.</td></tr>
     <tr><td>—</td><td>Herramienta y material</td><td>Multímetro, impresora Bambu, PETG o ASA, UTP Cat5e, memoria USB</td><td>—</td><td>Soportes impresos (no PLA), cables de botones y sensor, y la base de datos con la raíz de solo lectura.</td></tr>
     <tr class="grupo"><td colspan="5">Fase 1 · Prueba: solo esto, antes que lo demás</td></tr>
@@ -1050,15 +1051,16 @@ Sin envíos. La lista con estado (Pendiente / Pedido / Llegó) está en <code>BO
     <tr><td>2</td><td>microSD</td><td>SanDisk High Endurance 32 GB · <a href="https://www.amazon.com.mx/dp/B07P14QHB7">liga</a></td><td>513.18</td><td>La de la moto. Hecha para escritura continua, de −25 a 85 °C.</td></tr>
     <tr><td>3</td><td>Ventilador</td><td>Active Cooler oficial de la Pi 5 · <a href="https://www.amazon.com.mx/dp/B0CMRYX55F">liga</a></td><td>303.00</td><td>La Pi va en caja cerrada; se queda puesto también para el ISIC.</td></tr>
     <tr><td>4</td><td>Pila del reloj</td><td>ML2020 recargable para la Pi 5 · <a href="https://www.amazon.com.mx/dp/B0D9MJM3V7">liga</a></td><td>190.99</td><td>Sin ella las sesiones quedan con fecha equivocada: en la moto no hay internet. Va en J5.</td></tr>
-    <tr><td>5</td><td>Convertidor 12 → 5.2 V</td><td>DROK 9–36 V → 5.2 V, hasta 6 A · <a href="https://www.amazon.com.mx/dp/B0D144CWR9">liga</a></td><td>371.64</td><td>Pi 3 A + pantalla ≤ 0.85 A = 3.9 A de 6 A. Sus 5.2 V dan margen sobre el aviso de bajo voltaje de la Pi 5 (hasta 4.86 V). Usa sus terminales de tornillo, no su USB.</td></tr>
+    <tr><td>5</td><td>Convertidor 12 → 5.2 V</td><td>DROK 9–36 V → 5.2 V, hasta 6 A · <a href="https://www.amazon.com.mx/dp/B0D144CWR9">liga</a></td><td>371.64</td><td>Pi 3 A + pantalla 1.5 A = 4.5 A de 6 A. Sus 5.2 V dan margen sobre el aviso de bajo voltaje de la Pi 5 (hasta 4.86 V). Usa sus terminales de tornillo, no su USB.
+      Tapa su jack redondo: es entrada, trae los 12 V y la clavija de la pantalla entra ahí.</td></tr>
     <tr><td>6</td><td>Protección contra picos</td><td>TVS SMBJ20A ×10 · <a href="https://www.amazon.com.mx/dp/B0F2SD9GS9">liga</a></td><td>185.88</td><td>Deja pasar los 14.7 V de carga y recorta a 32.4 V, abajo de los 36 V del DROK. En la entrada del DROK, banda al +.</td></tr>
     <tr><td>7</td><td>Toma de fusible</td><td>Add-a-circuit (portafusible con derivación) · <a href="https://articulo.mercadolibre.com.mx/MLM-2448304762-portafusible-con-derivacion-add-fuse-std-mini-micro-_JM">liga</a></td><td>84.94</td><td>Toma un circuito con llave sin cortar cables. Elige estándar, mini o micro según tu caja: <span class="pend">por confirmar</span> abriendo la tapa (p. 587).</td></tr>
     <tr><td>8</td><td>Fusibles</td><td>Mini de 5 A ×20 · <a href="https://www.mercadolibre.com.mx/20-automotive-mini-blade-fuses-5a-orange-plastic-zh269a-bdfb/p/MLM2093321300">liga</a></td><td>157.00</td><td>El fusible propio de todo lo de adelante. Si tu caja es ATO (estándar), compra ATO.</td></tr>
-    <tr><td>9</td><td>Cable de energía</td><td>Silicona 18 AWG, 2 vías, ×3 m ($70.78/m) · <a href="https://www.mercadolibre.com.mx/1-metro-cable-de-silicona-2-vias-calibre-18-awg-flexible/up/MLMU553383203">liga</a></td><td>212.34</td><td>Tramos de 12 V y tierra (A y B), y extensión del de la pantalla si hace falta. Aguanta 8 A.</td></tr>
-    <tr><td>10</td><td>Cable a la Pi</td><td>Yeebline USB-C macho a 2 hilos, 20 AWG, 0.3 m ×4 · <a href="https://www.amazon.com.mx/dp/B0GF9J5MVL">liga</a></td><td>292.37</td><td>Del DROK al USB-C de la Pi; otro a la pantalla si es USB-C. Rojo = +.</td></tr>
+    <tr><td>9</td><td>Cable de energía</td><td>Silicona 18 AWG, 2 vías, ×3 m ($70.78/m) · <a href="https://www.mercadolibre.com.mx/1-metro-cable-de-silicona-2-vias-calibre-18-awg-flexible/up/MLMU553383203">liga</a></td><td>212.34</td><td>Tramos de 12 V y tierra (A y B) y el par de la pantalla (D), que se empalma con su clavija. Aguanta 8 A.</td></tr>
+    <tr><td>10</td><td>Cable a la Pi</td><td>Yeebline USB-C macho a 2 hilos, 20 AWG, 0.3 m ×4 · <a href="https://www.amazon.com.mx/dp/B0GF9J5MVL">liga</a></td><td>292.37</td><td>Del DROK al USB-C de la Pi. Rojo = +. La pantalla no lleva USB: usa su clavija de barril.</td></tr>
     <tr><td>11</td><td>Video, dentro de la caja</td><td>Cable micro-HDMI → HDMI 1 m · <a href="https://www.mercadolibre.com.mx/cable-micro-hdmi-a-hdmi-raspberry-pi-4-b-4k-60hz-1m-blanco/p/MLM45101999">liga</a></td><td>299.00</td><td>De la Pi al pasamuros.</td></tr>
     <tr><td>12</td><td>Paso del HDMI</td><td>Pasamuros HDMI IP67 PENGLIN ×2 · <a href="https://www.amazon.com.mx/dp/B09VNMHZRN">liga</a></td><td>535.32</td><td>El HDMI no pasa por un PG7 (conectores moldeados): este se atornilla en la pared de la caja.</td></tr>
-    <tr><td>13</td><td>Video, fuera de la caja</td><td>Cable HDMI 0.9 m Amazon Basics · <a href="https://www.amazon.com.mx/dp/B014I8SIJY">liga</a></td><td>109.90</td><td>Del pasamuros a la pantalla.</td></tr>
+    <tr><td>13</td><td>Video, fuera de la caja</td><td>Cable HDMI 0.9 m Amazon Basics · <a href="https://www.amazon.com.mx/dp/B014I8SIJY">liga</a></td><td>109.90</td><td>Del pasamuros a la pantalla, con el adaptador en ángulo (n.º 24) del lado de la pantalla.</td></tr>
     <tr><td>14</td><td>Caja de la Pi</td><td>IP67 150 × 100 × 70 mm, tapa transparente (Otdorpatio) · <a href="https://www.amazon.com.mx/dp/B0FG2669JD">liga</a></td><td>351.59</td><td>Caben la Pi 5 (85 × 56 mm), el DROK y el TVS. <span class="pend">por confirmar</span> medidas interiores y que quepa detrás del tablero o del carenado.</td></tr>
     <tr><td>15</td><td>Prensaestopas</td><td>PG7 IP68, cable de 3–6 mm, ×20 · <a href="https://www.mercadolibre.com.mx/20-piezas-prensaestopa-glandula-pg7-ip68-cable-3-6mm/up/MLMU458344696">liga</a></td><td>159.00</td><td>Para que A, B, D, F2 y G entren a la caja sin perder lo IP67.</td></tr>
     <tr><td>16</td><td>Botones</td><td>Langir IP67, inox, 1NO, terminales de tornillo ×2 (opción «2, negro, 16 mm») · <a href="https://www.amazon.com.mx/dp/B0FJDGWQZ3">liga</a></td><td>307.92</td><td>Sellados y sin soldar. Agujero de 19 mm: la abrazadera impresa va con esa medida. <span class="pend">por confirmar</span> el diámetro del manubrio con un vernier.</td></tr>
@@ -1067,10 +1069,16 @@ Sin envíos. La lista con estado (Pendiente / Pedido / Llegó) está en <code>BO
     <tr><td>19</td><td>Conectores</td><td>Kit Dupont con pinzas Zhushan SN-02BM · <a href="https://www.amazon.com.mx/dp/B082234HSS">liga</a></td><td>645.00</td><td>Para el conector 1 × 7 de la Pi. Confirma en las fotos que traiga carcasa de 7.</td></tr>
     <tr><td>20</td><td>Terminales</td><td>Kit de 300 piezas (ojillo, horquilla, empalmes) · <a href="https://www.amazon.com.mx/dp/B0H1C8BD7T">liga</a></td><td>258.00</td><td>Ojillo para el negativo de la batería y empalmes para la toma de fusible.</td></tr>
     <tr><td>21</td><td>Termofil</td><td>Kit de 656 piezas · <a href="https://www.mercadolibre.com.mx/termofit-656-piezas-kit-8-tamanos-tubos-termorretractiles/p/MLM50413265">liga</a></td><td>101.95</td><td>Empalmes soldados, el pogo y redondear el cable de 2 vías para el PG7.</td></tr>
-    <tr class="total"><td colspan="3">Fase 1 + fase 2</td><td>6,250.05</td><td>Fase 1: $462.59 · fase 2: $5,787.46. Sin envíos.</td></tr>
+    <tr><td>22</td><td>Pantalla</td><td>Newhaven NHD-7.0-HDMI-HR-RSXP: 7″, 1024 × 600, IPS, 1100 cd/m², sin touch · <a href="https://newhavendisplay.com/7-0-inch-ips-hdmi-tft-module-without-touchscreen/">liga</a></td><td>1,960.26</td><td>La de la moto, elegida el 2026-12-17; el <a href="../cad/soporte_pantalla/README.md">soporte impreso</a> está hecho para ella.
+      Pide 5.0–7.0 V y gasta 1.2–1.5 A. No apareció en Amazon México ni en MercadoLibre. Precio leído en la página de Newhaven ese día, sin envío ni impuestos de importación.</td></tr>
+    <tr><td>23</td><td>Corriente de la pantalla</td><td>Clavija de barril 5.5 × 2.1 mm acodada a 90°, con 0.3 m de 18 AWG (EAHOSUCC) ×3 · <a href="https://www.amazon.com.mx/dp/B0DJ6BNW9C">liga</a></td><td><span class="pend">por confirmar</span></td><td>Se empalma al par de 18 AWG del DROK. El centro es +: mídelo antes de enchufarla.
+      Máximo 15 mm de alto para librar el soporte. Revisa que diga 5.5 × 2.1, no 2.5. Nunca en el jack redondo del DROK.</td></tr>
+    <tr><td>24</td><td>Adaptador HDMI</td><td>En ángulo, macho-hembra, juego de 90° y 270° (CableCreation) ×2 · <a href="https://www.amazon.com.mx/dp/B07C2Q834L">liga</a></td><td><span class="pend">por confirmar</span></td><td>Entre la pantalla y el HDMI de 0.9 m, porque el tubo del soporte estorba a una clavija recta.
+      Va el que salga a la izquierda viendo la pantalla por atrás; el otro queda de repuesto. Máximo 22 mm de ancho y 20 mm de alto.</td></tr>
+    <tr><td>25</td><td>Tornillería del soporte</td><td>M5 inoxidable A2: 6 Allen × 35, 2 Allen × 55, 4 hexagonales × 30, 12 tuercas de seguridad, 4 rondanas de 10 mm y 12 anchas de 15 mm</td><td><span class="pend">por confirmar</span></td><td>Más hule de 1 mm, 2 cinchos de 4.8 mm y un cable de retención. Dónde va cada una: <a href="../cad/soporte_pantalla/README.md">README del soporte</a>.</td></tr>
+    <tr class="total"><td colspan="3">Fase 1 + fase 2</td><td>8,210.31</td><td>Fase 1: $462.59 · fase 2: $7,747.72, con $1,960.26 de la pantalla. Sin envíos, y faltan de sumar los tres renglones sin precio (n.º 23, 24 y 25).</td></tr>
     <tr class="grupo"><td colspan="5">Fase 3 · Condicional</td></tr>
-    <tr><td>22</td><td>Cable a la pantalla</td><td>Micro-USB macho a 2 hilos ×4 (ELNONE) · <a href="https://www.amazon.com.mx/dp/B0DBR5Y5FT">liga</a></td><td>455.70</td><td>Solo si tu pantalla se alimenta por micro-USB. Si es USB-C, sirve el Yeebline.</td></tr>
-    <tr><td>23</td><td>Interfaz de diagnóstico</td><td>OBDLink EX (USB) · <a href="https://www.amazon.com.mx/dp/B081VQVD3F">liga</a></td><td>1,668.36</td><td>Solo si el Steren contesta «?» a <code>ATWM</code>/<code>ATFI</code>, no logra BUS INIT o falla lo del WiFi. Chip STN2232, ISO 14230-4 (KWP2000), <code>ATFI</code> y <code>ATWM</code> soportados, 8–30 V; en la Pi aparece como puerto serie (FTDI). Libera el WiFi de la Pi.</td></tr>
+    <tr><td>26</td><td>Interfaz de diagnóstico</td><td>OBDLink EX (USB) · <a href="https://www.amazon.com.mx/dp/B081VQVD3F">liga</a></td><td>1,668.36</td><td>Solo si el Steren contesta «?» a <code>ATWM</code>/<code>ATFI</code>, no logra BUS INIT o falla lo del WiFi. Chip STN2232, ISO 14230-4 (KWP2000), <code>ATFI</code> y <code>ATWM</code> soportados, 8–30 V; en la Pi aparece como puerto serie (FTDI). Libera el WiFi de la Pi.</td></tr>
     <tr class="grupo"><td colspan="5">Apagado seguro: sin comprar</td></tr>
     <tr><td>—</td><td>Raíz de solo lectura</td><td>Overlay File System + base en la memoria USB</td><td>—</td><td>Es gratis. Cortar la corriente ya no daña el sistema, pero todo lo que no esté en la USB se pierde en cada arranque.
       La calibración de la dirección (<code>direccion.json</code>) se guarda junto a la base, así que también vive en la USB.
@@ -1090,7 +1098,7 @@ Sin envíos. La lista con estado (Pendiente / Pedido / Llegó) está en <code>BO
     <li><b>Pantallas SPI de 3.5″ que se montan sobre el header.</b> La Waveshare (A) usa el pin 11 (GPIO17) para el táctil y tapa el 13 y el I²C.</li>
     <li><b>Bases RAM de vástago</b> (RAM-B-176U y similares). Necesitan un vástago hueco de 12–38 mm; esta moto tiene un perno, y ese punto es para el imán.</li>
     <li><b>Un servo como encoder de la dirección.</b> Ver la duda «¿Por qué no un servo como encoder?».</li>
-    <li><b>Alimentar la pantalla del USB de la Pi.</b> Su consumo entraría al límite de 600 mA de los USB de la Pi 5 sin PD; va del DROK.</li>
+    <li><b>Un cable USB a barril para alimentar la pantalla del USB de la Pi.</b> La Newhaven pide hasta 1.5 A y los USB de la Pi 5 sin PD dan 600 mA entre todos; va del DROK.</li>
     <li><b>Usar el USB de la placa del DROK.</b> Sus terminales de tornillo aprietan mejor contra la vibración.</li>
   </ul>
 </div>
@@ -1107,7 +1115,8 @@ Sin envíos. La lista con estado (Pendiente / Pedido / Llegó) está en <code>BO
   <li><b>El diámetro del semimanubrio:</b> con un vernier (22 mm esperado), para la abrazadera de los Langir (agujero de 16 mm con rosca M16 × 1 según su tabla de cotas; mídelo al recibirlos).</li>
   <li><b>El conector pogo:</b> el acomodo de sus 6 pines (sugerido: ▶ ▶ GND GND ◀ ◀), si entra en una sola posición, si su imán aguanta el giro y la vibración, y que quede lejos del AS5600.</li>
   <li><b>Espacio y temperatura al frente, detrás del tablero:</b> las medidas interiores de la caja IP67 de 150 × 100 × 70 mm, y la temperatura de la Pi 5 (su ficha dice 0–70 °C) con la caja cerrada, un día de calor y el motor caliente.</li>
-  <li><b>La pantalla:</b> marca y modelo, su puerto de alimentación (USB-C o micro-USB), cuánto consume de verdad (≤ 0.85 A supuesto) y si se lee al sol.</li>
+  <li><b>La pantalla Newhaven:</b> el voltaje en su clavija con la imagen encendida (5.0 V o más), cuánto consume de verdad (1.2–1.5 A según su hoja), si se lee al sol y cómo protegerla del agua (el soporte es un marco abierto).
+  Que la clavija sea de 5.5 × 2.1 mm con el centro positivo.</li>
   <li><b>El DROK:</b> el voltaje real con carga (5.2 V nominal; tolerancia no publicada), su eficiencia y si la batería baja de 9 V al dar marcha. El barreno del pasamuros HDMI.</li>
   <li><b>El módulo AS5600 QoYKi:</b> el orden de sus pines (serigrafía), que tenga DIR, que a 3.3 V tenga VDD5V y VDD3V3 unidos (puente o resistencia de 0 Ω), y las medidas de su imán.</li>
   <li><b>El soporte del sensor:</b> AGC cerca de 64, sin roces de tope a tope y sin «sin imán» en todo el recorrido. Que el portaimán no toque la llave en ningún ángulo.</li>
@@ -1152,6 +1161,8 @@ Sin envíos. La lista con estado (Pendiente / Pedido / Llegó) está en <code>BO
   <a href="https://juice4halt.com/wp-content/uploads/2017/11/datasheet20-5V.pdf">Juice4halt</a>; <a href="https://www.mausberrycircuits.com/collections/frontpage/products/4amp-car-supply-switch">Mausberry</a>.</li>
   <li>Piezas de la compra (ligas en «Qué comprar»): DROK 9–36 V → 5.2 V 6 A; cable USB-C Yeebline (20 AWG, 0.3 m, 5 A); pasamuros HDMI IP67 PENGLIN; caja IP67 Otdorpatio de 150 × 100 × 70 mm;
   botones Langir (IP67, inox, 1NO, agujero de 16 mm); conector pogo magnético de 6 pines (2 A, 36 V, latón); AS5600 QoYKi con imán. Datos de sus publicaciones en Amazon México, no de un datasheet.</li>
+  <li>Pantalla Newhaven NHD-7.0-HDMI-HR-RSXP: precio de su página (2026-12-17) y datos de su hoja (5.0–7.0 V, 1.2 A típico y 1.5 A máximo, 1100 cd/m², −20 a +70 °C), como los citan el <code>BOM.csv</code> y <code>cad/soporte_pantalla/README.md</code>.
+  Clavija EAHOSUCC y adaptador CableCreation: datos del <code>BOM.csv</code>; sus fichas no se pudieron abrir el 2026-12-17.</li>
   <li><a href="https://rammount.com/products/ram-b-176u">RAM-B-176U</a> (pide un vástago hueco de 12–38 mm);
   <a href="https://www.waveshare.com/wiki/3.5inch_RPi_LCD_(A)">Waveshare 3.5″ (A)</a>.</li>
   <li>Repo: <code>python/analizador.py</code> (192.168.0.10:35000, :8080, <code>ATSP0</code>, PIDs, <code>BTN_*_GPIO</code>, teclas), <code>README.md</code> (overlay gpio-key,
