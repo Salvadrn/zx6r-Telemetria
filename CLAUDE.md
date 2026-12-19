@@ -14,4 +14,4 @@ El dueño trabaja con Claude en varias sesiones y en dos computadoras (una Mac y
 - **Siempre di el porqué**, no solo el qué.
 - La entrada nueva va **hasta arriba**, con el formato que ya tiene la bitácora.
 - Haz un commit justo después de editar cada archivo, uno por archivo, para no perder trabajo si se apaga la computadora.
-- Pregunta antes de hacer push.
+- Al terminar un encargo, pasa la rama de trabajo a `main` y súbela a GitHub sin preguntar. El dueño avisa cuando haya una excepción.
