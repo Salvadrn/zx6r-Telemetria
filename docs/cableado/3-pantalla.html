@@ -152,24 +152,24 @@ html,body{margin:0}
 </nav>
 
 <h1>¿Cómo se conecta la pantalla a la Pi?</h1>
-<p class="bajada">Pantalla HDMI de 7″, 1024 × 600, con touch (la que ya tiene Adrián; marca y modelo <span class="pend">por confirmar</span>) a la Raspberry Pi 5 de 8 GB que se comparte con el ISIC.
-Resuelve: por dónde va el video y cómo sale de la caja sin perder lo IP67, de dónde saca la corriente la pantalla (del DROK, no de la Pi), cuál de sus USB se conecta según el modelo,
-qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
+<p class="bajada">Pantalla <b>Newhaven NHD-7.0-HDMI-HR-RSXP</b> (7″, 1024 × 600, IPS, 1100 cd/m², sin touch) a la Raspberry Pi 5 de 8 GB que se comparte con el ISIC.
+Resuelve: por dónde va el video y cómo sale de la caja sin perder lo IP67, de dónde saca la corriente la pantalla (del DROK, no de la Pi), cómo se conecta su clavija de barril sin meterle 12 V
+y qué configurar si no sale a 1024 × 600.</p>
 
 <div class="banda b-ok">
   <h3>Medido contra no medido</h3>
-  <p style="margin:0">Nada de esta hoja se ha medido con la pantalla en la moto: la app solo ha corrido con el simulador y un ELM327 falso, y a 1024 × 600 solo en ventana.
-  Como no se sabe la marca, los datos de la pantalla son los típicos de las pantallas HDMI de 7″ de 1024 × 600 (0.5–0.85 A a 5 V, 210–320 nits); los de la tuya están <span class="pend">por confirmar</span>.
-  Lo demás sale de la documentación de Raspberry Pi, las fichas de Amazon México de los cables y el pasamuros (revisadas el 2026-12-14), el <code>BOM.csv</code> y el código del repo.</p>
+  <p style="margin:0">Nada de esta hoja se ha medido con la pantalla en la moto: la Newhaven no se ha comprado, la app solo ha corrido con el simulador y un ELM327 falso, y a 1024 × 600 solo en ventana.
+  Los datos de la pantalla salen de su hoja de datos, como los cita el <a href="../../cad/soporte_pantalla/README.md">README del soporte</a>: alimentación de 5.0 a 7.0 V, 1.2 A típico y 1.5 A máximo a 5 V, y operación de −20 a +70 °C.
+  Lo demás sale de la documentación de Raspberry Pi, las fichas de Amazon México de los cables y el pasamuros (revisadas el 2026-12-14), el <code>BOM.csv</code> (2026-12-17) y el código del repo.</p>
 </div>
 
 <div class="banda b-bad">
   <h3>Cuatro cosas que hay que saber antes de conectar</h3>
   <ul style="margin:0">
-    <li><b>La corriente de la pantalla sale del DROK, por su propio par.</b> No de un USB de la Pi: sin USB-PD, los cuatro USB de la Pi comparten 600 mA y la pantalla sola pide hasta 0.85 A (sección 2).</li>
-    <li><b>Cuál USB de la pantalla recibe la corriente depende del modelo.</b> Hay tres patrones y en uno de ellos conectar los dos puertos a la vez es un error (sección 3). Revisa la serigrafía antes de soldar nada.</li>
-    <li><b>El HDMI no pasa por un PG7.</b> Sale de la caja por un pasamuros HDMI IP67 atornillado en la pared: adentro va el cable micro-HDMI → HDMI y afuera el HDMI de 0.9 m (sección 4).</li>
-    <li><b>Da 210–320 nits.</b> Al sol directo se va a lavar la imagen: la carcasa impresa lleva visera (duda «¿Se ve al sol?»).</li>
+    <li><b>La corriente de la pantalla sale del DROK, por su propio par.</b> La Newhaven no tiene USB: se alimenta por una clavija de barril de 5.5 × 2.1 mm, centro positivo, empalmada al par de 18 AWG del DROK (secciones 2 y 3).</li>
+    <li><b>Aguanta hasta 7.0 V: con 12 V se quema.</b> El DROK trae un jack redondo que es su <b>entrada</b>, con los 12 V de la moto, y la clavija de la pantalla entra justo ahí. Tápalo antes de armar (sección 3).</li>
+    <li><b>Pide 5.0 V o más en su clavija, con la imagen encendida.</b> El DROK da 5.2 V nominales y, a 1.5 A, el cable y los contactos le quitan alrededor de 0.1 V: hay que medirlo (sección 2).</li>
+    <li><b>El HDMI no pasa por un PG7.</b> Sale de la caja por un pasamuros HDMI IP67 atornillado en la pared: adentro va el cable micro-HDMI → HDMI, afuera el HDMI de 0.9 m y, junto a la pantalla, un adaptador a 90° (secciones 1, 3 y 4).</li>
   </ul>
 </div>
 
@@ -179,7 +179,7 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
 <div class="cols">
   <div>
     <div class="esq">
-      <svg viewBox="0 0 400 350" role="img" aria-label="Camino del video: de la salida micro-HDMI 0 de la Raspberry Pi 5, dentro de la caja, un cable micro-HDMI a HDMI de 1 metro llega al pasamuros HDMI IP67 atornillado en la pared de la caja; afuera, un cable HDMI de 0.9 metros va a la entrada HDMI de la pantalla de 7 pulgadas.">
+      <svg viewBox="0 0 400 350" role="img" aria-label="Camino del video: de la salida micro-HDMI 0 de la Raspberry Pi 5, dentro de la caja, un cable micro-HDMI a HDMI de 1 metro llega al pasamuros HDMI IP67 atornillado en la pared de la caja; afuera, un cable HDMI de 0.9 metros y un adaptador HDMI a 90 grados llegan a la entrada HDMI de la pantalla Newhaven de 7 pulgadas.">
         <!-- Pi -->
         <rect class="box" x="30" y="20" width="220" height="60" rx="6" stroke-width="1.8"/>
         <text x="140" y="44" text-anchor="middle" font-size="13" font-weight="500">Raspberry Pi 5</text>
@@ -202,18 +202,21 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
         <line x1="135" y1="214" x2="135" y2="290" stroke="#6b3fa0" stroke-width="2.6"/>
         <text x="150" y="254" font-size="12" class="td">HDMI 0.9 m (Amazon Basics)</text>
         <text x="150" y="270" font-size="12" class="s">con lazo de goteo hacia abajo</text>
+        <!-- adaptador a 90° -->
+        <rect x="127" y="276" width="16" height="12" rx="2" fill="#6b3fa0" fill-opacity="0.3" stroke="#6b3fa0" stroke-width="1.6"/>
+        <text x="118" y="286" text-anchor="end" font-size="12" class="td">adaptador a 90°</text>
         <!-- pantalla -->
         <rect class="box" x="30" y="290" width="340" height="52" rx="6" stroke-width="1.8"/>
-        <text x="200" y="312" text-anchor="middle" font-size="13" font-weight="500">pantalla 7″ 1024 × 600</text>
-        <text x="200" y="330" text-anchor="middle" font-size="12" class="s">entrada HDMI tamaño normal</text>
+        <text x="200" y="312" text-anchor="middle" font-size="13" font-weight="500">Newhaven 7″ · 1024 × 600</text>
+        <text x="200" y="330" text-anchor="middle" font-size="12" class="s">entrada HDMI por detrás</text>
       </svg>
     </div>
     <div class="leyenda">
       <span><i style="border-color:#6b3fa0"></i>video (HDMI)</span>
       <span><i style="border-color:currentColor; border-top-style:dashed; border-top-width:2px"></i>pared de la caja</span>
     </div>
-    <p class="tiny sub" style="margin-top:6px">Que la entrada de la pantalla sea HDMI de tamaño normal (tipo A) es lo común en estas pantallas <span class="pend">por confirmar</span> en la tuya.
-    Si fuera mini-HDMI, el cable de afuera cambia; lo demás no.</p>
+    <p class="tiny sub" style="margin-top:6px">El HDMI entra por detrás de la Newhaven, perpendicular a ella; con una clavija recta el cable choca con el tubo del soporte, y por eso va el adaptador a 90° (sección 3).
+    El BOM da por hecho que la entrada es HDMI de tamaño normal (tipo A): <span class="pend">por confirmar</span> con la pieza.</p>
   </div>
 
   <div class="lista">
@@ -259,14 +262,15 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
       <div><div class="dst">→ punta HDMI del cable de 1 m</div>
       <div class="why">Es un acoplador hembra-hembra: pasa el video tal cual, sin electrónica. El metro de cable sobra en una caja de 150 × 100 mm: enróllalo flojo, sin doblarlo en ángulo, y amárralo a la base.</div></div></div>
     <div class="fila"><div class="chip c-dat"></div><div class="nom t-dat">pasamuros, lado de afuera</div>
-      <div><div class="dst">→ HDMI de 0.9 m → entrada HDMI de la pantalla</div>
-      <div class="why">Deja que el cable baje antes de subir a la pantalla (lazo de goteo) para que el agua que escurra no llegue al conector.</div></div></div>
+      <div><div class="dst">→ HDMI de 0.9 m → adaptador a 90° → entrada HDMI de la pantalla</div>
+      <div class="why">Deja que el cable baje antes de subir a la pantalla (lazo de goteo) para que el agua que escurra no llegue al conector.
+      Junto a la pantalla, amárralo con un cincho a la muesca de la viga de arriba del soporte: el HDMI no tiene seguro y la vibración lo saca.</div></div></div>
     <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">USB-C de la Pi</div>
       <div><div class="dst">→ Yeebline del DROK</div>
       <div class="why">Es la alimentación de la Pi, no la de la pantalla. El detalle está en la hoja <a href="1-alimentacion.html">Alimentación</a>.</div></div></div>
     <div class="fila"><div class="chip c-off"></div><div class="nom t-off">USB-A de la Pi (4)</div>
       <div><div class="dst t-off">nada de la pantalla</div>
-      <div class="why">Ni el touch ni su corriente. Sin USB-PD, los cuatro juntos dan 600 mA (sección 2).</div></div></div>
+      <div class="why">La Newhaven no tiene USB ni touch. Sin USB-PD, los cuatro juntos dan 600 mA (sección 2).</div></div></div>
   </div>
 </div>
 
@@ -276,7 +280,7 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
 <div class="cols">
   <div>
     <div class="esq">
-      <svg viewBox="0 0 400 470" role="img" aria-label="Esquemático: el DROK, dentro de la caja, da 5.2 volts por dos pares desde su bornera de salida: uno, el cable Yeebline, al USB-C de la Pi; el otro sale por un prensaestopas PG7 al puerto de corriente de la pantalla. El HDMI sale de HDMI0 de la Pi por el pasamuros IP67 a la pantalla. El touch queda sin conectar.">
+      <svg viewBox="0 0 400 470" role="img" aria-label="Esquemático: el DROK, dentro de la caja, da 5.2 volts por dos pares desde su bornera de salida: uno, el cable Yeebline, al USB-C de la Pi; el otro, de 18 AWG, sale por un prensaestopas PG7 y junto a la pantalla se empalma con la clavija de barril de 5.5 por 2.1 milímetros, centro positivo. El HDMI sale de HDMI0 de la Pi por el pasamuros IP67 a la pantalla. El jack redondo del DROK es entrada y va tapado.">
         <text x="14" y="26" font-size="12" class="tp">entra 12–14.7 V con llave (hoja Alimentación)</text>
         <!-- DROK -->
         <rect class="box" x="20" y="40" width="130" height="100" rx="6" stroke-width="1.8"/>
@@ -284,6 +288,7 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
         <text x="66" y="80" text-anchor="middle" font-size="12" class="s">5.2 V · 6 A</text>
         <text x="144" y="104" text-anchor="end" font-size="12" class="tp">OUT+</text>
         <text x="144" y="128" text-anchor="end" font-size="12">OUT−</text>
+        <text x="26" y="128" font-size="12" class="tb">jack: tapado</text>
         <!-- par 1 a la Pi -->
         <line x1="150" y1="100" x2="260" y2="100" stroke="#1f5e8b" stroke-width="2.4"/>
         <line x1="150" y1="124" x2="260" y2="124" stroke="currentColor" stroke-width="2.4"/>
@@ -312,21 +317,21 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
         <line x1="360" y1="210" x2="360" y2="300" stroke="#6b3fa0" stroke-width="2.4"/>
         <text x="352" y="246" text-anchor="end" font-size="12" class="td">HDMI 0.9 m</text>
         <text x="82" y="252" font-size="12" class="s">2.º par · 18 AWG</text>
-        <text x="82" y="268" font-size="12" class="s">empalme junto a la pantalla</text>
-        <text x="82" y="284" font-size="12" class="tp">≈ 5.2 V · −0.02 V de cable</text>
+        <text x="82" y="268" font-size="12" class="s">empalme con la clavija (0.3 m)</text>
+        <text x="82" y="284" font-size="12" class="tp">≈ 5.1 V con 1 m de par</text>
         <!-- pantalla -->
         <rect class="box" x="20" y="300" width="370" height="120" rx="6" stroke-width="1.8"/>
-        <text x="200" y="322" text-anchor="middle" font-size="12.5" font-weight="500">pantalla 7″ · fuera de la caja</text>
+        <text x="200" y="322" text-anchor="middle" font-size="12.5" font-weight="500">Newhaven 7″ · fuera de la caja</text>
         <text x="384" y="322" text-anchor="end" font-size="12" class="td">HDMI</text>
         <rect class="box" x="30" y="336" width="170" height="44" rx="4"/>
-        <text x="115" y="354" text-anchor="middle" font-size="12" class="tp">puerto de corriente</text>
-        <text x="115" y="371" text-anchor="middle" font-size="12" class="s">USB-C o micro-USB</text>
-        <text x="216" y="354" font-size="12" class="to">USB del touch:</text>
-        <text x="216" y="371" font-size="12" class="to">sin conectar</text>
-        <text x="30" y="404" font-size="12" class="s">cuál puerto es cuál: sección 3</text>
+        <text x="115" y="354" text-anchor="middle" font-size="12" class="tp">clavija de barril</text>
+        <text x="115" y="371" text-anchor="middle" font-size="12" class="s">5.5 × 2.1 · centro +</text>
+        <text x="216" y="354" font-size="12" class="to">no tiene USB</text>
+        <text x="216" y="371" font-size="12" class="to">ni touch</text>
+        <text x="30" y="404" font-size="12" class="s">la clavija y el jack del DROK: sección 3</text>
         <!-- notas -->
-        <text x="10" y="444" font-size="12" class="tk">en su puerto: 5.0–5.3 V · 0.5–0.85 A ✓</text>
-        <text x="10" y="462" font-size="12" class="tk">Pi 3 A + pantalla 0.85 A = 3.85 A de 6 A ✓</text>
+        <text x="10" y="444" font-size="12" class="tp">pide ≥ 5.0 V en la clavija · 1.2–1.5 A</text>
+        <text x="10" y="462" font-size="12" class="tk">Pi 3 A + pantalla 1.5 A = 4.5 A de 6 A ✓</text>
       </svg>
     </div>
     <div class="leyenda">
@@ -336,8 +341,9 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
       <span><i style="border-color:currentColor; border-top-style:dashed; border-top-width:2px"></i>pared de la caja</span>
     </div>
     <p class="tiny sub" style="margin-top:6px">Los dos pares salen de la misma bornera de salida del DROK (cómo meter dos cables en un tornillo: hoja <a href="1-alimentacion.html">Alimentación</a>, sección 3).
-    El par de la pantalla es de 18 AWG desde la caja; junto a la pantalla se empalma con el cable de 2 hilos que entra a su puerto: otro Yeebline si es USB-C, o el ELNONE micro-USB (fase 3 del BOM) si es micro-USB.
-    Empalme a tope del kit de terminales y termofil encima, adentro de la carcasa de la pantalla. Rojo con rojo.</p>
+    El par de la pantalla es de 18 AWG desde la caja; junto a la pantalla se empalma con la clavija de barril acodada, que trae 0.3 m de cable de 18 AWG (EAHOSUCC en el BOM).
+    Antes de empalmar, busca con el multímetro cuál de sus dos hilos llega al centro de la clavija: ese es el +, y va con el rojo.
+    Empalme a tope del kit de terminales y termofil encima, amarrado al soporte para que el peso del cable no cuelgue de la clavija.</p>
   </div>
 
   <div>
@@ -346,100 +352,108 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
       <table style="min-width:420px">
         <tr><th></th><th>(a) De un USB-A de la Pi</th><th>(b) Directo del DROK</th></tr>
         <tr><td>Límite</td><td>600 mA para los 4 USB sin USB-PD; 1.6 A con <code>usb_max_current_enable=1</code></td><td>6 A del DROK (con 9–24 V de entrada)</td></tr>
-        <tr><td>Pantalla a 0.85 A</td><td class="t-bad">Sin el ajuste, pasa sola del límite ✗</td><td class="t-ok">No cuenta en el límite de USB ✓</td></tr>
-        <tr><td>Suma</td><td>Pasa por el cable y el interruptor USB de la Pi</td><td class="t-ok">3 A de la Pi + 0.85 A = 3.85 A de 6 A ✓</td></tr>
-        <tr><td>Voltaje en la pantalla</td><td>DROK menos el cable de la Pi menos su interruptor USB</td><td class="t-ok">DROK menos ~0.02 V ✓</td></tr>
-        <tr><td>Si se pasa</td><td class="t-bad">Se cortan los 4 USB juntos, con la memoria de la base adentro ✗</td><td class="t-ok">Sobran ~2 A en el DROK ✓</td></tr>
-        <tr><td>Qué falta</td><td>Nada, pero no sirve</td><td>Nada: 18 AWG, Yeebline o ELNONE y empalmes ya están en el BOM</td></tr>
+        <tr><td>Pantalla a 1.5 A</td><td class="t-bad">Sin el ajuste, pasa sola del límite; con él, se come 1.5 de los 1.6 A ✗</td><td class="t-ok">No cuenta en el límite de USB ✓</td></tr>
+        <tr><td>Suma</td><td>Pasa por el cable y el interruptor USB de la Pi</td><td class="t-ok">3 A de la Pi + 1.5 A = 4.5 A de 6 A ✓</td></tr>
+        <tr><td>Voltaje en la pantalla</td><td>DROK menos el cable de la Pi menos su interruptor USB</td><td>DROK menos ~0.1 V con 1 m de par: hay que medirlo</td></tr>
+        <tr><td>Si se pasa</td><td class="t-bad">Se cortan los 4 USB juntos, con la memoria de la base adentro ✗</td><td class="t-ok">Sobra 1.5 A en el DROK ✓</td></tr>
+        <tr><td>Qué falta</td><td>Un cable USB a barril, porque la Newhaven no tiene USB, y aun así no sirve</td><td>Nada: el 18 AWG, la clavija de barril y los empalmes ya están en el BOM</td></tr>
       </table>
     </div>
     <p>Con (b), la pantalla no necesita <code>usb_max_current_enable=1</code>. Si lo activas por la memoria USB y el ventilador, va en el <code>config.txt</code>
     de la microSD de la moto, no como <code>PSU_MAX_CURRENT</code> en la EEPROM: la EEPROM es de la placa y regresaría con ella al ISIC, donde le haría creer a la Pi que tiene 5 A sin negociarlo.</p>
 
     <div class="caja">
-      <h3>Prueba con el multímetro: 5.0–5.3 V en la pantalla</h3>
+      <h3>Prueba con el multímetro: 5.0 V o más en la clavija</h3>
       <ol style="margin:0">
-        <li><b>Antes de conectar la pantalla</b>, llave en ON: en el empalme del lado de la pantalla, punta roja en el rojo y negra en el negro: <b>5.0–5.3 V</b> ✓.
+        <li><b>Sin corriente, antes de empalmar:</b> en continuidad, toca el centro de la clavija (por dentro del agujero; si la punta no entra, con un alambre delgado) y busca cuál de sus dos hilos suena. Ese es el +, y va con el rojo del par.</li>
+        <li><b>Antes de conectar la pantalla</b>, llave en ON: punta roja en el centro de la clavija y negra en el metal de afuera: <b>5.0–5.3 V</b> ✓.
         Si sale negativo, el par está cruzado. Si marca 12–14 V, tomaste la entrada del DROK: <b>no conectes la pantalla</b>.</li>
-        <li><b>El cable de 2 hilos</b>, sin corriente: continuidad entre el negro y el blindaje metálico de su conector. Si suena el rojo, el cable viene cruzado: no lo uses.</li>
-        <li><b>Con la pantalla prendida y mostrando imagen</b>, mide otra vez en el empalme: debe seguir en 5.0–5.3 V. Con 18 AWG la caída es de centésimas; si baja más de 0.1 V, revisa el tornillo del DROK y el empalme.</li>
+        <li><b>Con la pantalla prendida y mostrando imagen</b>, mide en el empalme: debe dar <b>5.0 V o más</b>. Si baja de 5.0 V, revisa el tornillo del DROK y el empalme, y acorta el par.</li>
       </ol>
-      <p class="why" style="margin:8px 0 0">El rango de 5.0–5.3 V es el de salida del DROK según su ficha. Que tu pantalla acepte hasta 5.3 V es lo normal en las de 5 V (llevan su propio regulador adentro), pero <span class="pend">por confirmar</span> con su ficha o su serigrafía.</p>
+      <p class="why" style="margin:8px 0 0">La Newhaven pide de 5.0 a 7.0 V, y el README del soporte pide medir los 5.0 V con la imagen encendida, que es cuando más gasta.
+      El DROK da 5.0–5.3 V según su ficha: si el tuyo sale en 5.0 V, cualquier caída deja la pantalla abajo del mínimo.
+      La cuenta del cable: el 18 AWG tiene ~21 mΩ por metro; con 1 m de par más los 0.3 m de la clavija son 2.6 m de cobre entre ida y vuelta, 55 mΩ y 0.08 V a 1.5 A, más los contactos del tornillo, el empalme y la clavija.
+      Por arriba no hay riesgo: el DROK no pasa de 5.3 V y la pantalla aguanta 7.0 V.</p>
     </div>
   </div>
 </div>
 
 <!-- ======================================================= -->
-<h2>3 · Los tres patrones de USB de estas pantallas</h2>
+<h2>3 · La clavija de corriente y el adaptador HDMI</h2>
 
 <div class="cols">
   <div>
     <div class="esq">
-      <svg viewBox="0 0 400 372" role="img" aria-label="Tres patrones de puertos USB en pantallas de 7 pulgadas. A: un solo USB que da corriente y touch; ahí entran los 5.2 volts del DROK por un cable de dos hilos, y el touch no se conecta porque el cable no lleva datos. B: dos USB iguales unidos por dentro; se conecta solo uno y el otro queda libre. C: un USB rotulado Power y otro Touch; la corriente entra por Power y Touch queda libre.">
-        <!-- A -->
-        <text x="10" y="18" font-size="12.5" font-weight="500">A · un solo USB: corriente + touch</text>
-        <rect class="box" x="20" y="30" width="120" height="70" rx="4"/>
-        <text x="30" y="70" font-size="12" class="s">pantalla</text>
-        <rect x="132" y="56" width="16" height="18" rx="3" fill="#1f5e8b" fill-opacity="0.2" stroke="#1f5e8b" stroke-width="1.6"/>
-        <line x1="148" y1="65" x2="200" y2="65" stroke="#1f5e8b" stroke-width="2.4"/>
-        <text x="206" y="62" font-size="12" class="tp">← 5.2 V del DROK</text>
-        <text x="206" y="78" font-size="12" class="s">solo 2 hilos: sin touch</text>
-        <!-- B -->
-        <text x="10" y="148" font-size="12.5" font-weight="500">B · dos USB iguales, unidos por dentro</text>
-        <rect class="box" x="20" y="160" width="120" height="70" rx="4"/>
-        <text x="30" y="200" font-size="12" class="s">unidos</text>
-        <line x1="110" y1="180" x2="110" y2="210" stroke="#9e9e9e" stroke-width="1.4" stroke-dasharray="3 3"/>
-        <line x1="110" y1="180" x2="132" y2="180" stroke="#9e9e9e" stroke-width="1.4" stroke-dasharray="3 3"/>
-        <line x1="110" y1="210" x2="132" y2="210" stroke="#9e9e9e" stroke-width="1.4" stroke-dasharray="3 3"/>
-        <rect x="132" y="171" width="16" height="18" rx="3" fill="#1f5e8b" fill-opacity="0.2" stroke="#1f5e8b" stroke-width="1.6"/>
-        <rect x="132" y="201" width="16" height="18" rx="3" fill="none" stroke="#9e9e9e" stroke-width="1.6"/>
-        <line x1="148" y1="180" x2="200" y2="180" stroke="#1f5e8b" stroke-width="2.4"/>
-        <text x="206" y="184" font-size="12" class="tp">← 5.2 V del DROK (uno solo)</text>
-        <text x="206" y="214" font-size="12" class="tb">libre: nunca los dos</text>
-        <!-- C -->
-        <text x="10" y="278" font-size="12.5" font-weight="500">C · «Touch» y «Power» separados</text>
-        <rect class="box" x="20" y="290" width="120" height="70" rx="4"/>
-        <text x="124" y="314" text-anchor="end" font-size="12" class="tp">Power</text>
-        <text x="124" y="344" text-anchor="end" font-size="12" class="to">Touch</text>
-        <rect x="132" y="301" width="16" height="18" rx="3" fill="#1f5e8b" fill-opacity="0.2" stroke="#1f5e8b" stroke-width="1.6"/>
-        <rect x="132" y="331" width="16" height="18" rx="3" fill="none" stroke="#9e9e9e" stroke-width="1.6"/>
-        <line x1="148" y1="310" x2="200" y2="310" stroke="#1f5e8b" stroke-width="2.4"/>
-        <text x="206" y="314" font-size="12" class="tp">← 5.2 V del DROK</text>
-        <text x="206" y="344" font-size="12" class="to">libre</text>
+      <svg viewBox="0 0 400 384" role="img" aria-label="Arriba: la clavija de barril vista de frente, con el metal de afuera negativo y el centro positivo, 5.5 milímetros por fuera y 2.1 por dentro. En medio: la pantalla vista desde atrás, con el adaptador HDMI a 90 grados saliendo hacia la izquierda, la clavija acodada con el brazo hacia arriba y un cincho por cable en las muescas de la viga de arriba. Abajo: el jack redondo del DROK es entrada de 12 volts y va tapado.">
+        <!-- clavija de frente -->
+        <text x="10" y="18" font-size="12.5" font-weight="500">La clavija, vista de frente</text>
+        <circle cx="60" cy="68" r="30" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="60" cy="68" r="11" fill="#1f5e8b" fill-opacity="0.2" stroke="#1f5e8b" stroke-width="2"/>
+        <text x="60" y="72" text-anchor="middle" font-size="12.5" font-weight="500" class="tp">+</text>
+        <text x="110" y="46" font-size="12">afuera: − (tierra) → negro</text>
+        <text x="110" y="64" font-size="12" class="tp">centro: + (5.2 V) → rojo</text>
+        <text x="110" y="82" font-size="12" class="s">5.5 mm por fuera · 2.1 mm por dentro</text>
+        <text x="110" y="100" font-size="12" class="tb">una de 2.5 entra, pero queda floja</text>
+        <!-- pantalla por detrás -->
+        <text x="10" y="140" font-size="12.5" font-weight="500">La pantalla, vista desde atrás (esquema, sin escala)</text>
+        <rect class="box" x="20" y="166" width="360" height="110" rx="4"/>
+        <rect x="74" y="162" width="12" height="9" class="mask" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="314" y="162" width="12" height="9" class="mask" stroke="currentColor" stroke-width="1.2"/>
+        <!-- HDMI con adaptador a la izquierda -->
+        <polyline points="170,236 80,236 80,172" fill="none" stroke="#6b3fa0" stroke-width="3"/>
+        <rect x="170" y="230" width="18" height="12" rx="2" fill="#6b3fa0" fill-opacity="0.25" stroke="#6b3fa0" stroke-width="1.6"/>
+        <text x="196" y="241" font-size="12" class="td">HDMI</text>
+        <text x="40" y="262" font-size="12" class="td">adaptador a 90°: sale a la izquierda</text>
+        <!-- clavija con el brazo hacia arriba -->
+        <line x1="320" y1="229" x2="320" y2="172" stroke="#1f5e8b" stroke-width="3"/>
+        <circle cx="320" cy="236" r="7" fill="#1f5e8b" fill-opacity="0.2" stroke="#1f5e8b" stroke-width="1.6"/>
+        <text x="308" y="200" text-anchor="end" font-size="12" class="tp">clavija acodada, brazo arriba</text>
+        <text x="308" y="216" text-anchor="end" font-size="12" class="s">≤ 15 mm de alto</text>
+        <text x="10" y="296" font-size="12" class="s">Un cincho por cable en las muescas de arriba:</text>
+        <text x="10" y="312" font-size="12" class="s">ni el HDMI ni la clavija tienen seguro.</text>
+        <!-- jack del DROK -->
+        <rect class="box" x="20" y="332" width="120" height="40" rx="4"/>
+        <text x="34" y="357" font-size="12.5" font-weight="500">DROK</text>
+        <circle cx="114" cy="352" r="9" fill="none" stroke="#b3261e" stroke-width="2"/>
+        <line x1="104" y1="342" x2="124" y2="362" stroke="#b3261e" stroke-width="2"/>
+        <line x1="124" y1="342" x2="104" y2="362" stroke="#b3261e" stroke-width="2"/>
+        <text x="152" y="348" font-size="12" font-weight="500" class="tb">jack redondo: ENTRADA de 12 V</text>
+        <text x="152" y="364" font-size="12" class="s">tápalo: la clavija entra justo ahí</text>
       </svg>
     </div>
-    <p class="tiny sub" style="margin-top:6px">Esquema genérico: el lugar y el tipo de cada puerto (micro-USB o USB-C) cambian con el modelo. Lo que importa es el rótulo y si los dos puertos están unidos por dentro.</p>
+    <p class="tiny sub" style="margin-top:6px">Esquema: la posición real de los dos conectores sale del plano de Newhaven y está en el CAD del soporte
+    (<a href="../../cad/soporte_pantalla/README.md">cad/soporte_pantalla</a>). Lo que importa es hacia dónde sale cada clavija.</p>
   </div>
 
   <div>
-    <h3>Qué hacer en cada caso</h3>
-    <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">A · un USB</div>
-      <div><div class="dst">→ ahí entra el par del DROK</div>
-      <div class="why">Es el patrón más común: el mismo puerto alimenta la pantalla y saca el touch hacia la computadora. Con un cable de 2 hilos (Yeebline o ELNONE) solo llegan 5 V y tierra:
-      la pantalla prende y el touch no llega a la Pi, que es lo que buscamos.</div></div></div>
-    <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">B · dos iguales</div>
-      <div><div class="dst">→ el par del DROK en uno; el otro, libre</div>
-      <div class="why">Muchos modelos traen dos USB con el mismo rótulo, o sin rótulo, con los 5 V unidos en la tarjeta para que puedas usar cualquiera.
-      Conecta uno solo. Si conectaras el otro a la Pi, el DROK quedaría pegado a la salida de 5 V del USB de la Pi, y cualquier diferencia de voltaje se iría de una fuente a la otra.</div></div></div>
-    <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">C · «Power» y «Touch»</div>
-      <div><div class="dst">→ el par del DROK en «Power»; «Touch», libre</div>
-      <div class="why">«Power» es solo corriente; «Touch» es el USB de datos del touch (en muchos modelos también puede alimentar). Como la app no usa touch, «Touch» se queda vacío.
-      Si el rótulo dice «Touch/Power» o «PWR+Touch» en un solo puerto, es el patrón A.</div></div></div>
+    <h3>Qué va en cada conector</h3>
+    <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">Clavija de barril</div>
+      <div><div class="dst">→ empalmada al par de 18 AWG del DROK</div>
+      <div class="why">5.5 × 2.1 mm, acodada a 90°, con 0.3 m de cable de 18 AWG (EAHOSUCC en el BOM). Revisa que diga 5.5 × 2.1 y no 2.5: la de 2.5 entra en el mismo conector,
+      pero queda floja y con la vibración corta. Va con el brazo hacia arriba y sin pasar de 15 mm de alto sobre el conector, para librar el soporte.</div></div></div>
+    <div class="fila"><div class="chip c-pwr"></div><div class="nom t-pwr">Centro +</div>
+      <div><div class="dst">→ el rojo del par; el metal de afuera, al negro</div>
+      <div class="why">Así lo pide la Newhaven. Los colores del cable de la clavija no garantizan cuál va al centro: se encuentra con el multímetro antes de empalmar (sección 2).</div></div></div>
+    <div class="fila"><div class="chip c-dat"></div><div class="nom t-dat">Adaptador HDMI a 90°</div>
+      <div><div class="dst">→ entre el HDMI de 0.9 m y la pantalla, saliendo a la izquierda</div>
+      <div class="why">El HDMI entra por detrás, perpendicular a la pantalla, y con una clavija recta el cable choca con el tubo del soporte.
+      El juego CableCreation trae 90° y 270°: usa el que salga hacia la izquierda viendo la pantalla por atrás; el otro queda de repuesto.
+      Según el plano, el lado angosto de la boca (el de las esquinas recortadas) mira a la izquierda. Máximo 22 mm de ancho y 20 mm de alto.</div></div></div>
+    <div class="fila"><div class="chip c-bad"></div><div class="nom t-bad">Jack redondo del DROK</div>
+      <div><div class="dst t-bad">→ nada: tápalo</div>
+      <div class="why">Es la entrada del DROK y trae los 12–14.7 V de la moto. La clavija de la pantalla entra ahí, y la Newhaven aguanta 7.0 V como máximo: se quemaría.
+      Tápalo con termofil o cinta antes de cerrar la caja.</div></div></div>
 
     <div class="caja" style="margin-top:14px">
-      <h3>Cómo saber cuál es la tuya</h3>
-      <ol style="margin:0">
-        <li><b>Lee la serigrafía</b> junto a cada puerto: «Power», «PWR», «Touch», «USB», «5V». Toma foto y anótala en esta hoja.</li>
-        <li><b>Si son dos y no dicen nada</b>, trátalo como B: conecta solo uno. Si con ese no prende, prueba el otro (siempre uno a la vez).</li>
-        <li><b>Si es USB-C</b>, el Yeebline entra directo. <b>Si es micro-USB</b>, hace falta el cable micro-USB a 2 hilos ELNONE de la fase 3 del BOM.</li>
-        <li>Anota en el <code>BOM.csv</code> la marca y el modelo cuando los tengas: de eso dependen el patrón, el consumo y el brillo reales.</li>
-      </ol>
+      <h3>Amarra los dos cables al soporte</h3>
+      <p style="margin:0">La viga de arriba del marco tiene dos muescas para amarrar cada cable con un cincho. Ni el HDMI ni la clavija tienen seguro: sin el cincho, la vibración los saca.
+      El cable plano de la pantalla queda detrás de un labio protector; no debe doblarse ni quedar tirante.</p>
     </div>
 
     <div class="caja">
-      <h3>El touch: sin conectar</h3>
-      <p style="margin:0">La app no escucha ratón ni touch: no hay manejo de clics en <code>analizador.py</code> ni en <code>cpp/src</code>, todo va con los botones del manubrio.
-      Dejarlo suelto te ahorra un cable de datos por la pared de la caja y corriente de los USB de la Pi, y evita que las gotas de lluvia sobre el vidrio se vuelvan toques fantasma.</p>
+      <h3>Sin touch y sin USB</h3>
+      <p style="margin:0">La NHD-7.0-HDMI-HR-RSXP no tiene touch, y la app tampoco lo usaría: no hay manejo de clics en <code>analizador.py</code> ni en <code>cpp/src</code>, todo va con los botones del manubrio.
+      Entre la pantalla y la Pi solo va el HDMI. La HDMI de 7″ con touch que ya tienes sirve para probar en la mesa, pero no es la de la moto y el marco del soporte no le queda.</p>
     </div>
   </div>
 </div>
@@ -485,13 +499,13 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
     <ul>
       <li><b>Dónde:</b> en una pared lateral, lo más abajo posible y con la boca de afuera viendo hacia abajo o hacia atrás de la moto, para que la lluvia no le pegue de frente.</li>
       <li><b>El sello:</b> la ficha dice IP67, y en las fotos la tapa de cordón cierra la boca de afuera. Con el HDMI de afuera conectado, la tapa no cierra y el conector del cable no tiene empaque:
-      que siga siendo IP67 así está <span class="pend">por confirmar</span>. Protégelo con la visera de la carcasa o con un capuchón impreso.</li>
+      que siga siendo IP67 así está <span class="pend">por confirmar</span>. Protégelo con un capuchón impreso.</li>
       <li><b>El par de 5.2 V sí va por un PG7:</b> el lado del DROK se atornilla después de pasarlo. Si el cable de 2 vías resulta plano, redondéalo con termofil para que el PG7 selle <span class="pend">por confirmar</span> su forma.</li>
     </ul>
     <div class="caja">
-      <h3 class="t-bad">La pantalla también necesita su carcasa</h3>
-      <p style="margin:0">La pantalla es de las de uso en escritorio: tarjeta y conectores sin sello. Afuera de la caja necesita una carcasa impresa en PETG o ASA, con empaque contra el vidrio,
-      entrada para el HDMI y el par de 5.2 V (con el empalme adentro) y visera. <span class="pend">por confirmar</span> el diseño con las medidas de tu pantalla.</p>
+      <h3 class="t-bad">La pantalla no está sellada</h3>
+      <p style="margin:0">La hoja de la Newhaven no declara ningún grado IP, y el <a href="../../cad/soporte_pantalla/README.md">soporte impreso</a> es un marco abierto: no protege la tarjeta de la lluvia ni del lavado.
+      La clavija, el empalme y el adaptador HDMI quedan igual de expuestos. Falta una cubierta con empaque contra el vidrio y entrada para los dos cables: <span class="pend">por confirmar</span> su diseño.</p>
     </div>
   </div>
 </div>
@@ -501,7 +515,7 @@ qué hacer con el touch y qué configurar si no sale a 1024 × 600.</p>
 
 <div class="cols">
   <div>
-    <p><b>Lo normal es que no haya que configurar nada.</b> Estas pantallas traen su EDID: la Pi lee 1024 × 600 por el HDMI y lo pone sola. Primero compruébalo, con la pantalla conectada en HDMI0:</p>
+    <p><b>Lo normal es que no haya que configurar nada.</b> Una pantalla HDMI anuncia su resolución por su EDID y la Pi la pone sola; que la Newhaven anuncie 1024 × 600 está <span class="pend">por confirmar</span>. Primero compruébalo, con la pantalla conectada en HDMI0:</p>
 <pre>cat /sys/class/drm/card*-HDMI-A-1/status   # connected
 head -1 /sys/class/drm/card*-HDMI-A-1/modes  # 1024x600</pre>
     <p><b>Si el primer modo no es 1024x600</b> (algunas anuncian 1920 × 1080 o 1280 × 720 y lo reescalan, con letra borrosa): con escritorio, <b>Control Centre → Screens → Resolution</b> y escoge 1024 × 600.</p>
@@ -512,7 +526,7 @@ head -1 /sys/class/drm/card*-HDMI-A-1/modes  # 1024x600</pre>
     <code>cmdline.txt</code> es una sola línea: si la partes en dos, la Pi no arranca bien.</p>
     <div class="caja">
       <h3 class="t-bad">No copies recetas viejas</h3>
-      <p style="margin:0">Muchas guías de estas pantallas piden <code>hdmi_group=2</code>, <code>hdmi_mode=87</code> y <code>hdmi_cvt=1024 600 60 6 0 0 0</code> en <code>config.txt</code>.
+      <p style="margin:0">Muchas guías de pantallas de 7″ piden <code>hdmi_group=2</code>, <code>hdmi_mode=87</code> y <code>hdmi_cvt=1024 600 60 6 0 0 0</code> en <code>config.txt</code>.
       Raspberry Pi dice que esas opciones no funcionan desde Bookworm, y la Pi usa Trixie. No rompen nada, pero tampoco hacen nada.</p>
     </div>
   </div>
@@ -542,8 +556,8 @@ OBD2_SIM=1 OBD2_WINDOWED=1 OBD2_SIZE=1024x600 ./cpp/build/zx6r</pre>
     <div class="co-t">«¿La pantalla se alimenta por el HDMI?»</div>
     <div class="co-b">
       <p><b>No.</b> El HDMI trae un solo pin de corriente, el 18: +5 V que la Pi pone para que la pantalla diga quién es (su EDID). Da unos 50 mA (Raspberry Pi).
-      La pantalla gasta 0.5–0.85 A, más de diez veces eso, y los toma de su puerto USB de corriente.</p>
-      <p style="margin:0"><b>Si falta el par del DROK,</b> la pantalla se queda negra, pero la Pi puede detectarla igual si la memoria del EDID vive del pin 18 (así es en muchas tarjetas, <span class="pend">por confirmar</span> en la tuya).
+      La Newhaven gasta 1.2 A típico y hasta 1.5 A, más de veinte veces eso, y los toma de su clavija de barril.</p>
+      <p style="margin:0"><b>Si falta el par del DROK,</b> la pantalla se queda negra, pero la Pi puede detectarla igual si la memoria del EDID vive del pin 18 (así es en muchas tarjetas; en la Newhaven, <span class="pend">por confirmar</span>).
       «La Pi ve la pantalla» no prueba que la pantalla tenga corriente: la luz de fondo y su LED, sí.</p>
     </div>
   </div>
@@ -551,9 +565,9 @@ OBD2_SIM=1 OBD2_WINDOWED=1 OBD2_SIZE=1024x600 ./cpp/build/zx6r</pre>
   <div class="co co-bad">
     <div class="co-t">«¿Y si la conecto al USB de la Pi, que es más fácil?»</div>
     <div class="co-b">
-      <p>Sin USB-PD, la Pi 5 deja <b>600 mA para los cuatro USB juntos</b> (Raspberry Pi). La pantalla pide hasta 0.85 A: pasa sola del límite.
+      <p><b>La Newhaven no tiene USB:</b> su corriente entra por la clavija de barril. Con un cable USB-A a barril se podría, pero sin USB-PD la Pi 5 deja <b>600 mA para los cuatro USB juntos</b> (Raspberry Pi), y la pantalla pide hasta 1.5 A: pasa sola del límite.
       En cuanto el limitador corta, se apagan juntas la pantalla y la memoria USB de la base de datos, a media escritura, y así es como se daña el sistema de archivos de la memoria.</p>
-      <p>Con <code>usb_max_current_enable=1</code> el límite sube a 1.6 A y sí cabría, pero esa corriente pasaría por el cable y el interruptor USB de la Pi, y le quitaría voltaje a la Pi.
+      <p>Con <code>usb_max_current_enable=1</code> el límite sube a 1.6 A, pero la pantalla sola se comería 1.5 A y no quedaría para la memoria y el ventilador. Además, esa corriente pasaría por el cable y el interruptor USB de la Pi, y le quitaría voltaje a la Pi.
       Raspberry Pi hace lo mismo con su monitor oficial: alimentado de un USB de la Pi, lo limita al 60 % de brillo.</p>
       <p style="margin:0"><b>Por eso la pantalla va directo al DROK</b>, con su propio par: no cuenta en el límite de USB y no le quita voltaje a la Pi.</p>
     </div>
@@ -562,12 +576,12 @@ OBD2_SIM=1 OBD2_WINDOWED=1 OBD2_SIZE=1024x600 ./cpp/build/zx6r</pre>
   <div class="co co-pwr">
     <div class="co-t">«¿Se ve al sol?»</div>
     <div class="co-b">
-      <p><b>A pleno sol, mal.</b> Estas pantallas dan 210–320 nits, como el monitor oficial de Raspberry Pi (250). Bajo techo sobra; al sol directo la imagen se lava. El tablero ya usa fondo negro y colores base, que es lo que mejor contrasta.</p>
+      <p><b>Mucho mejor que una pantalla común.</b> La Newhaven da 1100 cd/m² (nits), más de cuatro veces el monitor oficial de Raspberry Pi (250). Al sol directo puede lavarse un poco, sobre todo con reflejos.
+      El tablero ya usa fondo negro y colores base, que es lo que mejor contrasta. Que se lea bien en la moto está <span class="pend">por confirmar</span>.</p>
       <ul>
-        <li><b>Visera impresa:</b> parte de la carcasa, que le haga sombra al vidrio desde arriba y los lados. Es lo que más ayuda y no gasta corriente.</li>
-        <li><b>El enemigo es el reflejo:</b> inclínala para que no refleje el cielo. Si el vidrio es brillante, una mica mate antirreflejante ayuda <span class="pend">por confirmar</span> si la tuya ya la trae.</li>
-        <li><b>Brillo:</b> déjala al máximo; si trae botones o perilla de brillo, súbelo antes de cerrar la carcasa.</li>
-        <li><b>Calor:</b> una carcasa oscura al sol se calienta más que el aire, y la ficha de tu pantalla dirá hasta cuántos grados aguanta <span class="pend">por confirmar</span>. Mídela un día de calor.</li>
+        <li><b>El enemigo es el reflejo:</b> inclínala con la bisagra del soporte para que no refleje el cielo. Si el vidrio es brillante, una mica mate antirreflejante ayuda; si la Newhaven ya la trae está <span class="pend">por confirmar</span>.</li>
+        <li><b>Visera:</b> el soporte impreso no trae. Si al sol se lava, es lo primero que hay que agregar, y no gasta corriente.</li>
+        <li><b>Calor:</b> su hoja dice que opera de −20 a +70 °C. Al sol, el vidrio y la tarjeta se calientan más que el aire, y la pantalla misma gasta unos 6 W (1.2 A a 5 V). Mídela un día de calor.</li>
       </ul>
     </div>
   </div>
@@ -578,11 +592,12 @@ OBD2_SIM=1 OBD2_WINDOWED=1 OBD2_SIZE=1024x600 ./cpp/build/zx6r</pre>
       <ul style="margin:0">
         <li><b>Al arrancar,</b> la pantalla y la Pi prenden al mismo tiempo con la llave; no importa cuál despierte primero.</li>
         <li><b>Se zafa el par del DROK:</b> pantalla negra. La Pi sigue leyendo y guardando, y el visor del celular sigue funcionando.</li>
-        <li><b>Se zafa solo el negativo del par:</b> la pantalla puede seguir prendida regresando su corriente por la tierra del HDMI. Funciona, pero 0.85 A por los hilos delgados del HDMI pueden meter ruido en la imagen.
+        <li><b>Se zafa solo el negativo del par:</b> la pantalla puede seguir prendida regresando su corriente por la tierra del HDMI. Funciona, pero 1.2–1.5 A por los hilos delgados del HDMI pueden meter ruido en la imagen.
         Si la imagen brinca, revisa ese hilo.</li>
-        <li><b>Se zafa el HDMI:</b> la pantalla muestra «sin señal» o se apaga. Al reconectarlo, <span class="pend">por confirmar</span> que la imagen regrese sin reiniciar.</li>
-        <li><b>Polaridad invertida en el empalme:</b> depende de si la pantalla trae diodo de protección, y no se sabe sin el modelo: por eso la prueba con el multímetro va antes de conectarla.</li>
-        <li><b>Le llegan 12–14.7 V</b> (tomaste la entrada del DROK o el jack DC en vez de la bornera de salida): se quema. Para eso es el paso 1 de abajo.</li>
+        <li><b>Se zafa el HDMI:</b> la pantalla muestra «sin señal» o se apaga. Al reconectarlo, <span class="pend">por confirmar</span> que la imagen regrese sin reiniciar.
+        Ni el HDMI ni la clavija tienen seguro: por eso el cincho en la muesca del soporte.</li>
+        <li><b>Polaridad invertida en el empalme:</b> no sé si la Newhaven trae protección contra eso (<span class="pend">por confirmar</span> en su hoja): por eso la prueba con el multímetro va antes de conectarla.</li>
+        <li><b>Le llegan 12–14.7 V</b> (tomaste la entrada del DROK en vez de su bornera de salida, o metiste la clavija en el jack redondo del DROK, que es de entrada): la Newhaven aguanta 7.0 V como máximo y se quema. Para eso son los pasos 1 y 2 de abajo.</li>
       </ul>
     </div>
   </div>
@@ -592,37 +607,39 @@ OBD2_SIM=1 OBD2_WINDOWED=1 OBD2_SIZE=1024x600 ./cpp/build/zx6r</pre>
 <!-- ======================================================= -->
 <h2>Antes de energizar</h2>
 <ol>
-  <li><b>Sin la pantalla, llave en ON:</b> mide el par en el empalme del lado de la pantalla: <b>5.0–5.3 V</b> ✓. Si sale negativo, invertiste el par. Si marca 12–14 V: <b>no conectes la pantalla</b>.</li>
-  <li><b>Identifica el patrón (A, B o C)</b> y conecta el par en un solo puerto: el de corriente.</li>
-  <li><b>Pantalla con corriente y sin HDMI:</b> debe prender su LED o mostrar «sin señal». Anota qué hace.</li>
+  <li><b>Tapa el jack redondo del DROK</b>, que es su entrada de 12 V, para que la clavija de la pantalla no pueda entrar ahí.</li>
+  <li><b>Sin la pantalla, llave en ON:</b> mide en la clavija, punta roja en el centro y negra en el metal de afuera: <b>5.0–5.3 V</b> ✓. Si sale negativo, invertiste el par. Si marca 12–14 V: <b>no conectes la pantalla</b>.</li>
+  <li><b>Pantalla con corriente y sin HDMI:</b> debe prender la luz de fondo o mostrar «sin señal». Anota qué hace.</li>
   <li><b>HDMI en HDMI0 y la Pi arrancada:</b>
 <pre style="margin:6px 0 0">cat /sys/class/drm/card*-HDMI-A-1/status   # connected
 head -1 /sys/class/drm/card*-HDMI-A-1/modes  # 1024x600</pre></li>
   <li><b>Con la app corriendo</b> y la Pi trabajando un rato:
 <pre style="margin:6px 0 0">vcgencmd get_throttled         # 0x0 = nunca hubo bajo voltaje
 vcgencmd pmic_read_adc EXT5V_V # el 5 V que le llega a la Pi</pre>
-  Al mismo tiempo, mide el empalme de la pantalla con el multímetro: <b>5.0–5.3 V</b> ✓.</li>
-  <li><b>Prueba de sacudida:</b> con la app corriendo, mueve el HDMI de los dos lados del pasamuros y el par de corriente. La imagen no debe parpadear. Amarra los cables cerca de sus conectores.</li>
+  Al mismo tiempo, mide el empalme de la pantalla con el multímetro, con la imagen encendida: <b>5.0 V o más</b> ✓.</li>
+  <li><b>Prueba de sacudida:</b> con la app corriendo, mueve el HDMI de los dos lados del pasamuros, el par de corriente y la clavija. La imagen no debe parpadear. Amarra cada cable con su cincho en las muescas del soporte.</li>
   <li><b>Desconecta el HDMI a media corrida y reconéctalo.</b> El visor web debe seguir recibiendo datos; anota si la imagen regresa sola.</li>
 </ol>
 
 <h2>Pendiente de confirmar</h2>
 <ol>
-  <li>Marca y modelo de la pantalla; con eso: patrón de USB (A, B o C), tipo de puerto (USB-C o micro-USB), consumo, brillo, voltaje máximo de entrada y temperatura de operación.</li>
-  <li>Que la entrada de video sea HDMI de tamaño normal.</li>
+  <li>Que la clavija EAHOSUCC sea de 5.5 × 2.1 mm, con el centro positivo, y que no pase de 15 mm de alto. El precio de la clavija y el del adaptador HDMI.</li>
+  <li>El voltaje real en la clavija con la imagen encendida (5.0 V o más) y la tolerancia del DROK.</li>
+  <li>Que la entrada de video de la Newhaven sea HDMI de tamaño normal y que el adaptador a 90° libre el soporte.</li>
   <li>Que la Pi 5 lea 1024 × 600 del EDID, y si la imagen regresa sola al reconectar el HDMI.</li>
   <li>Cuál micro-HDMI es el 0, con la serigrafía de la Pi.</li>
   <li>El diámetro real del agujero para el pasamuros (≈ 24.5 mm) y si sigue sellando con el cable de afuera conectado.</li>
   <li>Si el cable de 2 vías de 18 AWG es redondo o plano.</li>
   <li>Si el apagado de pantalla (Screen Blanking) viene activado.</li>
-  <li>Si el vidrio trae antirreflejante y si el tablero se lee al 80 % de escala en la moto.</li>
-  <li>El diseño de la carcasa sellada con visera.</li>
+  <li>Si el vidrio trae antirreflejante, si se lee al sol y si el tablero se lee al 80 % de escala en la moto.</li>
+  <li>Si la Newhaven trae protección contra polaridad invertida.</li>
+  <li>Una cubierta contra el agua para la pantalla, que el soporte no da.</li>
 </ol>
 
 <h2>Lo que esta hoja no verificó</h2>
 <ul>
-  <li>Nada se midió, y no tengo la ficha de tu pantalla: los 0.5–0.85 A y los 210–320 nits son los típicos de este tipo de pantallas, no los de la tuya.</li>
-  <li>Los tres patrones de USB son los que traen las pantallas de 7″ más comunes; puede haber otros. Lo que no cambia es la regla: un solo puerto con corriente, el touch sin conectar.</li>
+  <li>Nada se midió y la pantalla no se ha comprado. Sus datos (5.0–7.0 V, 1.2–1.5 A, 1100 cd/m², −20 a +70 °C) salen de su hoja de datos, como los citan el README del soporte y el BOM; no abrí la hoja.</li>
+  <li>Que la clavija de la pantalla entre en el jack del DROK sale de la nota del BOM, no de una prueba.</li>
   <li>Que <code>video=HDMI-A-1:1024x600M@60</code> funcione con esta pantalla en la Pi 5 y con escritorio: Raspberry Pi lo documenta para consola, no probado.</li>
   <li>El grado IP del pasamuros con el cable conectado: la ficha solo dice IP67.</li>
   <li>Si el aviso de fuente sin USB-PD tapa el tablero en pantalla completa.</li>
@@ -643,10 +660,13 @@ vcgencmd pmic_read_adc EXT5V_V # el 5 V que le llega a la Pi</pre>
   <a href="https://pip-assets.raspberrypi.com/categories/1118-raspberry-pi-monitor/documents/RP-008219-DS-4-monitor-product-brief.pdf">monitor oficial</a> (250 nits; 60 % de brillo desde un USB de la Pi).</li>
   <li>Amazon México, fichas revisadas el 2026-12-14: <a href="https://www.amazon.com.mx/dp/B09VNMHZRN">pasamuros HDMI PENGLIN</a> (IP67, plano con brida Ø 28.8, tuerca Ø 26.8, rosca M24 × 1.5);
   <a href="https://www.amazon.com.mx/dp/B014I8SIJY">HDMI Amazon Basics de 0.9 m</a>; <a href="https://www.amazon.com.mx/dp/B0GF9J5MVL">Yeebline USB-C a 2 hilos</a> (20 AWG, rojo +, negro −);
-  <a href="https://www.amazon.com.mx/dp/B0DBR5Y5FT">ELNONE micro-USB a 2 hilos</a>; <a href="https://www.amazon.com.mx/dp/B0D144CWR9">DROK 9–36 V → 5.2 V</a> (5.0–5.3 V, 6 A con 9–24 V de entrada);
+  <a href="https://www.amazon.com.mx/dp/B0D144CWR9">DROK 9–36 V → 5.2 V</a> (5.0–5.3 V, 6 A con 9–24 V de entrada);
   <a href="https://www.amazon.com.mx/dp/B0FG2669JD">caja IP67 de 150 × 100 × 70 mm</a>. Cable micro-HDMI → HDMI de 1 m, <a href="https://www.mercadolibre.com.mx/cable-micro-hdmi-a-hdmi-raspberry-pi-4-b-4k-60hz-1m-blanco/p/MLM45101999">MercadoLibre</a>.</li>
+  <li>Newhaven: <a href="https://newhavendisplay.com/7-0-inch-ips-hdmi-tft-module-without-touchscreen/">NHD-7.0-HDMI-HR-RSXP</a> (página del producto, revisada el 2026-12-17 para el BOM).
+  Amazon México, del BOM (las fichas no se pudieron abrir el 2026-12-17): <a href="https://www.amazon.com.mx/dp/B0DJ6BNW9C">clavija de barril EAHOSUCC</a> y <a href="https://www.amazon.com.mx/dp/B07C2Q834L">adaptador HDMI en ángulo CableCreation</a>.</li>
   <li>Tamaños de conector HDMI (A: 13.9 × 4.45 mm; D: 5.83 × 2.20 mm) y pin 18 de hasta 50 mA: <a href="https://en.wikipedia.org/wiki/HDMI">HDMI, Wikipedia</a>.</li>
-  <li>Repo: <code>BOM.csv</code> (pantalla de 7″ 1024 × 600 con touch, marca por confirmar; cables, pasamuros, PG7, 18 AWG); <code>README.md</code> (<code>OBD2_WINDOWED</code>, <code>OBD2_SIZE</code>, Raspberry Pi OS Trixie);
+  <li>Repo: <code>BOM.csv</code> (pantalla Newhaven, clavija de barril, adaptador HDMI en ángulo, cables, pasamuros, PG7, 18 AWG);
+  <a href="../../cad/soporte_pantalla/README.md"><code>cad/soporte_pantalla/README.md</code></a> (datos de la Newhaven, clavijas en ángulo, cinchos, marco abierto); <code>README.md</code> (<code>OBD2_WINDOWED</code>, <code>OBD2_SIZE</code>, Raspberry Pi OS Trixie);
   <code>python/analizador.py</code> (<code>-fullscreen</code>, <code>BG = "#000000"</code>, escala <code>min(W/1280, H/720)</code>);
   <code>cpp/src/ui.cpp</code> (<code>InitWindow(0, 0)</code>, <code>ToggleBorderlessWindowed()</code>, misma escala); <a href="../conexion.html">hoja general</a>.</li>
 </ul>
