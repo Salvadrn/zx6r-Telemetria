@@ -14,6 +14,26 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-20 · Arranque automático, revisión en GitHub y dos textos corregidos
+- **Dónde:** PC con Windows, rama `arranque-y-revision`. Al terminar se pasó a `main` sin merge commit, se subió y se borró la rama.
+- **Qué:**
+  - `tools/arranque/instalar.sh` y `tools/arranque/tablero.sh`: hacen que el tablero abra solo al prender la Pi. Es un servicio de systemd del usuario, sin sudo. La configuración va en `~/.config/zx6r.env`.
+  - `tools/revisar.py`: abre la app con el simulador y le pide datos por la web como lo haría el celular. También compara los sensores, rangos y umbrales de Python y C++.
+  - `.github/workflows/revision.yml`: GitHub corre esa revisión en cada push, compila C++ en una máquina ARM, dibuja las 5 vistas a 1024 × 600 y prueba el arranque automático.
+  - `docs/conexion.html`: el agujero de los botones Langir es de 16 mm, no de 19 (resuelve el pendiente de la entrada del 19).
+  - `README.md`: el repo es público y se baja con `git clone`, sin cuenta. Secciones nuevas del arranque y de la revisión.
+- **Por qué:** se buscó qué faltaba en el proyecto y el dueño aprobó estas tres cosas. El README tenía el arranque como pendiente, y el repo no tenía ninguna prueba: un cambio podía romper una de las dos versiones sin que nadie lo notara.
+- **Decisiones del arranque:**
+  - Espera la pantalla antes de abrir, porque la versión C++ sin pantalla se queda leyendo sin mostrar nada y no lo vuelve a intentar.
+  - No depende de `graphical-session.target`: labwc, el escritorio de la Pi, no lo activa por su cuenta.
+  - Si la base va en una USB que no está montada, espera 20 s y luego guarda en `~/obd2_logs`. Sin eso, la app crearía la carpeta de la USB en la microSD.
+  - Se reabre solo si se cae. Si se cierra con Esc, se queda cerrado.
+- **Cómo se revisó:** la corrida de GitHub pasó completa (https://github.com/Salvadrn/zx6r-Telemetria/actions/runs/50714559148). En su registro se ve que esperó la pantalla, abrió C++ y volvió a abrir después de tumbarlo a propósito. `revisar.py` también se probó con la app descompuesta a propósito, y falló como debía.
+- **Pendiente:**
+  - Probar el arranque en la Pi, con su escritorio y la pantalla de verdad. En GitHub la pantalla es virtual y no hay escritorio.
+  - No se probó con una USB puesta, ni cerrando con Esc, ni abriendo la versión Python desde el servicio.
+  - Quedan para después de la prueba de 5 minutos en la moto: el modo KDS y los códigos de falla. Subir las sesiones a la nube espera que el dueño diga a dónde.
+
 ## 2026-12-19 · Regla nueva: al terminar, todo se sube a `main`
 - **Dónde:** PC con Windows.
 - **Qué:** en `CLAUDE.md`, «Pregunta antes de hacer push» cambió por «al terminar un encargo, pasa la rama de trabajo a `main` y súbela a GitHub sin preguntar». Después se pasó la rama `hojas-newhaven` a `main` sin merge commit (fast-forward: `main` no tenía cambios nuevos), se borró la rama y se subió `main` a GitHub con este registro incluido. Así queda resuelto el pendiente de subir las hojas de la entrada de abajo.
