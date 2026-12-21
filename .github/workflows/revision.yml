@@ -1,0 +1,109 @@
+# Revisa el repo cada vez que se sube algo. Si algo se rompió, GitHub lo marca con una ✗ roja y manda un correo.
+name: Revisión
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: revision-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python ${{ matrix.version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["3.9", "3.13"]   # la mínima que dice el README y la de Raspberry Pi OS Trixie
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.version }}
+      - name: La app con el simulador
+        run: python tools/revisar.py python
+      - name: El pretest con sus cuatro simulaciones
+        run: |
+          prueba() {   # simulación, código con el que debe terminar
+            codigo=0
+            python tools/pretest.py --demo "$1" --log-dir /tmp/pretest || codigo=$?
+            [ "$codigo" = "$2" ] || { echo "::error::pretest --demo $1 terminó con $codigo y debía ser $2"; exit 1; }
+          }
+          prueba obd2 0
+          prueba kds 0
+          prueba clon 1
+          prueba sin-ecu 1
+
+  cpp:
+    name: C++ y arranque automático
+    runs-on: ubuntu-24.04-arm      # ARM de 64 bits, como la Raspberry Pi 5
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Paquetes (los del README, más una pantalla virtual)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake libsqlite3-dev libx11-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxi-dev libgl1-mesa-dev libgl1-mesa-dri xvfb shellcheck
+      - name: Compilar
+        run: |
+          cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build cpp/build -j4
+      - name: Las dos versiones con el simulador, y que coincidan
+        run: python3 tools/revisar.py python cpp
+
+      - name: Dibujar las vistas a 1024 × 600
+        run: |
+          OBD2_SIM=1 OBD2_WINDOWED=1 OBD2_SIZE=1024x600 OBD2_DB=/tmp/vistas.db OBD2_SNAPSHOT_DIR="$PWD/vistas" \
+            timeout 90 xvfb-run -a -s "-screen 0 1024x600x24" ./cpp/build/zx6r
+          ls -l vistas
+          [ "$(ls vistas | wc -l)" = 5 ]
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vistas
+          path: vistas
+          if-no-files-found: error
+
+      - name: Revisar los scripts del arranque
+        run: shellcheck tools/arranque/*.sh
+      - name: El arranque automático de verdad, con systemd
+        run: |
+          sudo loginctl enable-linger "$USER"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          until systemctl --user show-environment > /dev/null 2>&1; do sleep 0.5; done
+          falla() { echo "::error::$1"; journalctl --user -u zx6r --no-pager; exit 1; }
+          contesta() { for _ in $(seq 40); do curl -fs http://127.0.0.1:8080/api/live > /dev/null && return; sleep 0.5; done; return 1; }
+          pid() { systemctl --user show -p MainPID --value zx6r; }
+
+          tools/arranque/instalar.sh
+          systemctl --user is-enabled zx6r
+          # La base va en una "USB" que no está puesta: debe guardar en ~/obd2_logs y no crear la carpeta
+          printf 'OBD2_SIM=1\nOBD2_DB=/mnt/usb/telemetria.db\n' > ~/.config/zx6r.env
+          systemctl --user start zx6r
+          sleep 5
+          curl -fs http://127.0.0.1:8080/api/live > /dev/null && falla "abrió sin esperar la pantalla"
+          Xvfb :7 -screen 0 1024x600x24 &
+          sleep 25     # espera la USB 20 s
+          contesta || falla "no abrió al aparecer la pantalla"
+          [ -s ~/obd2_logs/telemetria.db ] && [ ! -e /mnt/usb ] || falla "guardó la base donde no debía"
+          tr '\0' '\n' < "/proc/$(pid)/environ" | grep -x 'DISPLAY=:7' || falla "no tomó la pantalla"
+          [ "$(readlink "/proc/$(pid)/exe")" = "$PWD/cpp/build/zx6r" ] || falla "no abrió la versión C++"
+
+          viejo=$(pid)
+          kill -SEGV "$viejo"
+          sleep 25
+          contesta || falla "no volvió a abrir después de caerse"
+          [ "$(pid)" != "$viejo" ] || falla "es el mismo proceso: no se cayó"
+
+          systemctl --user stop zx6r
+          [ "$(systemctl --user show -p Result --value zx6r)" = success ] || falla "no cerró bien"
+          journalctl --user -u zx6r --no-pager
+          tools/arranque/instalar.sh quitar
+          [ ! -e ~/.config/systemd/user/zx6r.service ] || falla "no se quitó"
