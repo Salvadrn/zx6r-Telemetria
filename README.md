@@ -216,7 +216,29 @@ En las dos el visor web contesta. Compilar C++ tardó 92 s; durante la compilaci
 - Activar I²C y los botones en `/boot/firmware/config.txt` (ver [Botones del manubrio](#botones-del-manubrio) y [Sensor de dirección](#sensor-de-dirección-as5600)).
 - En el mismo archivo, `usb_max_current_enable=1` si algo se alimenta de los USB de la Pi.
 - Conectar la Pi al WiFi del ELM327 con IP fija (sección 5 de la [hoja de conexión](docs/conexion.html)).
-- Que el tablero arranque solo al prender la Pi. Todavía no está hecho.
+- Que el tablero abra solo al prender la Pi (abajo).
+
+**Que el tablero abra solo.** En la microSD de la moto, con la versión C++ ya compilada:
+
+```bash
+~/zx6r-analizador/tools/arranque/instalar.sh
+sudo reboot
+```
+
+- Espera a que el escritorio tenga pantalla y abre la versión C++; si no está compilada, la de Python.
+- Si la app se cae, vuelve a abrir en 2 segundos. Si la cierras con `Esc`, se queda cerrada hasta el siguiente encendido.
+- La configuración (por ejemplo `OBD2_DB`, para guardar en una memoria USB) va en `~/.config/zx6r.env`, una variable por línea. Si la USB no aparece en 20 segundos, guarda en `~/obd2_logs` (con la raíz de solo lectura, eso se borra al apagar).
+- El instalador avisa si la Pi no entra sola al escritorio o si la pantalla se apaga a los 10 minutos.
+- Si vas a poner la raíz de solo lectura, instala esto antes: después, los cambios se borran en cada encendido.
+
+```bash
+systemctl --user stop zx6r        # cerrarlo, por ejemplo antes de abrirlo a mano
+systemctl --user start zx6r       # abrirlo
+journalctl --user -u zx6r -e      # ver qué pasó si no abre
+~/zx6r-analizador/tools/arranque/instalar.sh quitar
+```
+
+Se probó en una máquina de GitHub con procesador ARM y una pantalla virtual: espera la pantalla, abre, y vuelve a abrir si se cae. **Falta probarlo en la Pi**, con su escritorio y la pantalla de verdad.
 
 ## Cómo correrlo
 
@@ -352,7 +374,20 @@ docs/cableado/         seis hojas de cableado, una por subsistema
 cad/soporte_pantalla/  soporte impreso de la pantalla (Fusion, STL, STEP)
 BOM.xlsx, BOM.csv      lista de materiales con precios y ligas
 tools/pretest.py       pretest: ¿OBD2 estándar o KDS? (antes de comprar)
+tools/arranque/        para que el tablero abra solo al prender la Pi
+tools/revisar.py       revisa que las dos versiones funcionen, con el simulador
+.github/workflows/     GitHub corre esa revisión cada vez que se sube algo
 docs/*.png, *.jpg      capturas para este README
+```
+
+## Revisión automática
+
+Cada vez que se sube algo, GitHub compila la versión C++ en una máquina ARM de 64 bits (como la Pi), corre las dos versiones con el simulador, revisa que tengan los mismos sensores y umbrales, y prueba el arranque automático. El resultado sale en la pestaña [Actions](https://github.com/Salvadrn/zx6r-Telemetria/actions), con las 5 vistas dibujadas a 1024 × 600 para descargar. No prueba nada de la moto: ni el ELM327, ni los botones, ni el sensor de dirección.
+
+Para correrla en tu computadora, desde la raíz del repo:
+
+```bash
+python3 tools/revisar.py
 ```
 
 ## Pendientes e ideas
@@ -363,4 +398,4 @@ docs/*.png, *.jpg      capturas para este README
 - Reemplazar "MAP derecho" por la presión atmosférica cuando se sepa el protocolo.
 - Leer y borrar códigos de falla.
 - Sincronizar las sesiones a la nube cuando la Pi esté en el WiFi de la casa.
-- Arranque automático en la Pi con systemd.
+- Probar en la Pi el arranque automático.
