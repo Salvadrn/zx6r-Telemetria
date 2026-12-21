@@ -163,10 +163,10 @@ Usa un encoder magnético: un imán en el eje de la dirección y el sensor fijo 
 
 En la Raspberry Pi 5 con Raspberry Pi OS Trixie (con escritorio). Así quedó instalada y probada con el simulador el 2026-10-09. En la moto todavía no se ha probado.
 
-**1. Bajar el repo.** Es privado, así que la Pi necesita `gh` con tu cuenta (`gh auth login`):
+**1. Bajar el repo.** Es público, así que no hace falta iniciar sesión en GitHub:
 
 ```bash
-gh repo clone Salvadrn/zx6r-Telemetria ~/zx6r-analizador
+git clone https://github.com/Salvadrn/zx6r-Telemetria.git ~/zx6r-analizador
 ```
 
 **2. Python.** Raspberry Pi OS con escritorio ya trae Python 3 y Tk. Si falta Tk:
