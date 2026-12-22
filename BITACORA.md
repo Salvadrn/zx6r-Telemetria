@@ -14,6 +14,19 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-21 · Revisión del repo: no quedó nada suelto
+- **Dónde:** PC con Windows, en `main`. No se cambió ningún archivo, solo esta bitácora.
+- **Qué se revisó:**
+  - Ligas entre archivos en todos los `.html` y `.md`: ninguna rota.
+  - Menciones de la pantalla vieja (touch, micro-USB, ELNONE): ya no queda ninguna.
+  - `BOM.xlsx` contra `BOM.csv`: los mismos artículos y subtotales, y el mismo total de fases 1 + 2 ($8,210.31).
+- **Por qué:** el dueño preguntó si faltaba algo más.
+- **Lo que falta no se puede hacer desde el repo:**
+  - Instalar y probar el arranque automático en la Pi.
+  - Correr la prueba de 5 minutos en la moto. Con ese resultado se programa el modo KDS y los códigos de falla.
+  - Que el dueño diga a dónde subir las sesiones (nube).
+  - Las mediciones marcadas «por confirmar» en las hojas (multímetro, vernier).
+
 ## 2026-12-20 · Arranque automático, revisión en GitHub y dos textos corregidos
 - **Dónde:** PC con Windows, rama `arranque-y-revision`. Al terminar se pasó a `main` sin merge commit, se subió y se borró la rama.
 - **Qué:**
